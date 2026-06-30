@@ -1,4 +1,3 @@
-import GoogleAnalytics from "@/components/GoogleAnalytics";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
