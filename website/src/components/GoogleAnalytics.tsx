@@ -4,7 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const GA_MEASUREMENT_ID = "G-8L3HCFSMM8";
+const GA_MEASUREMENT_ID = "G-Q5Q7VFMF9B";
 
 declare global {
   interface Window {
