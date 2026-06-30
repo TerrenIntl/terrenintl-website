@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   description:
     "Terren provides interior design, fit-out works, engineering, construction, material supply and industrial project support in Saudi Arabia.",
   icons: {
-  icon: "/icon.png",
-  shortcut: "/icon.png",
-  apple: "/icon.png",
-},
-    openGraph: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
+  openGraph: {
     title: "Terren | Interiors, Engineering, Construction & Material Supply",
     description:
       "Interior design, fit-out works, engineering, construction, material supply and industrial project support in Saudi Arabia.",
