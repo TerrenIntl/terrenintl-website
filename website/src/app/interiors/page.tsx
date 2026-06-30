@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Terren Interiors | Interior Design & Fit-Out Works",
+  description:
+    "Terren Interiors provides concept design, 3D visualization, fit-out works, shop drawings, gypsum and decor, and VR walkthrough review for refined residential and commercial interiors.",
+};
 
 const vrUrl = "https://www.keypano.com/v/8v94_487d7a746-1776270418.html";
 

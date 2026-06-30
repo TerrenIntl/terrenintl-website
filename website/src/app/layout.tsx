@@ -3,9 +3,25 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Terren",
+  metadataBase: new URL("https://terrenintl.com"),
+  title: {
+    default: "Terren | Interiors, Engineering, Construction & Material Supply",
+    template: "%s | Terren",
+  },
   description:
-    "Terren | Interior Design & Fit-Out | Engineering, Construction & Material Supply",
+    "Terren provides interior design, fit-out works, engineering, construction, material supply and industrial project support in Saudi Arabia.",
+  openGraph: {
+    title: "Terren | Interiors, Engineering, Construction & Material Supply",
+    description:
+      "Interior design, fit-out works, engineering, construction, material supply and industrial project support in Saudi Arabia.",
+    url: "https://terrenintl.com",
+    siteName: "Terren",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

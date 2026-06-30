@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Terren Engineering | Construction, Survey & Material Supply",
+  description:
+    "Terren Engineering supports industrial and construction projects with engineering and survey services, civil works, electrical works, material supply, manpower solutions and project execution support.",
+};
 
 const serviceLinks = [
   { title: "Engineering & Survey Services", href: "#survey" },
