@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Main Website Pages -->
   <url>
     <loc>https://terrenintl.com/</loc>
     <lastmod>2026-06-30</lastmod>
@@ -18,75 +17,6 @@
     <loc>https://terrenintl.com/engineering/</loc>
     <lastmod>2026-06-30</lastmod>
     <priority>0.9</priority>
-  </url>
-
-  <!-- Interior Service SEO Pages -->
-  <url>
-    <loc>https://terrenintl.com/interiors/interior-design-fitout-saudi-arabia/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/interiors/vr-walkthrough-interior-design/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Engineering Service SEO Pages -->
-  <url>
-    <loc>https://terrenintl.com/engineering/topographic-survey-saudi-arabia/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/engineering/civil-works-saudi-arabia/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/engineering/electrical-works-industrial-projects/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/engineering/material-supply-oil-gas-saudi-arabia/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/engineering/manpower-project-support-saudi-arabia/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Location SEO Pages -->
-  <url>
-    <loc>https://terrenintl.com/locations/saudi-arabia/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/locations/jubail/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/locations/dammam/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://terrenintl.com/locations/khobar/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <priority>0.8</priority>
   </url>
 
 </urlset>
