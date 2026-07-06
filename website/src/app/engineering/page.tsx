@@ -81,7 +81,7 @@ export default function EngineeringPage() {
                 Solutions
               </p>
 
-              <h1 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.045em]">
+              <h1 className="mt-5 text-[clamp(2.1rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em]">
                 Engineering, Construction & Material Supply.
               </h1>
 

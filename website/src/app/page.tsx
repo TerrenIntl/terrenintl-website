@@ -118,7 +118,7 @@ export default function HomePage() {
 
                       <p className="gold-label">{division.subtitle}</p>
 
-                      <h3 className="mt-5 text-5xl font-black tracking-[-0.06em]">
+                      <h3 className="mt-5 text-3xl font-black tracking-[-0.035em] sm:text-4xl">
                         {division.title}
                       </h3>
 

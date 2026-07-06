@@ -17,7 +17,7 @@ const labelGold =
   "text-sm font-black uppercase tracking-[0.22em] text-[#d7a84f]";
 
 const interiorTitle =
-  "text-[clamp(2.1rem,4vw,3.65rem)] font-black leading-[1.04] tracking-[-0.045em]";
+  "text-[clamp(1.55rem,2.8vw,2.55rem)] font-black leading-[1.12] tracking-[-0.028em]";
 
 const services = [
   {
@@ -134,7 +134,7 @@ export default function InteriorsPage() {
             <div className="max-w-3xl">
               <p className={labelDark}>Interior Design & Fit-Out</p>
 
-              <h1 className="mt-8 text-[clamp(2.9rem,6vw,5.6rem)] font-black leading-[0.95] tracking-[-0.06em] text-black">
+              <h1 className="mt-8 text-[clamp(2.2rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em] text-black">
                 Spaces planned with intention.
               </h1>
 
