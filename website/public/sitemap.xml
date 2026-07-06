@@ -3,20 +3,50 @@
 
   <url>
     <loc>https://terrenintl.com/</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-07-06</lastmod>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://terrenintl.com/interiors/</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-07-06</lastmod>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://terrenintl.com/engineering/</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-07-06</lastmod>
     <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://terrenintl.com/engineering/topographic-survey/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://terrenintl.com/engineering/meteorological-climate-data-support/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://terrenintl.com/engineering/hydrological-flood-risk-studies/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://terrenintl.com/engineering/drone-ir-thermography/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://terrenintl.com/engineering/slope-stabilization/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <priority>0.8</priority>
   </url>
 
 </urlset>

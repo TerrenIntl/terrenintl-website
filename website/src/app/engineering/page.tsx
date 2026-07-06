@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -19,29 +20,39 @@ const serviceLinks = [
 
 const surveyItems = [
   {
+    number: "01",
     title: "Topographic Survey",
-    text:
-      "Ground levels, existing features and site conditions are measured so engineers can understand the land before design or construction.",
+    href: "/engineering/topographic-survey/",
+    image: "/images/service-topographic-survey.jpg",
+    text: "Ground levels, terrain features and site conditions captured to support design, construction and planning decisions.",
   },
   {
+    number: "02",
     title: "Meteorological & Climate Data Support",
-    text:
-      "Weather-related information such as wind, rainfall, temperature and site climate conditions supports better project planning.",
+    href: "/engineering/meteorological-climate-data-support/",
+    image: "/images/service-meteorological-climate.jpg",
+    text: "Weather and climate-related data support for site planning, environmental understanding and project review.",
   },
   {
+    number: "03",
     title: "Hydrological & Flood Risk Studies",
-    text:
-      "Water movement and flood-sensitive areas are studied so drainage and protection planning can be handled early.",
+    href: "/engineering/hydrological-flood-risk-studies/",
+    image: "/images/service-hydrological-flood-risk.jpg",
+    text: "Runoff, drainage and flood-sensitive area review to support better planning and risk awareness.",
   },
   {
+    number: "04",
     title: "Drone IR Thermography",
-    text:
-      "Drone-based thermal imaging helps identify heat patterns, hotspots and potential performance issues in systems or assets.",
+    href: "/engineering/drone-ir-thermography/",
+    image: "/images/service-drone-ir-thermography.jpg",
+    text: "Drone-based infrared inspection support for thermal review, anomaly identification and asset intelligence.",
   },
   {
+    number: "05",
     title: "Slope Stabilization",
-    text:
-      "Slopes and ground conditions are reviewed to support practical stabilization planning and safer construction around uneven terrain.",
+    href: "/engineering/slope-stabilization/",
+    image: "/images/service-slope-stabilization.jpg",
+    text: "Terrain and slope condition review to support stabilization planning, access safety and construction readiness.",
   },
 ];
 
@@ -111,30 +122,66 @@ export default function EngineeringPage() {
           </div>
         </section>
 
-        {/* SURVEY */}
-        <section id="survey" className="light-section scroll-reveal py-24 text-black">
+                {/* ENGINEERING & SURVEY SERVICES */}
+        <section id="survey" className="light-section py-24 text-black">
           <div className="container-shell">
             <div className="mb-14 max-w-4xl">
-              <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65">Engineering & Survey Services</p>
-              <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.035em]">
-                Technical data for planning, design and asset support.
+              <p className="text-base font-black uppercase tracking-[0.2em] text-black/65">
+                Engineering & Survey Services
+              </p>
+
+              <h2 className="mt-5 text-[clamp(1.55rem,2.6vw,2.35rem)] font-black leading-[1.12] tracking-[-0.026em] text-black">
+                Technical support services with clear detail pages for each discipline.
               </h2>
-              <p className="section-copy mt-7 text-black/70">
-                These services help clients understand the site, ground,
-                environment and technical conditions before or during project
-                execution.
+
+              <p className="section-copy mt-7 text-black/68">
+                Explore Terren’s engineering and survey services. Each service
+                card opens into its own page with scope, applications and
+                typical deliverables.
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {surveyItems.map((item, index) => (
-                <div key={item.title} className="light-card soft-card p-7">
-                  <span className="number-chip mb-7">0{index + 1}</span>
-                  <h3 className="text-2xl font-black tracking-[-0.04em] text-black">
-                    {item.title}
-                  </h3>
-                  <p className="mt-4 leading-7 text-black/64">{item.text}</p>
-                </div>
+            <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+              {surveyItems.map((item) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="group relative isolate min-h-[390px] overflow-hidden rounded-[2.2rem] border border-black/10 bg-black shadow-xl"
+                >
+                  <div className="absolute inset-0">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/50 transition duration-500 group-hover:bg-black/42" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/10" />
+                  </div>
+
+                  <div className="relative flex min-h-[390px] flex-col justify-between p-7">
+                    <div className="flex items-start justify-between gap-5">
+                      <span className="number-chip">{item.number}</span>
+
+                      <span className="rounded-full border border-[#d7a84f]/45 bg-black/50 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-[#d7a84f] backdrop-blur">
+                        View
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="max-w-md text-[clamp(1.35rem,2vw,1.75rem)] font-black leading-[1.1] tracking-[-0.025em] text-white">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-5 max-w-md text-sm leading-7 text-white/76">
+                        {item.text}
+                      </p>
+
+                      <p className="mt-7 text-sm font-black uppercase tracking-[0.18em] text-[#d7a84f]">
+                        Open details →
+                      </p>
+                    </div>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
