@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 
 const engineeringDropdown = [
   {
@@ -32,19 +35,29 @@ const engineeringDropdown = [
 ];
 
 export default function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [engineeringOpen, setEngineeringOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+    setEngineeringOpen(false);
+  }
+
   return (
     <header className="site-header">
-      <div className="container-shell flex items-center justify-between py-4">
+      <div className="container-shell relative flex items-center justify-between py-4">
         <Link
           href="/"
           aria-label="Go to homepage"
           className="logo-chip header-logo-chip"
+          onClick={closeMenu}
         >
           <span className="logo-crop logo-crop-header">
             <img src="/images/terren-logo.png" alt="Terren logo" />
           </span>
         </Link>
 
+        {/* DESKTOP NAVIGATION */}
         <nav className="hidden items-center gap-8 text-sm font-semibold text-white/72 md:flex">
           <Link href="/" className="nav-link hover:text-[#d7a84f]">
             Home
@@ -54,7 +67,6 @@ export default function SiteHeader() {
             Interiors
           </Link>
 
-          {/* Engineering Dropdown */}
           <div className="group relative">
             <Link
               href="/engineering/"
@@ -88,10 +100,92 @@ export default function SiteHeader() {
           </Link>
         </nav>
 
-        <Link href="/#contact" className="cta-btn cta-gold">
+        {/* DESKTOP INQUIRY */}
+        <Link href="/#contact" className="cta-btn cta-gold hidden md:inline-flex">
           Inquiry
         </Link>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((value) => !value)}
+          className="inline-flex items-center justify-center rounded-full border border-[#d7a84f]/35 bg-black px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#d7a84f] md:hidden"
+          aria-label="Open mobile menu"
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
       </div>
+
+      {/* MOBILE DROPDOWN MENU */}
+      {menuOpen && (
+        <div className="border-t border-[#d7a84f]/20 bg-black/96 px-5 py-5 shadow-2xl backdrop-blur-xl md:hidden">
+          <div className="mx-auto max-w-xl space-y-2">
+            <Link
+              href="/"
+              onClick={closeMenu}
+              className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
+            >
+              Home
+            </Link>
+
+            <Link
+              href="/interiors/"
+              onClick={closeMenu}
+              className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
+            >
+              Interiors
+            </Link>
+
+            <div className="overflow-hidden rounded-2xl border border-[#d7a84f]/25 bg-white/[0.04]">
+              <button
+                type="button"
+                onClick={() => setEngineeringOpen((value) => !value)}
+                className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-black uppercase tracking-[0.14em] text-white/82"
+              >
+                Engineering
+                <span
+                  className={`text-[#d7a84f] transition duration-300 ${
+                    engineeringOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  ▼
+                </span>
+              </button>
+
+              {engineeringOpen && (
+                <div className="border-t border-[#d7a84f]/15 bg-black/50 p-2">
+                  {engineeringDropdown.map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      onClick={closeMenu}
+                      className="block rounded-xl px-4 py-3 text-sm font-semibold leading-5 text-white/68 transition hover:bg-[#d7a84f] hover:text-black"
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link
+              href="/#contact"
+              onClick={closeMenu}
+              className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
+            >
+              Contact
+            </Link>
+
+            <Link
+              href="/#contact"
+              onClick={closeMenu}
+              className="block rounded-2xl bg-[#d7a84f] px-5 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-black"
+            >
+              Inquiry
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
