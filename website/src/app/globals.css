@@ -2935,3 +2935,56 @@ main section h2,
     line-height: 1.72 !important;
   }
 }
+/* =====================================================
+   HOMEPAGE HERO LOGO BOX FINAL FIX
+   Makes the opening Terren logo box compact and centered
+   ===================================================== */
+
+.hero-logo-chip {
+  width: fit-content !important;
+  max-width: 380px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 8px 18px !important;
+  border-radius: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.logo-crop-hero {
+  width: 315px !important;
+  max-width: 68vw !important;
+  height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.logo-crop-hero img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  transform: translateY(-26%) scale(1.08) !important;
+  transform-origin: center center !important;
+}
+
+/* Mobile hero logo box */
+@media (max-width: 768px) {
+  .hero-logo-chip {
+    max-width: 270px !important;
+    padding: 6px 13px !important;
+    border-radius: 14px !important;
+  }
+
+  .logo-crop-hero {
+    width: 225px !important;
+    max-width: 72vw !important;
+    height: 46px !important;
+  }
+
+  .logo-crop-hero img {
+    transform: translateY(-26%) scale(1.08) !important;
+  }
+}
