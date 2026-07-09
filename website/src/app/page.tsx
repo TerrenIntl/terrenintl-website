@@ -401,22 +401,16 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-
             <form
-              name="terren-inquiry"
-              method="POST"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
-              className="rounded-[2.4rem] border border-black/10 bg-white p-7 shadow-2xl"
+            action="https://formspree.io/f/xeebbrdr"
+            method="POST"
+            className="rounded-[2.4rem] border border-black/10 bg-white p-7 shadow-2xl"
             >
-              <input type="hidden" name="form-name" value="terren-inquiry" />
-
-              <p className="hidden">
-                <label>
-                  Do not fill this out:
-                  <input name="bot-field" />
-                </label>
-              </p>
+              <input
+              type="hidden"
+              name="_subject"
+              value="New Terren Website Inquiry"
+              />
 
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
