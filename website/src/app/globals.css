@@ -2988,3 +2988,224 @@ main section h2,
     transform: translateY(-26%) scale(1.08) !important;
   }
 }
+/* =====================================================
+   HERO LOGO VISIBILITY FIX
+   Restores logo inside cream box and keeps it compact
+   ===================================================== */
+
+.hero-logo-chip {
+  width: fit-content !important;
+  max-width: 420px !important;
+  padding: 10px 22px !important;
+  border-radius: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hero-logo-chip .logo-crop-hero {
+  width: 340px !important;
+  max-width: 70vw !important;
+  height: 82px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.hero-logo-chip .logo-crop-hero img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  transform: none !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-logo-chip {
+    max-width: 300px !important;
+    padding: 8px 15px !important;
+    border-radius: 14px !important;
+  }
+
+  .hero-logo-chip .logo-crop-hero {
+    width: 245px !important;
+    max-width: 75vw !important;
+    height: 62px !important;
+  }
+
+  .hero-logo-chip .logo-crop-hero img {
+    transform: none !important;
+  }
+}
+/* =====================================================
+   FINAL HOMEPAGE HERO LOGO PROPORTION FIX
+   Compact cream box + centered larger logo
+   ===================================================== */
+
+.hero-logo-chip.logo-chip {
+  width: fit-content !important;
+  max-width: calc(100vw - 48px) !important;
+  height: auto !important;
+  padding: 9px 16px !important;
+  border-radius: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hero-logo-chip .logo-crop-hero {
+  width: 335px !important;
+  max-width: 68vw !important;
+  height: 64px !important;
+  display: block !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.hero-logo-chip .logo-crop-hero img {
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  display: block !important;
+  object-fit: initial !important;
+  object-position: center !important;
+  transform: translateY(-36%) scale(1.04) !important;
+  transform-origin: center center !important;
+}
+
+/* Mobile logo proportion */
+@media (max-width: 768px) {
+  .hero-logo-chip.logo-chip {
+    padding: 7px 12px !important;
+    border-radius: 13px !important;
+    max-width: calc(100vw - 36px) !important;
+  }
+
+  .hero-logo-chip .logo-crop-hero {
+    width: 250px !important;
+    max-width: 72vw !important;
+    height: 50px !important;
+  }
+
+  .hero-logo-chip .logo-crop-hero img {
+    transform: translateY(-36%) scale(1.04) !important;
+  }
+}
+/* =====================================================
+   FINAL NO-BLUR SCROLL STABILITY FIX
+   Prevents section/card text blur on desktop and mobile
+   ===================================================== */
+
+/* Remove all scroll-animation blur from important page elements */
+section,
+section *,
+.scroll-reveal,
+.reveal,
+.page-fade,
+.page-transition,
+.route-content,
+.route-luxury-transition,
+.container-shell,
+.soft-card,
+.dark-card,
+.light-card,
+.division-card,
+.qr-card,
+.section-title,
+.page-title,
+.hero-title,
+.section-copy,
+.muted-light,
+.muted-dark,
+.hero-media,
+.hero-media-badge {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Prevent cards/headings from getting stuck semi-transparent */
+section > .container-shell,
+.soft-card,
+.dark-card,
+.light-card,
+.division-card,
+.qr-card,
+.section-title,
+.page-title,
+.hero-title,
+.section-copy,
+.muted-light,
+.muted-dark {
+  opacity: 1 !important;
+}
+
+/* Desktop keeps movement, but no blur */
+@media (min-width: 769px) {
+  .scroll-reveal,
+  .reveal,
+  section > .container-shell,
+  .soft-card,
+  .dark-card,
+  .light-card,
+  .division-card,
+  .qr-card {
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+}
+
+/* Mobile: remove scroll-linked animation problems completely */
+@media (max-width: 768px) {
+  section,
+  section *,
+  .scroll-reveal,
+  .reveal,
+  section > .container-shell,
+  .soft-card,
+  .dark-card,
+  .light-card,
+  .division-card,
+  .qr-card,
+  .section-title,
+  .page-title,
+  .hero-title,
+  .section-copy,
+  .muted-light,
+  .muted-dark {
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    animation-timeline: auto !important;
+    animation-range: normal !important;
+  }
+
+  /* Cards and text should stay crisp on mobile */
+  .soft-card,
+  .dark-card,
+  .light-card,
+  .division-card,
+  .qr-card,
+  .section-title,
+  .page-title,
+  .hero-title,
+  .section-copy,
+  .muted-light,
+  .muted-dark {
+    transform: none !important;
+  }
+
+  /* Keep mobile page stable while scrolling */
+  section > .container-shell {
+    transform: none !important;
+  }
+
+  /* Remove blur from page transition content on mobile */
+  .route-content,
+  .page-transition,
+  .route-luxury-transition {
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+}
