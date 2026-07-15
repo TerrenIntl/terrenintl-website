@@ -450,7 +450,7 @@ export default function HomePage() {
 
                 <div>
                   <label className="text-xs font-black uppercase tracking-[0.16em] text-black/55">
-                    Phone / WhatsApp
+                    Phone
                   </label>
                   <input
                     required
