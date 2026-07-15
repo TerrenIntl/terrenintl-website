@@ -21,7 +21,7 @@ const serviceLinks = [
 const surveyItems = [
   {
     number: "01",
-    title: "Topographic Survey",
+    title: "Topography Survey",
     href: "/engineering/topographic-survey/",
     image: "/images/service-topographic-survey.jpg",
     text: "Ground levels, terrain features and site conditions captured to support design, construction and planning decisions.",
