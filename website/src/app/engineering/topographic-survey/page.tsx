@@ -73,7 +73,7 @@ export default function Page() {
           <div className="absolute inset-0">
             <img
               src="/images/service-topographic-survey.jpg"
-              alt="Topographic Survey"
+              alt="Topography Survey"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-black/68" />
@@ -85,7 +85,7 @@ export default function Page() {
               <p className="gold-label">Engineering & Survey Services</p>
 
               <h1 className="mt-6 text-[clamp(2rem,4vw,3.3rem)] font-black leading-[1.05] tracking-[-0.035em]">
-                Topographic Survey
+                Topography Survey
               </h1>
 
               <p className="section-copy mt-7 max-w-3xl text-white/76">
@@ -120,7 +120,7 @@ export default function Page() {
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Topographic survey helps project teams understand land levels,
+                Topography survey helps project teams understand land levels,
                 terrain behaviour, existing features, access routes and site
                 limitations. Terren supports infrastructure, industrial,
                 construction and development projects with field-ready survey

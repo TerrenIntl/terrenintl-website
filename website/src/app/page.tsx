@@ -24,7 +24,7 @@ const services = [
     text: "Technical survey support for site data, terrain understanding, climate inputs, hydrology, flood risk, drone IR inspection and slope-sensitive project decisions across infrastructure, oil and gas, mining, solar, industrial and construction projects.",
     button: "View Survey Services",
     tags: [
-      "Topographic Survey",
+      "Topography Survey",
       "Climate Data",
       "Hydrology",
       "Drone IR",
@@ -49,7 +49,7 @@ const services = [
 
 const surveyQuickLinks = [
   {
-    title: "Topographic Survey",
+    title: "Topography Survey",
     href: "/engineering/topographic-survey/",
   },
   {
@@ -89,7 +89,7 @@ const trustPoints = [
   "Interior Design",
   "3D & VR Visualization",
   "Engineering Survey Services",
-  "Topographic Survey",
+  "Topography Survey",
   "Hydrology & Flood Risk",
   "Drone IR Thermography",
   "Civil & Electrical Works",
@@ -388,7 +388,7 @@ export default function HomePage() {
                   <div>
                     <p className="gold-label">Phone</p>
                     <p className="mt-2 text-lg font-black">
-                      +966 53 905 7250
+                      +966 53 905 7250 / +966 53 185 0685
                     </p>
                   </div>
 
