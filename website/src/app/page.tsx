@@ -308,7 +308,7 @@ export default function HomePage() {
                 Terren supports residential, commercial, industrial and
                 infrastructure projects through interior design, fit-out works,
                 3D visualization, VR walkthroughs, engineering survey services,
-                topographic survey, hydrological and flood risk studies, drone
+                topography survey, hydrological and flood risk studies, drone
                 IR thermography, slope stabilization, civil works, electrical
                 works, material supply and manpower support.
               </p>
@@ -487,7 +487,7 @@ export default function HomePage() {
                     </option>
                     <option>Interior Design & Fit-Out</option>
                     <option>3D Visualization / VR Walkthrough</option>
-                    <option>Topographic Survey</option>
+                    <option>Topography Survey</option>
                     <option>Meteorological & Climate Data Support</option>
                     <option>Hydrological & Flood Risk Studies</option>
                     <option>Drone IR Thermography</option>
