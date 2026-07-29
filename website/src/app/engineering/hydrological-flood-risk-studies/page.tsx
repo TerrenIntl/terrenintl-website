@@ -3,10 +3,34 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pageTitle = "Hydrological & Flood Risk Studies";
+const pageDescription =
+  "Terren provides hydrological and flood risk support including catchment review, runoff understanding, drainage planning, flood exposure review and site risk reporting.";
+const pageUrl =
+  "https://terrenintl.com/engineering/hydrological-flood-risk-studies/";
+
 export const metadata: Metadata = {
-  title: "Hydrological & Flood Risk Studies | Terren",
-  description:
-    "Terren provides hydrological and flood risk support including catchment review, runoff understanding, drainage planning, flood exposure review and site risk reporting.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: pageUrl,
+    languages: {
+      en: pageUrl,
+      ar: "https://terrenintl.com/ar/engineering/hydrological-flood-risk-studies/",
+    },
+  },
+  openGraph: {
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+    url: pageUrl,
+    siteName: "Terren",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+  },
 };
 
 const capabilities = [
@@ -62,9 +86,27 @@ const applications = [
   "Development plots",
 ];
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Hydrological & Flood Risk Studies",
+  "description": "Catchment review, runoff understanding, drainage planning, flood exposure review and site risk reporting.",
+  "url": "https://terrenintl.com/engineering/hydrological-flood-risk-studies/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Terren",
+    "url": "https://terrenintl.com"
+  },
+  "areaServed": "SA"
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
@@ -89,9 +131,7 @@ export default function Page() {
               </h1>
 
               <p className="section-copy mt-7 max-w-3xl text-white/76">
-                Terren provides hydrological and flood risk support for projects
-                that require practical terrain and water-flow understanding
-                before design, construction or development.
+                Water finds the lowest point — the question is whether your site planning found it first. Terren maps how water actually moves across a site before it becomes a drainage problem after construction.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -113,16 +153,12 @@ export default function Page() {
             <div>
               <p className="gold-label">Overview</p>
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
-                Flood awareness and drainage understanding before execution.
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+                Understanding where water moves before construction begins.
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Hydrological and flood risk studies help project teams
-                understand runoff paths, drainage sensitivity, wadi influence,
-                flood exposure and low-point behaviour. Terren supports projects
-                with practical interpretation that helps planning, design
-                coordination and site risk awareness.
+                Wadi paths, runoff concentration, low-lying ground — in much of Saudi Arabia's terrain, ignoring these isn't an option. Terren reviews catchments and flow patterns to flag where flooding or drainage risk could affect a site, then turns that into practical input for road planning, industrial layouts and infrastructure corridors, before it becomes an expensive surprise mid-construction.
               </p>
             </div>
 
@@ -148,14 +184,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Technical Method</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               From catchment understanding to flood risk support.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
-                  <h3 className="text-xl font-black leading-[1.2]">
+                  <h3 className="text-xl font-bold leading-[1.2]">
                     {item.title}
                   </h3>
                   <p className="mt-4 leading-7 text-white/64">{item.text}</p>
@@ -170,14 +206,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">What We Cover</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Technical scope under hydrology and flood risk review.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
-                  <h3 className="text-lg font-black leading-[1.2]">{item}</h3>
+                  <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
                 </div>
               ))}
             </div>
@@ -189,7 +225,7 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Deliverables</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Clear reporting for drainage and flood-sensitive decisions.
             </h2>
 

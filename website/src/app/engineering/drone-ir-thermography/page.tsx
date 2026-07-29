@@ -3,10 +3,33 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pageTitle = "Drone IR Thermography";
+const pageDescription =
+  "Terren provides drone-based infrared thermography support for inspection, RGB review, thermal anomaly identification, GPS-tagged findings and field intelligence.";
+const pageUrl = "https://terrenintl.com/engineering/drone-ir-thermography/";
+
 export const metadata: Metadata = {
-  title: "Drone IR Thermography | Terren",
-  description:
-    "Terren provides drone-based infrared thermography support for inspection, RGB review, thermal anomaly identification, GPS-tagged findings and field intelligence.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: pageUrl,
+    languages: {
+      en: pageUrl,
+      ar: "https://terrenintl.com/ar/engineering/drone-ir-thermography/",
+    },
+  },
+  openGraph: {
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+    url: pageUrl,
+    siteName: "Terren",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+  },
 };
 
 const capabilities = [
@@ -62,9 +85,27 @@ const applications = [
   "Plant equipment areas",
 ];
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Drone IR Thermography",
+  "description": "Drone-based infrared thermography for inspection, RGB review, thermal anomaly identification, GPS-tagged findings and field intelligence.",
+  "url": "https://terrenintl.com/engineering/drone-ir-thermography/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Terren",
+    "url": "https://terrenintl.com"
+  },
+  "areaServed": "SA"
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
@@ -89,9 +130,7 @@ export default function Page() {
               </h1>
 
               <p className="section-copy mt-7 max-w-3xl text-white/76">
-                Terren provides drone-based infrared thermography support to
-                help project teams identify thermal patterns, hotspots,
-                anomalies and inspection priorities safely and efficiently.
+                Some faults don't show up until you look with the right eyes. Terren's drone-mounted infrared inspections catch heat anomalies on tanks, pipelines and plant structures that a ground walkthrough simply can't see.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -113,16 +152,12 @@ export default function Page() {
             <div>
               <p className="gold-label">Overview</p>
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
-                Aerial visual and thermal insight for assets and facilities.
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+                Thermal insight that ground inspection alone can't provide.
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Drone IR thermography combines aerial access with thermal
-                insight. It can support inspection of assets, facilities and
-                areas where access is difficult, where safety is a concern or
-                where thermal review can improve understanding of equipment or
-                site conditions.
+                Sending someone up a tank or across a rooftop to inspect for defects is slow and, more often than it should be, risky. Terren's drones combine standard visual footage with infrared imaging to flag hotspots, thermal irregularities and early-stage faults across hard-to-reach industrial assets — turning a manual, high-risk inspection into a faster, safer, better-documented one.
               </p>
             </div>
 
@@ -148,14 +183,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Technical Method</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               From aerial capture to actionable inspection findings.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
-                  <h3 className="text-xl font-black leading-[1.2]">
+                  <h3 className="text-xl font-bold leading-[1.2]">
                     {item.title}
                   </h3>
                   <p className="mt-4 leading-7 text-white/64">{item.text}</p>
@@ -170,14 +205,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">What We Cover</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Technical scope under drone IR thermography.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
-                  <h3 className="text-lg font-black leading-[1.2]">{item}</h3>
+                  <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
                 </div>
               ))}
             </div>
@@ -189,7 +224,7 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Deliverables</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Structured inspection outputs for asset understanding.
             </h2>
 

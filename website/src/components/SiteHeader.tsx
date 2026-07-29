@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const engineeringDropdown = [
@@ -35,6 +36,8 @@ const engineeringDropdown = [
 ];
 
 export default function SiteHeader() {
+  const pathname = usePathname();
+  const arabicHref = `/ar${pathname === "/" ? "" : pathname}`;
   const [menuOpen, setMenuOpen] = useState(false);
   const [engineeringOpen, setEngineeringOpen] = useState(false);
 
@@ -49,11 +52,15 @@ export default function SiteHeader() {
         <Link
           href="/"
           aria-label="Go to homepage"
-          className="logo-chip header-logo-chip"
+          className="logo-chip header-logo-chip terren-header-logo-badge-final"
           onClick={closeMenu}
         >
-          <span className="logo-crop logo-crop-header">
-            <img src="/images/terren-logo.png" alt="Terren logo" />
+          <span className="terren-header-logo-crop-final">
+            <img
+              src="/images/terren-logo.png"
+              alt="Terren logo"
+              className="terren-header-logo-img-final"
+            />
           </span>
         </Link>
 
@@ -100,10 +107,18 @@ export default function SiteHeader() {
           </Link>
         </nav>
 
-        {/* DESKTOP INQUIRY */}
-        <Link href="/#contact" className="cta-btn cta-gold hidden md:inline-flex">
-          Inquiry
-        </Link>
+        {/* DESKTOP INQUIRY + LANGUAGE SWITCH */}
+        <div className="hidden items-center gap-4 md:flex">
+          <Link
+            href={arabicHref}
+            className="text-sm font-black text-white/60 transition hover:text-[#d7a84f]"
+          >
+            عربي
+          </Link>
+          <Link href="/#contact" className="cta-btn cta-gold">
+            Inquiry
+          </Link>
+        </div>
 
         {/* MOBILE MENU BUTTON */}
         <button
@@ -174,6 +189,14 @@ export default function SiteHeader() {
               className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
             >
               Contact
+            </Link>
+
+            <Link
+              href={arabicHref}
+              onClick={closeMenu}
+              className="block rounded-2xl border border-[#d7a84f]/30 bg-white/[0.04] px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-[#d7a84f]"
+            >
+              عربي (Arabic)
             </Link>
 
             <Link

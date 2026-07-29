@@ -3,10 +3,34 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pageTitle = "Meteorological & Climate Data Support";
+const pageDescription =
+  "Terren supports projects with meteorological and climate data inputs including weather monitoring, met station support, climate interpretation and technical reporting.";
+const pageUrl =
+  "https://terrenintl.com/engineering/meteorological-climate-data-support/";
+
 export const metadata: Metadata = {
-  title: "Meteorological & Climate Data Support | Terren",
-  description:
-    "Terren supports projects with meteorological and climate data inputs including weather monitoring, met station support, climate interpretation and technical reporting.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: pageUrl,
+    languages: {
+      en: pageUrl,
+      ar: "https://terrenintl.com/ar/engineering/meteorological-climate-data-support/",
+    },
+  },
+  openGraph: {
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+    url: pageUrl,
+    siteName: "Terren",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+  },
 };
 
 const capabilities = [
@@ -62,9 +86,27 @@ const applications = [
   "Construction planning",
 ];
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Meteorological & Climate Data Support",
+  "description": "Weather monitoring, met station support, climate interpretation and technical reporting for project planning.",
+  "url": "https://terrenintl.com/engineering/meteorological-climate-data-support/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Terren",
+    "url": "https://terrenintl.com"
+  },
+  "areaServed": "SA"
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
@@ -89,9 +131,7 @@ export default function Page() {
               </h1>
 
               <p className="section-copy mt-7 max-w-3xl text-white/76">
-                Terren supports projects that need dependable weather-related
-                and climate-related inputs for site planning, engineering review
-                and operational understanding.
+                Wind loads, rainfall patterns, temperature extremes — the climate a site sits in shapes what gets built there. Terren gathers and interprets that weather data so it stops being a guess and starts being an input.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -113,16 +153,12 @@ export default function Page() {
             <div>
               <p className="gold-label">Overview</p>
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
-                Climate understanding for better project planning.
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+                Weather data built for planning, not just archives.
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Meteorological and climate data support helps project teams
-                understand weather exposure, environmental conditions and
-                long-term site factors. This service can support energy,
-                infrastructure, industrial and remote-site projects where climate
-                conditions affect planning, design review or execution.
+                Energy and infrastructure projects in particular live or die on climate assumptions made years before construction starts. Terren works with weather stations, sensors and monitoring data to build a clear picture of a site's exposure — wind, temperature, humidity, rainfall, solar conditions — and turns that into something planning and design teams can actually reference, not just a folder of raw numbers.
               </p>
             </div>
 
@@ -148,14 +184,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Technical Method</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Weather and climate inputs arranged for project use.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
-                  <h3 className="text-xl font-black leading-[1.2]">
+                  <h3 className="text-xl font-bold leading-[1.2]">
                     {item.title}
                   </h3>
                   <p className="mt-4 leading-7 text-white/64">{item.text}</p>
@@ -170,14 +206,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">What We Cover</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Technical scope under climate data support.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
-                  <h3 className="text-lg font-black leading-[1.2]">{item}</h3>
+                  <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
                 </div>
               ))}
             </div>
@@ -189,7 +225,7 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Deliverables</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Reporting outputs for planning and review.
             </h2>
 

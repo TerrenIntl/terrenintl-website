@@ -3,10 +3,33 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pageTitle = "Slope Stabilization";
+const pageDescription =
+  "Terren supports slope stabilization projects with terrain review, cut slope assessment, erosion risk review, slope drainage, retaining structures and engineering coordination.";
+const pageUrl = "https://terrenintl.com/engineering/slope-stabilization/";
+
 export const metadata: Metadata = {
-  title: "Slope Stabilization | Terren",
-  description:
-    "Terren supports slope stabilization projects with terrain review, cut slope assessment, erosion risk review, slope drainage, retaining structures and engineering coordination.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: pageUrl,
+    languages: {
+      en: pageUrl,
+      ar: "https://terrenintl.com/ar/engineering/slope-stabilization/",
+    },
+  },
+  openGraph: {
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+    url: pageUrl,
+    siteName: "Terren",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+  },
 };
 
 const capabilities = [
@@ -62,9 +85,27 @@ const applications = [
   "Slope-sensitive sites",
 ];
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Slope Stabilization",
+  "description": "Terrain review, cut slope assessment, erosion risk review, slope drainage, retaining structures and engineering coordination.",
+  "url": "https://terrenintl.com/engineering/slope-stabilization/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Terren",
+    "url": "https://terrenintl.com"
+  },
+  "areaServed": "SA"
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
@@ -89,9 +130,7 @@ export default function Page() {
               </h1>
 
               <p className="section-copy mt-7 max-w-3xl text-white/76">
-                Terren supports slope-related project needs with practical
-                terrain review, stabilization planning inputs and site-focused
-                engineering coordination.
+                A slope that looks stable today can become a safety and access problem the first time it rains hard. Terren reviews terrain condition before that becomes your problem, not after.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -113,16 +152,12 @@ export default function Page() {
             <div>
               <p className="gold-label">Overview</p>
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
-                Slope-sensitive support for safer terrain decisions.
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+                Catching instability before it becomes a failure.
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Slope stabilization support helps project teams understand
-                terrain condition, erosion risk, drainage behaviour and
-                practical intervention considerations. Terren supports road,
-                infrastructure, industrial and development projects where slope
-                behaviour affects safety, access or long-term performance.
+                Cut slopes, embankments and roadside terrain all carry a risk profile that's easy to underestimate until something moves. Terren reviews erosion signs, drainage behaviour and slope geometry on-site, then works through practical stabilization options — retaining structures, drainage improvements, surface protection — so road and infrastructure projects aren't caught off guard by ground that shifts after construction is already underway.
               </p>
             </div>
 
@@ -148,14 +183,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Technical Method</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               From slope review to stabilization planning support.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
-                  <h3 className="text-xl font-black leading-[1.2]">
+                  <h3 className="text-xl font-bold leading-[1.2]">
                     {item.title}
                   </h3>
                   <p className="mt-4 leading-7 text-white/64">{item.text}</p>
@@ -170,14 +205,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">What We Cover</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Technical scope under slope stabilization.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
-                  <h3 className="text-lg font-black leading-[1.2]">{item}</h3>
+                  <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
                 </div>
               ))}
             </div>
@@ -189,7 +224,7 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Deliverables</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Practical documentation for slope-sensitive works.
             </h2>
 

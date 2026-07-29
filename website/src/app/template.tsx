@@ -8,9 +8,13 @@ export default function Template({ children }: { children: ReactNode }) {
         <div className="luxury-loader-panel luxury-loader-right" />
 
         <div className="luxury-loader-logo">
-          <div className="logo-chip header-logo-chip">
-            <span className="logo-crop logo-crop-footer">
-              <img src="/images/terren-logo.png" alt="Terren logo" />
+          <div className="logo-chip terren-logo-badge-final">
+            <span className="terren-logo-crop-final">
+              <img
+                src="/images/terren-logo.png"
+                alt="Terren logo"
+                className="terren-logo-img-final"
+              />
             </span>
           </div>
           <div className="luxury-loader-line" />

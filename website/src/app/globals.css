@@ -28,6 +28,10 @@ body {
   overflow-x: hidden;
 }
 
+.lang-ar {
+  font-family: "Cairo", Arial, Helvetica, sans-serif;
+}
+
 section {
   scroll-margin-top: 92px;
 }
@@ -1696,11 +1700,11 @@ section {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(215, 168, 79, 0.18),
+    rgba(215, 168, 79, 0.1),
     transparent
   );
   transform: translateX(-130%);
-  animation: goldSweep 6s ease-in-out infinite;
+  animation: goldSweep 9s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -2744,7 +2748,7 @@ html {
   font-size: clamp(1.15rem, 1.9vw, 1.85rem) !important;
   line-height: 1.24 !important;
   letter-spacing: -0.012em !important;
-  font-weight: 850 !important;
+  font-weight: 900 !important;
   max-width: 560px !important;
 }
 
@@ -2753,8 +2757,8 @@ html {
 .section-title {
   font-size: clamp(1.32rem, 2.05vw, 2.05rem) !important;
   line-height: 1.18 !important;
-  letter-spacing: -0.018em !important;
-  font-weight: 850 !important;
+  letter-spacing: -0.014em !important;
+  font-weight: 700 !important;
   max-width: 720px !important;
 }
 
@@ -2764,7 +2768,7 @@ html {
   font-size: clamp(1.65rem, 3vw, 2.85rem) !important;
   line-height: 1.1 !important;
   letter-spacing: -0.028em !important;
-  font-weight: 850 !important;
+  font-weight: 900 !important;
   max-width: 760px !important;
 }
 
@@ -3208,4 +3212,185 @@ section > .container-shell,
     filter: none !important;
     -webkit-filter: none !important;
   }
+}
+
+/* =====================================================
+   TRUE FIX: HOMEPAGE HERO LOGO BOX
+   The logo image itself is a wide rectangle (~1.46:1).
+   Earlier fixes forced it into a short/wide box (335x64)
+   that didn't match, requiring crop + transform hacks that
+   never centered it correctly. This sizes the box to the
+   logo's real proportions instead, so no cropping is needed.
+   ===================================================== */
+
+.hero-logo-chip.logo-chip {
+  width: fit-content !important;
+  max-width: calc(100vw - 48px) !important;
+  height: auto !important;
+  padding: 8px 14px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hero-logo-chip .logo-crop-hero {
+  width: 200px !important;
+  height: 133px !important;
+  max-width: 55vw !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+
+.hero-logo-chip .logo-crop-hero img {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  .hero-logo-chip.logo-chip {
+    padding: 6px 11px !important;
+    border-radius: 10px !important;
+  }
+
+  .hero-logo-chip .logo-crop-hero {
+    width: 150px !important;
+    height: 100px !important;
+    max-width: 58vw !important;
+  }
+}
+
+/* =====================================================
+   FRESH LOGO BOX FIX — brand-new classes, zero conflicts.
+   If this doesn't render correctly, the issue is that the
+   browser isn't loading this CSS file at all (cache or
+   wrong dev server), not the CSS logic itself.
+   ===================================================== */
+
+.terren-logo-badge-final {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+}
+
+.terren-logo-crop-final {
+  width: 220px;
+  height: 38px;
+  max-width: 55vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.terren-logo-crop-final .terren-logo-img-final {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .terren-logo-badge-final {
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+
+  .terren-logo-crop-final {
+    width: 165px;
+    height: 28px;
+    max-width: 58vw;
+  }
+}
+
+/* Header logo */
+.terren-header-logo-badge-final {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+.terren-header-logo-crop-final {
+  width: 150px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.terren-header-logo-crop-final .terren-header-logo-img-final {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .terren-header-logo-crop-final {
+    width: 115px;
+    height: 20px;
+  }
+}
+
+/* Footer logo */
+.terren-footer-logo-badge-final {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+.terren-footer-logo-crop-final {
+  width: 150px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.terren-footer-logo-crop-final .terren-footer-logo-img-final {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
+  transform: none;
 }

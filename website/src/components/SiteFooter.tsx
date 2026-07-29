@@ -2,9 +2,13 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-white/10 bg-black py-12 text-white">
       <div className="container-shell flex flex-col items-center justify-between gap-7 md:flex-row">
-        <div className="logo-chip header-logo-chip">
-          <span className="logo-crop logo-crop-footer">
-            <img src="/images/terren-logo.png" alt="Terren logo" />
+        <div className="logo-chip header-logo-chip terren-footer-logo-badge-final">
+          <span className="terren-footer-logo-crop-final">
+            <img
+              src="/images/terren-logo.png"
+              alt="Terren logo"
+              className="terren-footer-logo-img-final"
+            />
           </span>
         </div>
 

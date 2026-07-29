@@ -1,13 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://terrenintl.com/",
+    languages: {
+      en: "https://terrenintl.com/",
+      ar: "https://terrenintl.com/ar/",
+    },
+  },
+};
 
 const services = [
   {
     title: "Interior Design & Fit-Out",
     href: "/interiors/",
     image: "/images/interior-hero.png",
-    text: "Residential and commercial interior design, concept development, 3D visualization, VR walkthroughs, material selection, shop drawings and fit-out coordination for refined spaces.",
+    text: "From first concept to final walkthrough: 3D visuals, material selection, shop drawings and fit-out coordination for refined residential and commercial spaces.",
     button: "Explore Interiors",
     tags: [
       "Interior Design",
@@ -21,7 +32,7 @@ const services = [
     title: "Engineering & Survey Services",
     href: "/engineering/#survey",
     image: "/images/service-topographic-survey.jpg",
-    text: "Technical survey support for site data, terrain understanding, climate inputs, hydrology, flood risk, drone IR inspection and slope-sensitive project decisions across infrastructure, oil and gas, mining, solar, industrial and construction projects.",
+    text: "Terrain data, climate inputs, flood risk and thermal inspection — the technical groundwork infrastructure, oil and gas, mining and industrial projects need before a single design decision gets made.",
     button: "View Survey Services",
     tags: [
       "Topography Survey",
@@ -35,7 +46,7 @@ const services = [
     title: "Construction, Supply & Site Support",
     href: "/engineering/",
     image: "/images/hero-worker-plant.png",
-    text: "Civil works, electrical works, industrial material supply, manpower support and project resource readiness for contractors, consultants, developers and industrial project teams.",
+    text: "Civil and electrical works, material sourcing and the right workforce on site — the execution side of a project, handled for contractors, consultants and developers.",
     button: "Explore Engineering",
     tags: [
       "Civil Works",
@@ -73,15 +84,15 @@ const surveyQuickLinks = [
 const capabilityCards = [
   {
     title: "Visualize",
-    text: "Interior concepts, 3D visuals, VR walkthroughs, material palettes and spatial direction before execution begins.",
+    text: "Concepts, 3D visuals and VR walkthroughs that let you see a space before a single wall is built.",
   },
   {
     title: "Survey",
-    text: "Topographic survey, terrain data, hydrology, climate inputs, drone IR thermography and slope review support.",
+    text: "Terrain, hydrology, climate and thermal data — the technical picture a project needs before ground gets broken.",
   },
   {
     title: "Support",
-    text: "Fit-out coordination, civil works, electrical works, material supply, manpower support and project readiness.",
+    text: "Civil works, electrical works, materials and manpower, coordinated so a project actually gets finished, not just started.",
   },
 ];
 
@@ -112,23 +123,23 @@ export default function HomePage() {
               <p className="gold-label">Interiors • Survey • Project Support</p>
 
               <div className="mt-8">
-                <div className="logo-chip hero-logo-chip sweep">
-                  <span className="logo-crop logo-crop-hero">
-                    <img src="/images/terren-logo.png" alt="Terren logo" />
+                <div className="logo-chip sweep terren-logo-badge-final">
+                  <span className="terren-logo-crop-final">
+                    <img
+                      src="/images/terren-logo.png"
+                      alt="Terren logo"
+                      className="terren-logo-img-final"
+                    />
                   </span>
                 </div>
               </div>
 
               <h1 className="hero-title mt-10 max-w-5xl">
-                Refined interiors. Reliable project support.
+                Spaces designed with intention. Sites managed with discipline.
               </h1>
 
               <p className="section-copy mt-8 max-w-3xl muted-light">
-                Terren supports projects across Saudi Arabia and selected
-                regional markets through interior design, fit-out works, 3D
-                visualization, VR walkthroughs, engineering survey services,
-                civil works, electrical works, material supply and manpower
-                support.
+                Terren works across two very different kinds of projects: refined interior spaces shaped through design, visualization and disciplined fit-out, and technical engineering work — survey, civil, electrical and material supply — for sites across Saudi Arabia where precision actually matters.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -168,14 +179,11 @@ export default function HomePage() {
               <p className="gold-label">Our Services</p>
 
               <h2 className="section-title mt-5">
-                Integrated support for spaces, sites and technical projects.
+                Spaces, sites, and everything technical in between.
               </h2>
 
               <p className="section-copy mt-6 muted-light">
-                Terren presents three clear service paths: interior design and
-                fit-out for spaces, engineering survey services for technical
-                site requirements, and project support for construction, supply
-                and manpower needs.
+                Whether the job is a living room or a job site, Terren works in three lanes: interior design and fit-out, engineering and survey work, and the construction resources — civil, electrical, materials, manpower — that keep a project moving.
               </p>
             </div>
 
@@ -265,14 +273,12 @@ export default function HomePage() {
                 <p className="dark-label">Capabilities</p>
 
                 <h2 className="section-title mt-5 text-black">
-                  Visualize. Survey. Support.
+                  Visualize. Survey. Deliver.
                 </h2>
               </div>
 
               <p className="section-copy text-black/68">
-                A practical workflow for clients who need design clarity,
-                technical understanding and project readiness under one
-                coordinated brand.
+                Design clarity, technical accuracy and execution readiness — most firms are strong in one of these. Terren was built to hold all three under one roof.
               </p>
             </div>
 
@@ -299,24 +305,17 @@ export default function HomePage() {
               <p className="dark-label">About Terren</p>
 
               <h2 className="section-title mt-5 text-black">
-                Saudi Arabia-based support for spaces, sites and projects.
+                Built in Saudi Arabia, for Saudi Arabia's project demands.
               </h2>
             </div>
 
             <div>
               <p className="section-copy text-black/70">
-                Terren supports residential, commercial, industrial and
-                infrastructure projects through interior design, fit-out works,
-                3D visualization, VR walkthroughs, engineering survey services,
-                topography survey, hydrological and flood risk studies, drone
-                IR thermography, slope stabilization, civil works, electrical
-                works, material supply and manpower support.
+                Terren works both ends of the project spectrum — refined interior spaces on one side, technical survey and industrial construction support on the other. It's an unusual combination, but the underlying discipline is the same: get the details right before they become expensive to fix.
               </p>
 
               <p className="section-copy mt-6 text-black/70">
-                Our work is built around clear communication, practical
-                coordination and reliable project support for clients across
-                Saudi Arabia and selected regional project requirements.
+                That means real coordination between design and execution, straightforward communication with clients, and a standard of follow-through that doesn't change based on project size — across Saudi Arabia and select regional work.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">
@@ -334,19 +333,19 @@ export default function HomePage() {
                 {[
                   {
                     title: "Clear Visuals",
-                    text: "3D, VR and visual review before interior execution.",
+                    text: "See the space in 3D and VR before a single material order goes out.",
                   },
                   {
                     title: "Reliable Data",
-                    text: "Survey, terrain, hydrology, climate and inspection support.",
+                    text: "Field-verified terrain, climate and hydrology data, not assumptions.",
                   },
                   {
                     title: "Project Readiness",
-                    text: "Materials, manpower and execution coordination.",
+                    text: "The materials and workforce lined up before they're needed, not after.",
                   },
                   {
                     title: "Saudi Arabia Focus",
-                    text: "Project support across Saudi Arabia and selected regional requirements.",
+                    text: "Deep familiarity with Saudi project conditions, regulations and terrain.",
                   },
                 ].map((item) => (
                   <div key={item.title} className="light-card soft-card p-6">

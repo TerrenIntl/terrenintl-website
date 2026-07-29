@@ -3,10 +3,33 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pageTitle = "Topographic Survey";
+const pageDescription =
+  "Terren supports topographic survey work including UAV survey, GNSS control, RTK and PPK workflows, contours, orthophotos, CAD, GIS and engineering-ready terrain deliverables.";
+const pageUrl = "https://terrenintl.com/engineering/topographic-survey/";
+
 export const metadata: Metadata = {
-  title: "Topographic Survey | Terren",
-  description:
-    "Terren supports topographic survey work including UAV survey, GNSS control, RTK and PPK workflows, contours, orthophotos, CAD, GIS and engineering-ready terrain deliverables.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: pageUrl,
+    languages: {
+      en: pageUrl,
+      ar: "https://terrenintl.com/ar/engineering/topographic-survey/",
+    },
+  },
+  openGraph: {
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+    url: pageUrl,
+    siteName: "Terren",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${pageTitle} | Terren`,
+    description: pageDescription,
+  },
 };
 
 const capabilities = [
@@ -62,9 +85,27 @@ const applications = [
   "Construction planning",
 ];
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Topographic Survey",
+  "description": "UAV survey, GNSS control, RTK and PPK workflows, contours, orthophotos, CAD, GIS and engineering-ready terrain deliverables.",
+  "url": "https://terrenintl.com/engineering/topographic-survey/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Terren",
+    "url": "https://terrenintl.com"
+  },
+  "areaServed": "SA"
+};
+
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
@@ -89,10 +130,7 @@ export default function Page() {
               </h1>
 
               <p className="section-copy mt-7 max-w-3xl text-white/76">
-                Terren supports planning, design and construction teams with
-                topographic survey services that clarify terrain, levels, site
-                features, access conditions and project constraints before
-                execution begins.
+                Every design decision starts with knowing the ground you're building on. Terren's topographic survey work turns raw terrain into levels, contours and site data your engineers can actually design against.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -114,18 +152,12 @@ export default function Page() {
             <div>
               <p className="gold-label">Overview</p>
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
-                Terrain understanding for engineering and construction
-                decisions.
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+                Know the ground before you build on it.
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Topography survey helps project teams understand land levels,
-                terrain behaviour, existing features, access routes and site
-                limitations. Terren supports infrastructure, industrial,
-                construction and development projects with field-ready survey
-                information that can be used for planning, design coordination
-                and execution support.
+                Before a foundation is poured or a road is aligned, someone has to answer basic questions: how does this land actually sit? Where are the access points, obstructions and elevation changes that will shape the build? Terren's survey teams capture that picture in the field and turn it into data that infrastructure, industrial and development projects can build from — accurate, current, and ready for the next stage of design.
               </p>
             </div>
 
@@ -151,14 +183,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Technical Method</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               From site data capture to engineering-ready survey outputs.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
-                  <h3 className="text-xl font-black leading-[1.2]">
+                  <h3 className="text-xl font-bold leading-[1.2]">
                     {item.title}
                   </h3>
                   <p className="mt-4 leading-7 text-white/64">{item.text}</p>
@@ -173,14 +205,14 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">What We Cover</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Technical scope under topographic survey.
             </h2>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
-                  <h3 className="text-lg font-black leading-[1.2]">{item}</h3>
+                  <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
                 </div>
               ))}
             </div>
@@ -192,7 +224,7 @@ export default function Page() {
           <div className="container-shell">
             <p className="gold-label">Deliverables</p>
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-black leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
               Structured outputs that support project decisions.
             </h2>
 

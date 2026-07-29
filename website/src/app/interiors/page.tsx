@@ -2,10 +2,33 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+const pageTitle = "Terren Interiors | Interior Design & Fit-Out Works";
+const pageDescription =
+  "Terren Interiors provides concept design, 3D visualization, fit-out works, shop drawings, gypsum and decor, and VR walkthrough review for refined residential and commercial interiors.";
+const pageUrl = "https://terrenintl.com/interiors/";
+
 export const metadata: Metadata = {
-  title: "Terren Interiors | Interior Design & Fit-Out Works",
-  description:
-    "Terren Interiors provides concept design, 3D visualization, fit-out works, shop drawings, gypsum and decor, and VR walkthrough review for refined residential and commercial interiors.",
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: pageUrl,
+    languages: {
+      en: pageUrl,
+      ar: "https://terrenintl.com/ar/interiors/",
+    },
+  },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    url: pageUrl,
+    siteName: "Terren",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: pageTitle,
+    description: pageDescription,
+  },
 };
 
 const vrUrl = "https://www.keypano.com/v/8v94_487d7a746-1776270418.html";
@@ -112,9 +135,27 @@ const whyTerren = [
   "Client-first process",
 ];
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Interior Design & Fit-Out",
+  "description": "Concept design, 3D visualization, fit-out works, shop drawings, gypsum and decor, and VR walkthrough review for refined residential and commercial interiors.",
+  "url": "https://terrenintl.com/interiors/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Terren",
+    "url": "https://terrenintl.com"
+  },
+  "areaServed": "SA"
+};
+
 export default function InteriorsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
       <SiteHeader />
 
       <main className="bg-[#fbf4e8] text-black">
@@ -139,9 +180,7 @@ export default function InteriorsPage() {
               </h1>
 
               <p className="mt-8 max-w-2xl text-lg leading-8 text-black/70">
-                Refined interiors shaped through concept design, 3D
-                visualization, technical drawings, material selection, VR review
-                and disciplined fit-out execution.
+                A space rarely turns out the way you imagined it — unless someone maps every layout, material and light source before construction starts. That's the discipline Terren brings to every interior.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -188,10 +227,7 @@ export default function InteriorsPage() {
 
             <div className="rounded-[2.4rem] border border-black/10 bg-white/70 p-8 shadow-xl backdrop-blur-xl">
               <p className="section-copy text-black/70">
-                Terren is an interior design and fit-out partner focused on
-                refined residential and commercial spaces. We connect concept
-                design, 3D visualization, technical drawings, material
-                selection and site execution into one clear process.
+                Most interior projects lose something between the concept board and the finished room — a material substituted here, a detail simplified there. Terren closes that gap by keeping design, drawings and site execution under one accountable process, from first sketch to final walkthrough.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -221,8 +257,7 @@ export default function InteriorsPage() {
                 Integrated interior design and fit-out services.
               </h2>
               <p className="section-copy mt-6 text-white/65">
-                A single coordinated path from creative direction to site-ready
-                documentation and final execution.
+                Six disciplines, one continuous handoff — nothing gets lost translating a concept into something buildable.
               </p>
             </div>
 
@@ -232,10 +267,8 @@ export default function InteriorsPage() {
                   key={service.title}
                   className="soft-card border border-white/10 bg-white/[0.055] p-7 backdrop-blur-xl"
                 >
-                  <p className="text-sm font-black text-[#d7a84f]">
-                    {service.number}
-                  </p>
-                  <h3 className="mt-5 text-2xl font-black tracking-[-0.04em] text-white">
+                  <span className="block h-[3px] w-8 rounded-full bg-[#d7a84f]" />
+                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.04em] text-white">
                     {service.title}
                   </h3>
                   <p className="mt-4 leading-7 text-white/62">
@@ -298,8 +331,7 @@ export default function InteriorsPage() {
                 Real spaces. Real visual direction.
               </h2>
               <p className="section-copy mt-6 text-black/68">
-                A compact gallery that shows Terren’s design capability without
-                overwhelming the website.
+                A few completed spaces, shown in enough detail to see how a concept actually holds up once it's built.
               </p>
             </div>
 
@@ -341,9 +373,7 @@ export default function InteriorsPage() {
                 Dining and kitchen spaces designed as the heart of the home.
               </h2>
               <p className="section-copy mt-7 text-white/65">
-                The strongest interiors connect beauty with routine. Dining and
-                kitchen areas are planned for family use, hosting, storage,
-                lighting and clear circulation.
+                The strongest interiors connect beauty with routine. Dining and kitchen spaces get the same attention to storage, lighting and everyday movement as the rooms meant to impress.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -387,10 +417,7 @@ export default function InteriorsPage() {
               </h2>
 
               <p className="section-copy mt-7 max-w-3xl text-black/68">
-                A dedicated 360-degree walkthrough helps clients understand
-                scale, spatial flow, lighting and material balance before final
-                site execution. Users can scan the QR code or open the
-                walkthrough directly in a new tab.
+                Photos and drawings only tell you so much. A 360-degree walkthrough lets clients feel the scale and light of a space before a single wall goes up. Scan the QR code or open the walkthrough directly in a new tab.
               </p>
 
               <div className="mt-10 grid gap-5 sm:grid-cols-3">
@@ -456,22 +483,18 @@ export default function InteriorsPage() {
                 A design-and-build mindset for premium fit-out delivery.
               </h2>
               <p className="section-copy mt-7 text-black/68">
-                Clients choose Terren when they want a polished design language,
-                clear communication and execution that respects the approved
-                details.
+                Design taste is common. Following through on it — keeping the approved details intact through months of site work — is where most fit-out partners fall short. That consistency is what clients come back for.
               </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {whyTerren.map((item, index) => (
+              {whyTerren.map((item) => (
                 <div
                   key={item}
                   className="soft-card border border-black/10 bg-white/75 p-6 shadow-sm backdrop-blur"
                 >
-                  <p className="text-sm font-black text-[#b98731]">
-                    0{index + 1}
-                  </p>
-                  <h3 className="mt-4 text-xl font-black text-black">
+                  <span className="block h-[3px] w-7 rounded-full bg-[#b98731]" />
+                  <h3 className="mt-4 text-xl font-bold text-black">
                     {item}
                   </h3>
                 </div>
