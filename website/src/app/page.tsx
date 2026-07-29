@@ -387,7 +387,7 @@ export default function HomePage() {
                   <div>
                     <p className="gold-label">Phone</p>
                     <p className="mt-2 text-lg font-black">
-                      +966 53 905 7250 / +966 53 185 0685
+                      +966 59 199 2865 / +966 53 185 0685
                     </p>
                   </div>
 

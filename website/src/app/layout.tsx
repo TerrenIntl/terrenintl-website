@@ -31,6 +31,25 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Terren",
+  alternateName: "Terren International",
+  url: "https://terrenintl.com",
+  logo: "https://terrenintl.com/images/terren-logo.png",
+  image: "https://terrenintl.com/images/terren-logo.png",
+  email: "info@terrenintl.com",
+  telephone: "+966591992865",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "SA",
+  },
+  areaServed: "SA",
+  description:
+    "Terren provides interior design, fit-out works, engineering, construction, material supply and industrial project support in Saudi Arabia.",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -48,6 +67,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
       <body>
