@@ -138,7 +138,7 @@ export default function EngineeringPage() {
               </h1>
 
               <p className="section-copy mt-7 max-w-4xl muted-light">
-                When a project needs reliable ground data, skilled hands on site, or materials that arrive on schedule, Terren fills the gap between planning and execution — through survey and engineering, civil and electrical works, and material and manpower supply.
+                When a project needs reliable ground data, skilled hands on site, or materials that arrive on schedule, Terren fills the gap between planning and execution — through survey and engineering, civil and electrical works, and material and manpower supply. Our teams work on sites across Riyadh, Jeddah, Dammam, Khobar and Jubail's industrial zones, and throughout the wider Eastern Province.
               </p>
             </div>
 

@@ -227,7 +227,7 @@ export default function InteriorsPage() {
 
             <div className="rounded-[2.4rem] border border-black/10 bg-white/70 p-8 shadow-xl backdrop-blur-xl">
               <p className="section-copy text-black/70">
-                Most interior projects lose something between the concept board and the finished room — a material substituted here, a detail simplified there. Terren closes that gap by keeping design, drawings and site execution under one accountable process, from first sketch to final walkthrough.
+                Most interior projects lose something between the concept board and the finished room — a material substituted here, a detail simplified there. Terren closes that gap by keeping design, drawings and site execution under one accountable process, from first sketch to final walkthrough. Our interior design and fit-out projects span homes and commercial spaces across Riyadh, Jeddah and Khobar.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-3">

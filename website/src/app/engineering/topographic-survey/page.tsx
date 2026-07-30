@@ -157,7 +157,7 @@ export default function Page() {
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Before a foundation is poured or a road is aligned, someone has to answer basic questions: how does this land actually sit? Where are the access points, obstructions and elevation changes that will shape the build? Terren's survey teams capture that picture in the field and turn it into data that infrastructure, industrial and development projects can build from — accurate, current, and ready for the next stage of design.
+                Before a foundation is poured or a road is aligned, someone has to answer basic questions: how does this land actually sit? Where are the access points, obstructions and elevation changes that will shape the build? Terren's survey teams capture that picture in the field and turn it into data that infrastructure, industrial and development projects can build from — accurate, current, and ready for the next stage of design. Our topographic survey work covers sites across Riyadh, Jeddah, Dammam and Jubail's industrial zones, along with remote and regional project locations throughout Saudi Arabia.
               </p>
             </div>
 

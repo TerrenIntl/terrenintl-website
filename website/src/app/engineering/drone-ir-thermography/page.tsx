@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 const pageTitle = "Drone IR Thermography";
 const pageDescription =
-  "Terren provides drone-based infrared thermography support for inspection, RGB review, thermal anomaly identification, GPS-tagged findings and field intelligence.";
+  "Terren provides drone-based infrared thermography for industrial and solar farm inspection across Saudi Arabia, including Jubail, Yanbu, Riyadh, Dammam and Jeddah \u2014 thermal anomaly identification, RGB review and GPS-tagged findings.";
 const pageUrl = "https://terrenintl.com/engineering/drone-ir-thermography/";
 
 export const metadata: Metadata = {
@@ -78,7 +78,7 @@ const applications = [
   "Industrial facilities",
   "Oil & gas assets",
   "Electrical systems",
-  "Solar-related inspection support",
+  "Solar panel & solar farm inspection",
   "Remote assets",
   "Difficult-access structures",
   "Tanks and pipelines",
@@ -89,7 +89,7 @@ const pageSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Drone IR Thermography",
-  "description": "Drone-based infrared thermography for inspection, RGB review, thermal anomaly identification, GPS-tagged findings and field intelligence.",
+  "description": "Drone-based infrared thermography for industrial and solar farm inspection, RGB review, thermal anomaly identification, GPS-tagged findings and field intelligence.",
   "url": "https://terrenintl.com/engineering/drone-ir-thermography/",
   "provider": {
     "@type": "Organization",
@@ -157,7 +157,7 @@ export default function Page() {
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Sending someone up a tank or across a rooftop to inspect for defects is slow and, more often than it should be, risky. Terren's drones combine standard visual footage with infrared imaging to flag hotspots, thermal irregularities and early-stage faults across hard-to-reach industrial assets — turning a manual, high-risk inspection into a faster, safer, better-documented one.
+                Sending someone up a tank or across a rooftop to inspect for defects is slow and, more often than it should be, risky. Terren's drones combine standard visual footage with infrared imaging to flag hotspots, thermal irregularities and early-stage faults across hard-to-reach industrial assets — turning a manual, high-risk inspection into a faster, safer, better-documented one. This includes solar farm and solar panel inspection, where thermal imaging quickly identifies underperforming cells and hot spots that cut into energy output. Our thermography teams regularly work across Jubail and Yanbu's petrochemical and industrial complexes, along with plant, facility and solar site inspections in Riyadh, Dammam and Jeddah.
               </p>
             </div>
 

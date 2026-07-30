@@ -315,7 +315,7 @@ export default function HomePage() {
               </p>
 
               <p className="section-copy mt-6 text-black/70">
-                That means real coordination between design and execution, straightforward communication with clients, and a standard of follow-through that doesn't change based on project size — across Saudi Arabia and select regional work.
+                That means real coordination between design and execution, straightforward communication with clients, and a standard of follow-through that doesn't change based on project size. Our teams work across Riyadh, Jeddah, Dammam, Khobar and Jubail, and on select regional projects beyond Saudi Arabia.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">

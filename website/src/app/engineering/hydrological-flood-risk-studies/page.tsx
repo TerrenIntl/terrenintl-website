@@ -5,7 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 const pageTitle = "Hydrological & Flood Risk Studies";
 const pageDescription =
-  "Terren provides hydrological and flood risk support including catchment review, runoff understanding, drainage planning, flood exposure review and site risk reporting.";
+  "Terren provides hydrological and flood risk studies for projects across Saudi Arabia, including Jeddah, Riyadh and Dammam \u2014 catchment review, runoff understanding, drainage planning and flood exposure reporting.";
 const pageUrl =
   "https://terrenintl.com/engineering/hydrological-flood-risk-studies/";
 
@@ -158,7 +158,7 @@ export default function Page() {
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Wadi paths, runoff concentration, low-lying ground — in much of Saudi Arabia's terrain, ignoring these isn't an option. Terren reviews catchments and flow patterns to flag where flooding or drainage risk could affect a site, then turns that into practical input for road planning, industrial layouts and infrastructure corridors, before it becomes an expensive surprise mid-construction.
+                Wadi paths, runoff concentration, low-lying ground — in much of Saudi Arabia's terrain, ignoring these isn't an option. Flood risk is a defined planning concern in cities like Jeddah, where drainage capacity and wadi behaviour directly affect site safety — the same considerations Terren applies to projects across Riyadh, Dammam and other flood-sensitive regions. We review catchments and flow patterns to flag where flooding or drainage risk could affect a site, then turn that into practical input for road planning, industrial layouts and infrastructure corridors, before it becomes an expensive surprise mid-construction.
               </p>
             </div>
 

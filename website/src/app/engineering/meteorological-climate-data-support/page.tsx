@@ -158,7 +158,7 @@ export default function Page() {
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Energy and infrastructure projects in particular live or die on climate assumptions made years before construction starts. Terren works with weather stations, sensors and monitoring data to build a clear picture of a site's exposure — wind, temperature, humidity, rainfall, solar conditions — and turns that into something planning and design teams can actually reference, not just a folder of raw numbers.
+                Energy and infrastructure projects in particular live or die on climate assumptions made years before construction starts. Terren works with weather stations, sensors and monitoring data to build a clear picture of a site's exposure — wind, temperature, humidity, rainfall, solar conditions — and turns that into something planning and design teams can actually reference, not just a folder of raw numbers. This includes solar and wind project sites near Yanbu and Jubail, as well as infrastructure planning in Riyadh, Jeddah and Dammam.
               </p>
             </div>
 

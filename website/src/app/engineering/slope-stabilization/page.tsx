@@ -157,7 +157,7 @@ export default function Page() {
               </h2>
 
               <p className="section-copy mt-6 text-white/70">
-                Cut slopes, embankments and roadside terrain all carry a risk profile that's easy to underestimate until something moves. Terren reviews erosion signs, drainage behaviour and slope geometry on-site, then works through practical stabilization options — retaining structures, drainage improvements, surface protection — so road and infrastructure projects aren't caught off guard by ground that shifts after construction is already underway.
+                Cut slopes, embankments and roadside terrain all carry a risk profile that's easy to underestimate until something moves. Terren reviews erosion signs, drainage behaviour and slope geometry on-site, then works through practical stabilization options — retaining structures, drainage improvements, surface protection — so road and infrastructure projects aren't caught off guard by ground that shifts after construction is already underway. This work spans road and infrastructure projects across Riyadh, Jeddah and the Eastern Province's industrial corridors, including Jubail and Dammam.
               </p>
             </div>
 
