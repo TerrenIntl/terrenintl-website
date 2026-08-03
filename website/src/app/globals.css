@@ -25,7 +25,7 @@ body {
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .lang-ar {
@@ -784,9 +784,6 @@ section {
   animation: imageBreath 12s ease-in-out infinite;
 }
 
-.dark-card,
-.light-card,
-.division-card,
 .qr-card {
   will-change: transform;
 }
@@ -879,7 +876,7 @@ body {
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -949,23 +946,102 @@ section {
   height: 100%;
   width: 50%;
   background:
-    radial-gradient(circle at center, rgba(215, 168, 79, 0.11), transparent 34%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at center, rgba(215, 168, 79, 0.13), transparent 38%),
     linear-gradient(135deg, #030303 0%, #0d0d0d 48%, #000 100%);
-  animation-duration: 1200ms;
-  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1);
   animation-fill-mode: both;
 }
 
 .luxury-loader-left {
   left: 0;
-  border-right: 1px solid rgba(215, 168, 79, 0.45);
+  border-right: 1px solid rgba(215, 168, 79, 0.5);
   animation-name: luxuryCurtainLeft;
+  animation-delay: 650ms;
 }
 
 .luxury-loader-right {
   right: 0;
-  border-left: 1px solid rgba(215, 168, 79, 0.45);
+  border-left: 1px solid rgba(215, 168, 79, 0.5);
   animation-name: luxuryCurtainRight;
+  animation-delay: 650ms;
+}
+
+.luxury-loader-glow {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 99999;
+  width: 640px;
+  height: 640px;
+  transform: translate(-50%, -50%) scale(0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 168, 79, 0.28), transparent 62%);
+  opacity: 0;
+  animation: luxuryGlowBloom 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 80ms;
+  pointer-events: none;
+}
+
+.luxury-loader-spark {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 100001;
+  width: 260px;
+  height: 1px;
+  transform: translate(-50%, -50%) scaleX(0);
+  transform-origin: center;
+  background: linear-gradient(90deg, transparent, rgba(255, 231, 179, 0.95), transparent);
+  animation: luxurySparkExpand 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 130ms;
+  pointer-events: none;
+}
+
+@keyframes luxuryGlowBloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  75% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+@keyframes luxurySparkExpand {
+  0% {
+    transform: translate(-50%, -50%) scaleX(0);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scaleX(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scaleX(1.4);
+    opacity: 0;
+  }
 }
 
 .luxury-loader-logo {
@@ -978,7 +1054,9 @@ section {
   align-items: center;
   gap: 22px;
   transform: translate(-50%, -50%);
-  animation: luxuryLogoReveal 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  perspective: 900px;
+  animation: luxuryLogoReveal 950ms cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: 250ms;
 }
 
 .luxury-loader-line {
@@ -991,15 +1069,12 @@ section {
     transparent
   );
   transform-origin: center;
-  animation: luxuryLineReveal 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: luxuryLineReveal 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 380ms;
 }
 
 @keyframes luxuryCurtainLeft {
   0% {
-    transform: translateX(0);
-  }
-
-  42% {
     transform: translateX(0);
   }
 
@@ -1013,38 +1088,80 @@ section {
     transform: translateX(0);
   }
 
-  42% {
-    transform: translateX(0);
+  100% {
+    transform: translateX(102%);
+  }
+}
+
+.luxury-loader-logo .terren-logo-crop-final {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-loader-logo .terren-logo-crop-final::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 231, 179, 0.85) 50%,
+    transparent 65%
+  );
+  transform: translateX(-140%);
+  animation: luxuryLogoSweep 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 560ms;
+  pointer-events: none;
+}
+
+@keyframes luxuryLogoSweep {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  55% {
+    transform: translateX(140%);
+    opacity: 0;
   }
 
   100% {
-    transform: translateX(102%);
+    transform: translateX(140%);
+    opacity: 0;
   }
 }
 
 @keyframes luxuryLogoReveal {
   0% {
     opacity: 0;
-    transform: translate(-50%, -46%) scale(0.92);
-    filter: blur(10px);
+    transform: translate(-50%, -38%) scale(0.8) rotateX(18deg);
+    filter: blur(16px);
   }
 
-  24% {
+  30% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1) rotateX(0deg);
     filter: blur(0);
   }
 
-  58% {
+  72% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1) rotateX(0deg);
     filter: blur(0);
   }
 
   100% {
     opacity: 0;
-    transform: translate(-50%, -54%) scale(0.98);
-    filter: blur(6px);
+    transform: translate(-50%, -50%) scale(1.05) rotateX(0deg);
+    filter: blur(4px);
   }
 }
 
@@ -1054,12 +1171,12 @@ section {
     opacity: 0;
   }
 
-  25% {
+  30% {
     transform: scaleX(1);
     opacity: 1;
   }
 
-  60% {
+  70% {
     transform: scaleX(1);
     opacity: 1;
   }
@@ -1404,7 +1521,7 @@ section {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   transition:
-    transform 280ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
     background 280ms ease,
     color 280ms ease,
     border-color 280ms ease,
@@ -1412,7 +1529,7 @@ section {
 }
 
 .cta-btn:hover {
-  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(215, 168, 79, 0.28);
 }
 
 .cta-btn::after {
@@ -1578,9 +1695,6 @@ section {
   transform: translateY(-8px);
 }
 
-.dark-card,
-.light-card,
-.division-card,
 .qr-card {
   will-change: transform;
 }
@@ -1952,8 +2066,6 @@ section > .container-shell {
 }
 
 /* Headings appear like editorial luxury typography */
-.section-title,
-.page-title,
 .hero-title {
   animation: terrenEditorialTitle 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-timeline: view();
@@ -1980,8 +2092,6 @@ section > .container-shell {
 }
 
 /* Body copy appears more calmly */
-.section-copy,
-.muted-light,
 .muted-dark {
   animation: terrenCopyReveal 980ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-timeline: view();
@@ -2003,10 +2113,6 @@ section > .container-shell {
 }
 
 /* Cards reveal with depth, not simple fade */
-.soft-card,
-.dark-card,
-.light-card,
-.division-card,
 .qr-card {
   transform-style: preserve-3d;
   animation: terrenLuxuryCardReveal 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -2235,12 +2341,20 @@ section > .container-shell {
 }
 
 /* Cards get an inner premium light sweep on hover */
+.qr-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* The shine sweep parks off-card at translateX(-130%) when idle. Without
+   clipping on the card itself it escapes the bounds and shows up as a
+   stray champagne strip floating beside the card, and drifts across
+   neighbours on hover. Clip it to the card. */
 .soft-card,
 .dark-card,
 .light-card,
 .division-card,
 .qr-card {
-  position: relative;
   overflow: hidden;
 }
 
@@ -2341,16 +2455,6 @@ html {
   }
 
   /* Stop scroll-linked blur from getting stuck on final cards */
-  .soft-card,
-  .dark-card,
-  .light-card,
-  .division-card,
-  .qr-card,
-  .section-title,
-  .page-title,
-  .hero-title,
-  .section-copy,
-  .muted-light,
   .muted-dark {
     opacity: 1 !important;
     filter: none !important;
@@ -2380,10 +2484,6 @@ html {
   }
 
   /* Mobile cards stay sharp, with subtle premium movement */
-  .soft-card,
-  .dark-card,
-  .light-card,
-  .division-card,
   .qr-card {
     transform: none !important;
     filter: none !important;
@@ -2462,8 +2562,6 @@ html {
   }
 
   /* Headings appear clean, not huge blur */
-  .section-title,
-  .page-title,
   .hero-title {
     opacity: 1 !important;
     filter: none !important;
@@ -2525,16 +2623,6 @@ html {
 /* Fallback for browsers without scroll-linked animations */
 @supports not (animation-timeline: view()) {
   section > .container-shell,
-  .soft-card,
-  .dark-card,
-  .light-card,
-  .division-card,
-  .qr-card,
-  .section-title,
-  .page-title,
-  .hero-title,
-  .section-copy,
-  .muted-light,
   .muted-dark {
     animation: fadeUpSoft 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -2635,9 +2723,6 @@ html {
 }
 
 /* Reduce huge heading animations letter distortion */
-.section-title,
-.page-title,
-.hero-title,
 .division-card h3 {
   filter: none !important;
 }
@@ -2840,16 +2925,12 @@ main p[class*="uppercase"] {
 
 /* ---------- Paragraphs: keep elegant ---------- */
 
-.section-copy,
 main section p {
   font-size: clamp(0.95rem, 1.05vw, 1.04rem) !important;
   line-height: 1.78 !important;
 }
 
 /* Prevent heading animation from making typography feel inflated */
-.section-title,
-.page-title,
-.hero-title,
 main section h1,
 main section h2,
 .division-card h3 {
@@ -2889,7 +2970,6 @@ main section h2,
     height: 45px !important;
   }
 
-  .hero-title,
   main section h1.hero-title {
     font-size: clamp(1.12rem, 5vw, 1.55rem) !important;
     line-height: 1.25 !important;
@@ -2933,7 +3013,6 @@ main section h2,
     letter-spacing: 0.13em !important;
   }
 
-  .section-copy,
   main section p {
     font-size: 0.95rem !important;
     line-height: 1.72 !important;
@@ -3112,17 +3191,6 @@ section *,
 .route-content,
 .route-luxury-transition,
 .container-shell,
-.soft-card,
-.dark-card,
-.light-card,
-.division-card,
-.qr-card,
-.section-title,
-.page-title,
-.hero-title,
-.section-copy,
-.muted-light,
-.muted-dark,
 .hero-media,
 .hero-media-badge {
   filter: none !important;
@@ -3131,16 +3199,6 @@ section *,
 
 /* Prevent cards/headings from getting stuck semi-transparent */
 section > .container-shell,
-.soft-card,
-.dark-card,
-.light-card,
-.division-card,
-.qr-card,
-.section-title,
-.page-title,
-.hero-title,
-.section-copy,
-.muted-light,
 .muted-dark {
   opacity: 1 !important;
 }
@@ -3150,10 +3208,6 @@ section > .container-shell,
   .scroll-reveal,
   .reveal,
   section > .container-shell,
-  .soft-card,
-  .dark-card,
-  .light-card,
-  .division-card,
   .qr-card {
     filter: none !important;
     -webkit-filter: none !important;
@@ -3167,16 +3221,6 @@ section > .container-shell,
   .scroll-reveal,
   .reveal,
   section > .container-shell,
-  .soft-card,
-  .dark-card,
-  .light-card,
-  .division-card,
-  .qr-card,
-  .section-title,
-  .page-title,
-  .hero-title,
-  .section-copy,
-  .muted-light,
   .muted-dark {
     filter: none !important;
     -webkit-filter: none !important;
@@ -3186,16 +3230,6 @@ section > .container-shell,
   }
 
   /* Cards and text should stay crisp on mobile */
-  .soft-card,
-  .dark-card,
-  .light-card,
-  .division-card,
-  .qr-card,
-  .section-title,
-  .page-title,
-  .hero-title,
-  .section-copy,
-  .muted-light,
   .muted-dark {
     transform: none !important;
   }
@@ -3393,4 +3427,3017 @@ section > .container-shell,
   object-fit: contain;
   object-position: center center;
   transform: none;
+}
+/* =====================================================
+   HERO SEQUENTIAL REVEAL
+   Each element fades up in sequence with elegant easing,
+   timed to start right after the curtain entrance finishes.
+   ===================================================== */
+
+.hero-reveal-1,
+.hero-reveal-2,
+.hero-reveal-3,
+.hero-reveal-4,
+.hero-reveal-5,
+.hero-reveal-6 {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroFadeUp 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal-1 { animation-delay: 200ms; }
+.hero-reveal-2 { animation-delay: 350ms; }
+.hero-reveal-3 { animation-delay: 500ms; }
+.hero-reveal-4 { animation-delay: 650ms; }
+.hero-reveal-5 { animation-delay: 1500ms; }
+.hero-reveal-6 { animation-delay: 1720ms; }
+
+.hero-title .block {
+  overflow: hidden;
+}
+
+.hero-title .block > span {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  animation: heroTextWipe 1000ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.hero-title .hero-wipe-1 { animation-delay: 2120ms; }
+.hero-title .hero-wipe-2 { animation-delay: 2320ms; }
+
+@keyframes heroTextWipe {
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .block > span {
+    animation: none;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal-1,
+  .hero-reveal-2,
+  .hero-reveal-3,
+  .hero-reveal-4,
+  .hero-reveal-5,
+  .hero-reveal-6 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =====================================================
+   HOMEPAGE HERO — PHOTO BACKGROUND (parallax + crossfade)
+   ===================================================== */
+
+.hero-parallax-bg {
+  position: absolute;
+  inset: -8% -4%;
+  z-index: 0;
+  will-change: transform;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: saturate(0.82) brightness(0.5) contrast(1.05);
+  animation:
+    heroKenBurns 26s ease-in-out infinite alternate,
+    heroCrossfade 18s ease-in-out infinite;
+}
+
+.hero-bg-layer-a {
+  animation-delay: 0s, 0s;
+}
+
+.hero-bg-layer-b {
+  animation-delay: -13s, -6s;
+}
+
+.hero-bg-layer-c {
+  animation-delay: -8s, -12s;
+}
+
+@keyframes heroKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes heroCrossfade {
+  0% { opacity: 1; }
+  27% { opacity: 1; }
+  33% { opacity: 0; }
+  94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.hero-scrim {
+  z-index: 1;
+  background:
+    linear-gradient(100deg, rgba(5,5,5,0.94) 0%, rgba(5,5,5,0.82) 32%, rgba(5,5,5,0.55) 60%, rgba(5,5,5,0.72) 100%),
+    linear-gradient(180deg, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.15) 40%, rgba(5,5,5,0.55) 100%);
+}
+
+.hero-scrim-rtl {
+  background:
+    linear-gradient(260deg, rgba(5,5,5,0.94) 0%, rgba(5,5,5,0.82) 32%, rgba(5,5,5,0.55) 60%, rgba(5,5,5,0.72) 100%),
+    linear-gradient(180deg, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.15) 40%, rgba(5,5,5,0.55) 100%);
+}
+
+.hero-glow-accent,
+.hero-grid {
+  z-index: 2;
+}
+
+.hero-shell {
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-layer {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero-bg-layer-b,
+  .hero-bg-layer-c {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-bg-layer {
+    filter: saturate(0.82) brightness(0.42) contrast(1.05);
+  }
+}
+
+/* =====================================================
+   HERO — FUTURISTIC HUD ELEMENTS
+   ===================================================== */
+
+.hero-grid-floor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(rgba(215, 168, 79, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 168, 79, 0.10) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(600px) rotateX(62deg) translateY(18%) scale(1.7);
+  transform-origin: center bottom;
+  opacity: 0.4;
+  mask-image: linear-gradient(to top, black 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, rgba(215, 168, 79, 0.85), transparent);
+  box-shadow: 0 0 12px rgba(215, 168, 79, 0.55);
+  animation: heroScanSweep 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes heroScanSweep {
+  0% { top: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.hero-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-corner-tl {
+  top: 28px;
+  left: 28px;
+  border-top: 1px solid rgba(215, 168, 79, 0.55);
+  border-left: 1px solid rgba(215, 168, 79, 0.55);
+}
+
+.hero-corner-br {
+  bottom: 28px;
+  right: 28px;
+  border-bottom: 1px solid rgba(215, 168, 79, 0.55);
+  border-right: 1px solid rgba(215, 168, 79, 0.55);
+}
+
+.hero-coord {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 3;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(215, 168, 79, 0.55);
+  text-align: right;
+  line-height: 1.9;
+  pointer-events: none;
+}
+
+.hero-coord-dim {
+  display: block;
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.hero-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d7a84f;
+  box-shadow: 0 0 10px 2px rgba(215, 168, 79, 0.75);
+  animation: heroPulseDot 2s ease-in-out infinite;
+}
+
+@keyframes heroPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* Kinetic word-by-word headline */
+.hero-title-kinetic .word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(20px);
+  animation: heroWordRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title-kinetic .word-accent {
+  background: linear-gradient(100deg, #d7a84f 20%, #f6d78a 50%, #d7a84f 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes heroWordRise {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.hero-metrics-row {
+  display: flex;
+  gap: 36px;
+  margin-top: 40px;
+}
+
+.hero-metric {
+  border-left: 1px solid rgba(215, 168, 79, 0.35);
+  padding-left: 14px;
+}
+
+.hero-metric-num {
+  font-family: monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #d7a84f;
+}
+
+.hero-metric-label {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  margin-top: 3px;
+}
+
+.cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: ctaShineSweep 3.4s ease-in-out infinite 2.2s;
+}
+
+@keyframes ctaShineSweep {
+  0%, 85%, 100% { transform: translateX(-120%); }
+  92% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-kinetic .word,
+  .hero-scan-line,
+  .hero-pulse-dot,
+  .cta-shine::after {
+    animation: none;
+  }
+
+  .hero-title-kinetic .word {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-coord,
+  .hero-corner,
+  .hero-grid-floor {
+    display: none;
+  }
+
+  .hero-metrics-row {
+    gap: 24px;
+  }
+}
+
+#hero-tilt-content,
+#hero-tilt-content-ar {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* =====================================================
+   HERO — GSAP-driven entrance (base hidden state)
+   ===================================================== */
+
+.hero-anim-eyebrow,
+.hero-anim-logo,
+.hero-anim-word,
+.hero-anim-subtext,
+.hero-anim-cta {
+  opacity: 0;
+}
+
+.hero-anim-word {
+  display: inline-block;
+}
+
+.hero-anim-word.word-accent {
+  background: linear-gradient(100deg, #d7a84f 20%, #f6d78a 50%, #d7a84f 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim-eyebrow,
+  .hero-anim-logo,
+  .hero-anim-word,
+  .hero-anim-subtext,
+  .hero-anim-cta {
+    opacity: 1 !important;
+  }
+}
+
+/* =====================================================
+   GSAP SCROLL REVEALS (base hidden state)
+   ===================================================== */
+
+.gsap-reveal {
+  opacity: 0;
+}
+
+.gsap-reveal-stagger > * {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-reveal,
+  .gsap-reveal-stagger > * {
+    opacity: 1 !important;
+  }
+}
+
+/* =====================================================
+   GSAP PREMIUM REVEALS — headings + card parallax
+   ===================================================== */
+
+.gsap-heading-eyebrow,
+.gsap-heading-sub {
+  opacity: 0;
+}
+
+.gsap-heading-title {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.gsap-reveal-left,
+.gsap-reveal-right {
+  opacity: 0;
+}
+
+.gsap-card-parallax {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-heading-eyebrow,
+  .gsap-heading-sub,
+  .gsap-heading-title,
+  .gsap-reveal-left,
+  .gsap-reveal-right {
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+
+/* =====================================================
+   HERO — two-stage restructure
+   ===================================================== */
+
+.hero-shell-solo {
+  min-height: calc(88vh - 84px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: clamp(72px, 9vw, 130px);
+  z-index: 3;
+}
+
+.hero-title-solo {
+  font-size: clamp(1.15rem, 1.9vw, 1.9rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em !important;
+  font-weight: 900 !important;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-intro-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 80px);
+}
+
+@media (max-width: 900px) {
+  .hero-intro-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   WHATSAPP BUTTON — black, with an attention flicker
+   ===================================================== */
+
+.whatsapp-btn {
+  border: 1.5px solid rgba(37, 211, 102, 0.35);
+  animation: whatsappFlicker 3.2s ease-in-out infinite;
+}
+
+.whatsapp-btn:hover {
+  animation-play-state: paused;
+  box-shadow: 0 0 26px rgba(37, 211, 102, 0.55);
+}
+
+@keyframes whatsappFlicker {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+  4% {
+    box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.28);
+  }
+  8% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+  12% {
+    box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.28);
+  }
+  16%, 60% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-btn {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   PAGE TRANSITION — gold-line wipe on navigation
+   (distinct from the first-load curtain entrance)
+   ===================================================== */
+
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.page-transition-overlay.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Dark panel that sweeps down then back up, briefly masking the swap */
+.page-transition-panel {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.page-transition-overlay.is-active .page-transition-panel {
+  animation: pageTransitionPanel 900ms cubic-bezier(0.83, 0, 0.17, 1) both;
+}
+
+/* Champagne gold line that expands across the screen at the midpoint */
+.page-transition-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(215, 168, 79, 0.4) 15%,
+    rgba(246, 215, 138, 0.95) 50%,
+    rgba(215, 168, 79, 0.4) 85%,
+    transparent
+  );
+  box-shadow: 0 0 22px rgba(215, 168, 79, 0.6);
+}
+
+.page-transition-overlay.is-active .page-transition-line {
+  animation: pageTransitionLine 900ms cubic-bezier(0.83, 0, 0.17, 1) both;
+}
+
+@keyframes pageTransitionPanel {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes pageTransitionLine {
+  0% {
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0;
+  }
+  35% {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   HERO DEPTH LAYERS — moving light + technical grid
+   ===================================================== */
+
+/* Layer 3: slow-drifting soft light gradients */
+.hero-light-drift {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 50% at 30% 40%, rgba(215, 168, 79, 0.10), transparent 60%),
+    radial-gradient(ellipse 35% 45% at 70% 60%, rgba(246, 215, 138, 0.07), transparent 60%);
+  animation: heroLightDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes heroLightDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(4%, -3%) scale(1.08);
+    opacity: 0.7;
+  }
+}
+
+/* Layer 4: subtle architectural grid, faint and static */
+.hero-tech-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(215, 168, 79, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 168, 79, 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 30%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-light-drift {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-tech-grid {
+    background-size: 44px 44px;
+  }
+}
+
+/* =====================================================
+   SERVICE CARDS — animated gold border on hover
+   ===================================================== */
+
+.service-card-gold {
+  transition: border-color 500ms ease, box-shadow 500ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card-gold:hover {
+  border-color: rgba(215, 168, 79, 0.55);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(215, 168, 79, 0.25),
+    inset 0 0 40px rgba(215, 168, 79, 0.06);
+  transform: translateY(-6px);
+}
+
+/* Gold corner accents that draw in on hover */
+.service-card-gold::before,
+.service-card-gold::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms ease, width 450ms ease, height 450ms ease;
+}
+
+.service-card-gold::before {
+  top: 16px;
+  left: 16px;
+  border-top: 2px solid rgba(215, 168, 79, 0.9);
+  border-left: 2px solid rgba(215, 168, 79, 0.9);
+  border-top-left-radius: 12px;
+}
+
+.service-card-gold::after {
+  bottom: 16px;
+  right: 16px;
+  border-bottom: 2px solid rgba(215, 168, 79, 0.9);
+  border-right: 2px solid rgba(215, 168, 79, 0.9);
+  border-bottom-right-radius: 12px;
+}
+
+.service-card-gold:hover::before,
+.service-card-gold:hover::after {
+  opacity: 1;
+  width: 46px;
+  height: 46px;
+}
+
+/* =====================================================
+   ENGINEERING DATA VISUALIZATIONS (subtle, behind content)
+   ===================================================== */
+
+.eng-viz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Contour / climate / slope: lines draw themselves in */
+.eng-line {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: engLineDraw 3s ease forwards;
+}
+
+.eng-viz .eng-line:nth-child(2) { animation-delay: 0.15s; }
+.eng-viz .eng-line:nth-child(3) { animation-delay: 0.3s; }
+.eng-viz .eng-line:nth-child(4) { animation-delay: 0.45s; }
+.eng-viz .eng-line:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes engLineDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Hydrology: continuous flowing dash along the water paths */
+.eng-flow {
+  stroke-dasharray: 10 14;
+  animation: engFlow 2.4s linear infinite;
+}
+.eng-viz .eng-flow:nth-child(2) { animation-delay: 0.5s; }
+.eng-viz .eng-flow:nth-child(3) { animation-delay: 1s; }
+
+@keyframes engFlow {
+  to { stroke-dashoffset: -48; }
+}
+
+/* Thermal: scan line sweeps down, detection boxes pulse */
+.eng-scan-line {
+  animation: engScan 3.4s ease-in-out infinite;
+}
+
+@keyframes engScan {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateY(200px); opacity: 1; }
+  60% { opacity: 0; }
+  100% { transform: translateY(200px); opacity: 0; }
+}
+
+.eng-scan-box {
+  opacity: 0;
+  animation: engScanBox 3.4s ease-in-out infinite;
+}
+.eng-viz .eng-scan-box:nth-of-type(2) { animation-delay: 0.4s; }
+
+@keyframes engScanBox {
+  0%, 30% { opacity: 0; }
+  45%, 70% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+/* Pulsing measurement dots (contour, slope) */
+.eng-dot {
+  animation: engDotPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes engDotPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.eng-tick {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eng-line,
+  .eng-flow,
+  .eng-scan-line,
+  .eng-scan-box,
+  .eng-dot {
+    animation: none;
+  }
+  .eng-line {
+    stroke-dashoffset: 0;
+  }
+  .eng-scan-box {
+    opacity: 0.7;
+  }
+}
+
+/* Viz inside a survey card: fainter, brightens slightly on hover */
+.eng-viz-card {
+  opacity: 0.32;
+  transition: opacity 500ms ease;
+}
+
+.group:hover .eng-viz-card {
+  opacity: 0.6;
+}
+
+/* =====================================================
+   HERO HEADLINE — line-by-line slide-up reveal
+   ===================================================== */
+
+.hero-anim-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-anim-line-inner {
+  display: block;
+  will-change: transform, clip-path;
+  clip-path: inset(0 100% 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim-line-inner {
+    transform: none !important;
+    clip-path: inset(0 0% 0 0) !important;
+  }
+}
+
+/* Gold accent words inside the hero headline (line-mask structure) */
+.hero-anim-line-inner .word-accent {
+  background: linear-gradient(100deg, #d7a84f 20%, #f6d78a 50%, #d7a84f 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Viz inside a light glass card (Arabic engineering page): subtler still,
+   since a light background has far less forgiveness for visual clutter
+   than a dark, scrim-darkened image card. */
+.eng-viz-card-light {
+  opacity: 0.4;
+  transition: opacity 500ms ease;
+}
+
+.group:hover .eng-viz-card-light {
+  opacity: 0.75;
+}
+
+/* Viz inside a full-page hero (engineering sub-pages): more room to
+   breathe than a card, so slightly more present, but still subtle. */
+.eng-viz-hero {
+  opacity: 0.45;
+}
+
+/* =====================================================
+   ENGINEERING & SURVEY SERVICES — exact-spec card reveal
+   ===================================================== */
+
+.gsap-survey-cards > * {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-survey-cards > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Ambient technical background: grid references + crosshair survey
+   points, extremely subtle, sits behind the whole section */
+.eng-ambient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eng-ambient-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.eng-ambient-crosshair {
+  animation: engCrosshairPulse 4.5s ease-in-out infinite;
+}
+
+.eng-ambient-crosshair-2 {
+  animation-delay: 1.8s;
+}
+
+@keyframes engCrosshairPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.eng-ambient-bg + .container-shell,
+#survey .container-shell {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eng-ambient-crosshair {
+    animation: none;
+  }
+}
+
+.magnetic-open {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background 300ms ease, color 300ms ease;
+}
+
+.magnetic-open-arrow {
+  display: inline-block;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .magnetic-open-arrow {
+  transform: translate(3px, -1px);
+}
+
+/* =====================================================
+   TOPOGRAPHIC HERO FIELD — slow independent contour drift
+   ===================================================== */
+
+.topo-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.topo-line {
+  transform-box: fill-box;
+  animation: topoLineDrift 46s ease-in-out infinite alternate;
+}
+
+.topo-line-a { animation-duration: 42s; }
+.topo-line-b { animation-duration: 51s; animation-delay: -6s; }
+.topo-line-c { animation-duration: 38s; animation-delay: -14s; }
+.topo-line-d { animation-duration: 55s; animation-delay: -3s; }
+.topo-line-e { animation-duration: 44s; animation-delay: -20s; }
+.topo-line-f { animation-duration: 49s; animation-delay: -9s; }
+
+@keyframes topoLineDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(26px); }
+}
+
+.topo-crosshair {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: topoCrosshairPulse 3.6s ease-in-out infinite;
+}
+
+.topo-crosshair-b {
+  animation-delay: 1.4s;
+}
+
+@keyframes topoCrosshairPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-line,
+  .topo-crosshair {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   TOPOGRAPHIC HERO — contour-mask image reveal (one-time, on load)
+   Five jagged horizontal bands peel away in sequence, mimicking
+   contour lines unveiling terrain rather than a plain fade.
+   Total duration sits in the 800-1400ms spec range.
+   ===================================================== */
+
+.topo-reveal-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 21%;
+  background: #050505;
+  z-index: 5;
+  animation: topoRevealBand 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.topo-reveal-band-1 {
+  top: 0%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 82% 78%, 61% 96%, 40% 74%, 18% 100%, 0 82%);
+  animation-delay: 60ms;
+  transform-origin: top;
+}
+.topo-reveal-band-2 {
+  top: 20%;
+  clip-path: polygon(0 6%, 22% 26%, 44% 4%, 66% 30%, 88% 2%, 100% 18%, 100% 100%, 0 100%);
+  animation-delay: 160ms;
+  transform-origin: top;
+}
+.topo-reveal-band-3 {
+  top: 40%;
+  clip-path: polygon(0 10%, 25% 0, 50% 20%, 75% 2%, 100% 14%, 100% 100%, 0 100%);
+  animation-delay: 260ms;
+  transform-origin: top;
+}
+.topo-reveal-band-4 {
+  top: 60%;
+  clip-path: polygon(0 4%, 30% 22%, 58% 0, 80% 24%, 100% 6%, 100% 100%, 0 100%);
+  animation-delay: 360ms;
+  transform-origin: top;
+}
+.topo-reveal-band-5 {
+  top: 79%;
+  height: 21%;
+  clip-path: polygon(0 8%, 35% 28%, 65% 4%, 100% 20%, 100% 100%, 0 100%);
+  animation-delay: 460ms;
+  transform-origin: top;
+}
+
+@keyframes topoRevealBand {
+  0% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-reveal-band {
+    display: none;
+  }
+}
+
+/* Self-contained hero text fade-up for the Topographic Survey page —
+   deliberately not dependent on the homepage's HeroAnimation component,
+   since this page doesn't render it. Timed to start once the contour-
+   mask reveal has substantially cleared. */
+.topo-fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: topoFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 550ms;
+}
+
+@keyframes topoFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll indicator */
+.topo-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: topoFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 750ms;
+}
+
+.topo-scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(215, 168, 79, 0.8), transparent);
+  animation: topoScrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes topoScrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-scroll-line {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   TECHNICAL EDITORIAL SECTION HEADERS (numbered, thin gold rule)
+   ===================================================== */
+
+.technical-editorial-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.technical-editorial-num {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(215, 168, 79, 0.65);
+}
+
+.technical-editorial-rule {
+  margin-top: 14px;
+  height: 1px;
+  width: 64px;
+  background: linear-gradient(90deg, rgba(215, 168, 79, 0.8), transparent);
+}
+
+/* Equipment / technology tags */
+.tech-tag {
+  border: 1px solid rgba(215, 168, 79, 0.3);
+  background: rgba(215, 168, 79, 0.06);
+  color: rgba(215, 168, 79, 0.85);
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: border-color 300ms ease, background 300ms ease;
+}
+
+.tech-tag:hover {
+  border-color: rgba(215, 168, 79, 0.6);
+  background: rgba(215, 168, 79, 0.12);
+}
+
+/* Section transition continuity: faint hero contours bleeding into
+   the top of the next section, then dissolving via a mask gradient */
+.topo-continuity {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.topo-continuity svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* =====================================================
+   METEOROLOGICAL HERO FIELD — continuous wind-flow drift
+   Deliberately linear/continuous, not organic breathing like the
+   topographic contours — wind should feel like constant flow.
+   ===================================================== */
+
+.meteo-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.meteo-wind {
+  animation: meteoWindFlow 14s linear infinite;
+}
+
+.meteo-wind-a { animation-duration: 16s; }
+.meteo-wind-b { animation-duration: 13s; animation-delay: -3s; }
+.meteo-wind-c { animation-duration: 18s; animation-delay: -7s; }
+.meteo-wind-d { animation-duration: 12s; animation-delay: -2s; }
+.meteo-wind-e { animation-duration: 15s; animation-delay: -9s; }
+
+@keyframes meteoWindFlow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-160px); }
+}
+
+.meteo-vector {
+  transform-box: fill-box;
+  animation: meteoVectorDrift 3.2s ease-in-out infinite;
+}
+
+.meteo-vector-b { animation-delay: 1s; }
+.meteo-vector-c { animation-delay: 2s; }
+
+@keyframes meteoVectorDrift {
+  0%, 100% { opacity: 0.4; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteo-wind,
+  .meteo-vector {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   METEOROLOGICAL HERO — atmospheric reveal (soft, diffuse, one-time)
+   Unlike the topographic page's hard jagged bands, this dissipates
+   like mist clearing — soft edges, blur, drifting light.
+   Duration sits in the 800-1400ms spec range.
+   ===================================================== */
+
+.meteo-reveal-cloud {
+  position: absolute;
+  inset: -20%;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 45% 55% at 30% 35%, rgba(5,5,5,0.98), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 75% 60%, rgba(5,5,5,0.98), transparent 65%),
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(5,5,5,0.95), transparent 70%);
+  filter: blur(18px);
+  animation: meteoRevealClear 1150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes meteoRevealClear {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15) translateX(3%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteo-reveal-cloud {
+    display: none;
+  }
+}
+
+.meteo-continuity {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.meteo-continuity svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* =====================================================
+   HYDROLOGY HERO FIELD — flow paths travel toward drainage points
+   ===================================================== */
+
+.hydro-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hydro-flow {
+  stroke-dasharray: 9 13;
+  animation: hydroFlowTravel 3.4s linear infinite;
+}
+
+.hydro-flow-a { animation-duration: 3.2s; }
+.hydro-flow-b { animation-duration: 3.8s; animation-delay: -0.8s; }
+.hydro-flow-c { animation-duration: 3.5s; animation-delay: -1.6s; }
+.hydro-flow-d { animation-duration: 4s; animation-delay: -2.2s; }
+
+@keyframes hydroFlowTravel {
+  to { stroke-dashoffset: -66; }
+}
+
+.hydro-node {
+  animation: hydroNodePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes hydroNodePulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hydro-flow, .hydro-node { animation: none; }
+}
+
+/* =====================================================
+   THERMAL (DRONE IR) HERO FIELD — vertical scanning line
+   ===================================================== */
+
+.thermal-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.thermal-scan-line,
+.thermal-scan-glow {
+  animation: thermalScan 6s ease-in-out infinite;
+}
+
+.thermal-scan-glow {
+  animation-name: thermalScanGlow;
+}
+
+@keyframes thermalScan {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateY(700px); opacity: 0; }
+}
+
+@keyframes thermalScanGlow {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateY(650px); opacity: 0; }
+}
+
+.thermal-target {
+  opacity: 0.35;
+  animation: thermalTargetPulse 6s ease-in-out infinite;
+}
+
+.thermal-target-a { animation-delay: 0.4s; }
+.thermal-target-b { animation-delay: 2.8s; }
+.thermal-target-c { animation-delay: 4.2s; }
+
+@keyframes thermalTargetPulse {
+  0%, 82%, 100% { opacity: 0.35; }
+  88%, 94% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thermal-scan-line, .thermal-scan-glow, .thermal-target { animation: none; opacity: 0.5; }
+}
+
+/* =====================================================
+   SLOPE HERO FIELD — heavier, near-imperceptible layer shift
+   ===================================================== */
+
+.slope-hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.slope-layer {
+  animation: slopeLayerShift 60s ease-in-out infinite alternate;
+}
+
+.slope-layer-a { animation-duration: 58s; }
+.slope-layer-b { animation-duration: 66s; animation-delay: -10s; }
+.slope-layer-c { animation-duration: 74s; animation-delay: -22s; }
+.slope-layer-d { animation-duration: 82s; animation-delay: -34s; }
+
+@keyframes slopeLayerShift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(6px); }
+}
+
+.slope-arc {
+  animation: slopeArcFade 5s ease-in-out infinite;
+}
+
+@keyframes slopeArcFade {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slope-layer, .slope-arc { animation: none; }
+}
+
+/* =====================================================
+   HYDROLOGY HERO — flow-path reveal (diagonal streaks draining down)
+   ===================================================== */
+
+.hydro-reveal-streak {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 22%;
+  background: #050505;
+  z-index: 5;
+  transform: skewX(-12deg);
+  animation: hydroRevealDrain 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hydro-reveal-streak-1 { left: -5%; animation-delay: 40ms; }
+.hydro-reveal-streak-2 { left: 17%; animation-delay: 140ms; }
+.hydro-reveal-streak-3 { left: 39%; animation-delay: 240ms; }
+.hydro-reveal-streak-4 { left: 61%; animation-delay: 340ms; }
+.hydro-reveal-streak-5 { left: 83%; animation-delay: 440ms; }
+
+@keyframes hydroRevealDrain {
+  0% { transform: skewX(-12deg) translateY(0) scaleY(1); }
+  100% { transform: skewX(-12deg) translateY(60%) scaleY(0.3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hydro-reveal-streak { display: none; }
+}
+
+/* =====================================================
+   THERMAL HERO — scanner reveal (expanding scan window)
+   ===================================================== */
+
+.thermal-reveal-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #050505;
+  clip-path: inset(0 0 0 0);
+  animation: thermalRevealScan 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes thermalRevealScan {
+  0% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thermal-reveal-cover { display: none; }
+}
+
+/* =====================================================
+   SLOPE HERO — geological-layer reveal (heavier, deliberate)
+   Straight-edged stacked bands, slower than the other pages —
+   this discipline should feel structural, not quick.
+   ===================================================== */
+
+.slope-reveal-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25%;
+  background: #050505;
+  z-index: 5;
+  animation: slopeRevealLayer 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left;
+}
+
+.slope-reveal-band-1 { top: 0%; animation-delay: 80ms; }
+.slope-reveal-band-2 { top: 25%; animation-delay: 260ms; }
+.slope-reveal-band-3 { top: 50%; animation-delay: 440ms; }
+.slope-reveal-band-4 { top: 75%; animation-delay: 620ms; }
+
+@keyframes slopeRevealLayer {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slope-reveal-band { display: none; }
+}
+
+.hydro-continuity {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+.hydro-continuity svg { width: 100%; height: 100%; }
+
+.thermal-continuity {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 220px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+.thermal-continuity svg { width: 100%; height: 100%; }
+
+.slope-continuity {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 220px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+}
+.slope-continuity svg { width: 100%; height: 100%; }
+
+/* Base hidden state for image curtain-open reveals — without this,
+   the image flashes fully visible on page load before JS clips it,
+   since GSAP's fromTo "from" state only applies once the script runs. */
+.gsap-image-curtain {
+  clip-path: inset(0 0% 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-image-curtain {
+    clip-path: none !important;
+  }
+}
+
+/* =====================================================
+   VR ARCHITECTURAL PORTAL SECTION
+   ===================================================== */
+
+.vr-perspective-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(215, 168, 79, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 168, 79, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(700px) rotateX(58deg) scale(1.6);
+  transform-origin: center bottom;
+  opacity: 0.5;
+  mask-image: linear-gradient(to top, black 0%, transparent 65%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 65%);
+}
+
+/* Portal frame: grows subtly as the section is approached, per the
+   brief's "stepping through a doorway" concept. Damped scroll-scrub,
+   not tied 1:1 to scroll. */
+.vr-portal-outer {
+  border: 1px solid rgba(215, 168, 79, 0.35);
+  border-radius: 2.2rem;
+  padding: 3px;
+  transform: scale(0.97);
+  transition: transform 200ms ease;
+}
+
+.vr-portal-panel {
+  border-radius: calc(2.2rem - 3px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* Launch button (pre-activation state) */
+.vr-portal-launch {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(215, 168, 79, 0.3);
+  cursor: pointer;
+  background: #050505;
+}
+
+.vr-portal-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vr-portal-launch:hover .vr-portal-thumb {
+  transform: scale(1.04);
+}
+
+.vr-portal-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 100%);
+}
+
+.vr-portal-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vr-portal-launch:hover .vr-portal-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.vr-portal-label {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(215, 168, 79, 0.9);
+}
+
+/* Active iframe state */
+.vr-portal-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(215, 168, 79, 0.3);
+  animation: vrPortalOpen 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes vrPortalOpen {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.vr-portal-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* QR code frame — deliberately NOT animated beyond a static border,
+   per the brief: the QR itself must never rotate, distort or have
+   moving graphics behind it, so it stays reliably scannable. */
+.vr-qr-frame {
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 12px;
+  border: 1px solid rgba(215, 168, 79, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-portal-thumb, .vr-portal-icon, .vr-portal-outer {
+    transition: none;
+  }
+  .vr-portal-frame {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   INTERIORS HERO — architectural composition + cinematic entrance
+   Timeline follows the brief exactly:
+   200ms line draws / 350-1100ms image expands / 700ms label /
+   900ms heading / 1200ms support content / 1400ms scroll indicator
+   ===================================================== */
+
+.ih-hero {
+  isolation: isolate;
+}
+
+/* Architectural line: draws left-to-right, starting at 200ms */
+.ih-line-draw {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ih-line-draw line {
+  stroke: rgba(215, 168, 79, 0.4);
+  stroke-width: 0.15;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ihLineDraw 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 200ms;
+}
+
+@keyframes ihLineDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Generic entrance fade for label / subtext / CTA / corner label / scroll cue */
+.ih-entrance {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: ihFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ihFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ih-entrance-label { animation-delay: 700ms; }
+.ih-entrance-sub { animation-delay: 1200ms; }
+.ih-entrance-cta { animation-delay: 1300ms; }
+.ih-entrance-corner { animation-delay: 1000ms; }
+.ih-entrance-scroll { animation-delay: 1400ms; }
+
+/* Masked heading: rises from behind a clip boundary, not opacity-only */
+.ih-masked-heading {
+  font-size: clamp(2.2rem, 4.4vw, 3.95rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #000;
+}
+
+.ih-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.ih-mask-inner {
+  display: block;
+  transform: translateY(115%);
+  animation: ihMaskRise 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 900ms;
+}
+
+@keyframes ihMaskRise {
+  to { transform: translateY(0); }
+}
+
+/* Image frame: narrow vertical slice that expands to full width.
+   350ms: slice becomes visible. 500-1100ms: expands to full frame. */
+.ih-image-frame-outer {
+  position: relative;
+}
+
+.ih-image-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(215, 168, 79, 0.35);
+  box-shadow: 0 40px 80px -20px rgba(20, 14, 9, 0.35);
+  opacity: 0;
+  clip-path: inset(0 47% 0 47%);
+  animation: ihImageReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 350ms;
+}
+
+@keyframes ihImageReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 47% 0 47%);
+  }
+  20% {
+    opacity: 1;
+    clip-path: inset(0 47% 0 47%);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0%);
+  }
+}
+
+.ih-hero-image {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.ih-image-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.18) 100%);
+  pointer-events: none;
+}
+
+/* Corner label: small architectural tag, its own depth layer */
+.ih-corner-label {
+  position: absolute;
+  bottom: -18px;
+  left: -18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fbf4e8;
+  border: 1px solid rgba(215, 168, 79, 0.4);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: rgba(0,0,0,0.6);
+  box-shadow: 0 12px 30px -10px rgba(20,14,9,0.25);
+  will-change: transform;
+}
+
+.ih-corner-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d7a84f;
+}
+
+/* Scroll indicator */
+.ih-scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(0,0,0,0.45);
+}
+
+.ih-scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(215,168,79,0.8), transparent);
+  animation: ihScrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ihScrollPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ih-line-draw line,
+  .ih-entrance,
+  .ih-mask-inner,
+  .ih-image-frame,
+  .ih-scroll-line {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ih-image-frame-outer {
+    margin-top: 2.5rem;
+  }
+  .ih-corner-label {
+    bottom: -14px;
+    left: 14px;
+  }
+}
+
+/* Smooth mouse-follow easing for the depth layers */
+#ih-hero-image {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+#ih-hero-corner {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Real WebGL 3D background layer for the Interiors hero */
+.ih-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ih-3d-canvas canvas {
+  display: block;
+}
+
+/* =====================================================
+   INTERIORS 3D GALLERY — bold, full-viewport, unmistakable
+   ===================================================== */
+
+.ih-gallery-3d-section {
+  position: relative;
+  min-height: 100vh;
+  background: #050505;
+  overflow: hidden;
+}
+
+.ih-gallery-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: grab;
+}
+
+.ih-gallery-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.ih-gallery-3d-canvas canvas {
+  display: block;
+  touch-action: none;
+}
+
+.ih-gallery-3d-label {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ih-gallery-3d-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(215, 168, 79, 0.7);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .ih-gallery-3d-section {
+    min-height: 80vh;
+  }
+}
+
+/* =====================================================
+   FEATURED WALKTHROUGH VIDEO — real 3D render flythrough
+   ===================================================== */
+
+.ih-video-section {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 90vh;
+  background: #000;
+  overflow: hidden;
+}
+
+.ih-video-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ih-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 25%, transparent 80%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+
+.ih-video-label {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+  z-index: 2;
+}
+
+@media (max-width: 767px) {
+  .ih-video-section {
+    aspect-ratio: 9 / 12;
+    max-height: 70vh;
+  }
+}
+
+/* =====================================================
+   CINEMATIC SCROLL RIG — Signature Moment 1: Hero Portal Entrance
+   ===================================================== */
+
+.cine-hero-wrap {
+  position: relative;
+  height: 100vh;
+  background: #0a0705;
+}
+
+.cine-hero-stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  --mx: 0;
+  --my: 0;
+}
+
+/* Depth 0 — ambient background, barely moves */
+.cine-ambient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(215,168,79,0.14), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(215,168,79,0.08), transparent 45%),
+    #0a0705;
+  transform: translate3d(calc(var(--mx) * 3px), calc(var(--my) * 3px), 0);
+}
+
+/* Depth 5 — foreground architectural planes ("walls" that separate) */
+.cine-plane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26%;
+  z-index: 5;
+  background: linear-gradient(180deg, #171008 0%, #0a0705 100%);
+  border-color: rgba(215, 168, 79, 0.18);
+}
+
+.cine-plane-left {
+  left: 0;
+  border-right: 1px solid rgba(215, 168, 79, 0.18);
+}
+
+.cine-plane-right {
+  right: 0;
+  border-left: 1px solid rgba(215, 168, 79, 0.18);
+}
+
+/* Depth 3 — the architectural portal frame + room image */
+.cine-portal-frame {
+  position: absolute;
+  top: 44%;
+  left: 62%;
+  width: min(52vw, 760px);
+  aspect-ratio: 16 / 10;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  border: 1px solid rgba(215, 168, 79, 0.4);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 60px 120px -30px rgba(0,0,0,0.6);
+}
+
+.cine-hero-image {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  object-fit: cover;
+  transform: translate3d(calc(var(--mx) * 7px), calc(var(--my) * 7px), 0);
+}
+
+.cine-image-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 35%, transparent 65%, rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
+}
+
+/* Depth 6 — typography, moves most, exits first */
+/* Typography sits in the negative space to the LEFT of the image
+   rather than on top of it — the previous centered overlay made the
+   label and paragraph unreadable against bright interior photos. */
+.cine-typo-layer {
+  position: absolute;
+  bottom: 12%;
+  left: clamp(1.5rem, 6vw, 6rem);
+  z-index: 6;
+  width: min(90%, 30rem);
+  text-align: left;
+  transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 12px), 0);
+}
+
+.cine-label {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: #d7a84f;
+}
+
+.cine-heading {
+  margin-top: 14px;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: #fbf4e8;
+}
+
+.cine-support {
+  margin: 16px 0 0;
+  max-width: 30rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(251, 244, 232, 0.65);
+}
+
+/* Scroll hint */
+.cine-scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(251, 244, 232, 0.5);
+}
+
+.cine-scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(215,168,79,0.8), transparent);
+  animation: cineScrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes cineScrollPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .cine-hero-wrap {
+    height: 100vh;
+  }
+  .cine-plane {
+    width: 8%;
+  }
+  .cine-portal-frame {
+    width: 84vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-scroll-line {
+    animation: none;
+  }
+}
+
+/* Fallback shown while the 3D gallery loads, or if WebGL is unavailable */
+.ih-gallery-3d-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(215,168,79,0.10), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(215,168,79,0.06), transparent 50%),
+    #050505;
+}
+
+/* =====================================================
+   SIGNATURE MOMENT 3 — Pinned spatial gallery
+   Tall wrapper creates scroll distance; the stage stays pinned so
+   the 3D scene's own scroll-dolly has room to move the camera
+   through the arrangement rather than flashing past in one screen.
+   ===================================================== */
+
+.cine-gallery-wrap {
+  position: relative;
+  height: 100vh;
+  background: #050505;
+}
+
+.cine-gallery-stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  contain: paint;
+  isolation: isolate;
+  background: #050505;
+}
+
+.cine-gallery-intro {
+  position: absolute;
+  top: 8vh;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.cine-gallery-heading {
+  margin-top: 14px;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: #fbf4e8;
+}
+
+.cine-gallery-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(215, 168, 79, 0.7);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .cine-gallery-wrap {
+    height: 100vh;
+  }
+}
+
+/* =====================================================
+   SIGNATURE MOMENT 4 — Living Space: enter the room
+   The image starts as a contained "object" then grows past the
+   viewport edges, so the visitor moves from looking AT a room to
+   being INSIDE it. Scroll-driven via ScrollReveals.
+   ===================================================== */
+
+.cine-room-wrap {
+  position: relative;
+  height: 100vh;
+  background: #050505;
+}
+
+.cine-room-stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+}
+
+.cine-room-frame {
+  position: relative;
+  width: 58vw;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(215, 168, 79, 0.35);
+  box-shadow: 0 60px 120px -30px rgba(0, 0, 0, 0.7);
+  will-change: transform;
+}
+
+.cine-room-image {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+}
+
+.cine-room-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, transparent 35%, transparent 60%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Caption sits over a bright interior photo, so it needs its own
+   dark backing rather than relying on the image being dark enough. */
+.cine-room-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  text-align: center;
+  padding: 6rem 24px 3.5rem;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(5, 5, 5, 0.55) 45%,
+    rgba(5, 5, 5, 0.9) 100%
+  );
+}
+
+.cine-room-caption .cine-label {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.cine-room-text {
+  margin: 14px auto 0;
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(251, 244, 232, 0.95);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+
+@media (max-width: 767px) {
+  .cine-room-wrap {
+    height: 100vh;
+  }
+  .cine-room-frame {
+    width: 86vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-room-frame {
+    width: 86vw;
+  }
+}
+
+/* =====================================================
+   FINAL SCENE — calm design philosophy
+   Deliberate contrast after the cinematic sequence: generous
+   negative space, minimal movement, one thin gold rule.
+   ===================================================== */
+
+.cine-finale {
+  background: #fbf4e8;
+  color: #000;
+  padding: clamp(7rem, 16vh, 12rem) 0;
+}
+
+.cine-finale-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cine-finale-heading {
+  margin-top: 1.75rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #000;
+}
+
+.cine-finale-rule {
+  width: 72px;
+  height: 1px;
+  margin: 2.5rem auto;
+  background: linear-gradient(90deg, transparent, rgba(185, 135, 49, 0.9), transparent);
+}
+
+.cine-finale-text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.cine-finale-list {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.25rem;
+}
+
+.cine-finale-item {
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================================
+   SERVICES — editorial architectural index
+   Numbered rows with a rule that draws across on hover, replacing
+   the previous card grid per the brief's "avoid ordinary cards".
+   ===================================================== */
+
+.cine-services {
+  background: #120d09;
+  color: #fff;
+  padding: clamp(6rem, 14vh, 10rem) 0;
+}
+
+.cine-services-index {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cine-service-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: padding-left 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .cine-service-row:hover {
+    padding-left: 1rem;
+  }
+}
+
+.cine-service-num {
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(215, 168, 79, 0.7);
+  padding-top: 0.4rem;
+}
+
+.cine-service-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.cine-service-text {
+  margin-top: 0.65rem;
+  max-width: 34rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Gold rule that draws across the row on hover */
+.cine-service-rule {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, rgba(215, 168, 79, 0.9), transparent);
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .cine-service-row:hover .cine-service-rule {
+    width: 100%;
+  }
+}
+
+/* =====================================================
+   PROJECT JOURNEY — continuous drawn timeline
+   ===================================================== */
+
+.cine-journey {
+  background: #f4e7d2;
+  color: #000;
+  padding: clamp(6rem, 14vh, 10rem) 0;
+}
+
+.cine-journey-track {
+  position: relative;
+}
+
+.cine-journey-line {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.cine-journey-line-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(185, 135, 49, 0.9), rgba(215, 168, 79, 0.6));
+  transform-origin: left center;
+}
+
+.cine-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.cine-journey-step {
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.cine-journey-dot {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f4e7d2;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  transition: background 400ms ease, border-color 400ms ease;
+}
+
+.cine-journey-step.is-active .cine-journey-dot {
+  background: #b98731;
+  border-color: #b98731;
+}
+
+.cine-journey-num {
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.cine-journey-step.is-active .cine-journey-num {
+  color: #b98731;
+}
+
+.cine-journey-title {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.cine-journey-text {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 1023px) {
+  .cine-journey-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+  .cine-journey-line {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .cine-journey-steps {
+    grid-template-columns: 1fr;
+  }
+  .cine-service-row {
+    grid-template-columns: 52px 1fr;
+    gap: 1rem;
+  }
+}
+
+/* =====================================================
+   SIGNATURE MOMENT 2 — layered editorial statement
+   Three genuine depth planes: ghost word behind, image between,
+   foreground copy in front overlapping the image edge.
+   ===================================================== */
+
+.cine-statement {
+  position: relative;
+  background: #fbf4e8;
+  color: #000;
+  padding: clamp(7rem, 16vh, 11rem) 0;
+  overflow: hidden;
+}
+
+/* Depth 1 — oversized ghost typography */
+.cine-ghost-word {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(5rem, 17vw, 15rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: rgba(0, 0, 0, 0.045);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.cine-statement-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .cine-statement-inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+/* Depth 2 — the image plane */
+.cine-statement-image {
+  position: relative;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 40px 90px -30px rgba(20, 14, 9, 0.35);
+  aspect-ratio: 4 / 5;
+}
+
+.cine-statement-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Depth 4 — foreground copy, overlaps the image on desktop */
+.cine-statement-copy {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .cine-statement-copy {
+    margin-left: -5rem;
+    background: rgba(251, 244, 232, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 2.75rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+  }
+}
+
+.cine-statement-heading {
+  margin-top: 1.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #000;
+}
+
+.cine-statement-text {
+  margin-top: 1.5rem;
+  line-height: 1.8;
+  color: rgba(0, 0, 0, 0.68);
+}
+
+.cine-statement-tags {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+}
+
+.cine-statement-tag {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================================
+   DINING & KITCHEN — offset architectural composition
+   ===================================================== */
+
+.cine-dining {
+  position: relative;
+  background: #120d09;
+  color: #fff;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cine-dining-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68%;
+  overflow: hidden;
+}
+
+.cine-dining-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cine-dining-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #120d09 0%, rgba(18,13,9,0.75) 22%, transparent 60%);
+  pointer-events: none;
+}
+
+.cine-dining-copy {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 30rem);
+  margin-left: clamp(1.5rem, 7vw, 7rem);
+  padding: clamp(2rem, 5vh, 4rem) 0;
+}
+
+.cine-dining-heading {
+  margin-top: 1.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #fff;
+}
+
+.cine-dining-text {
+  margin-top: 1.5rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cine-dining-tags {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+
+.cine-dining-tag {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(215, 168, 79, 0.85);
+}
+
+@media (max-width: 1023px) {
+  .cine-dining {
+    min-height: auto;
+    flex-direction: column;
+    padding-bottom: 3rem;
+  }
+  .cine-dining-image {
+    position: relative;
+    width: 100%;
+    height: 52vh;
+  }
+  .cine-dining-vignette {
+    background: linear-gradient(180deg, transparent 40%, #120d09 100%);
+  }
+  .cine-dining-copy {
+    width: 100%;
+    margin: 0;
+    padding: 2rem clamp(1.25rem, 5vw, 2rem) 0;
+  }
+}
+
+/* Fallback image behind the walkthrough video — prevents an empty
+   black section if the video file is missing or still loading. */
+.ih-video-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.ih-video-el {
+  z-index: 1;
+}
+
+/* =====================================================
+   CSS 3D SPATIAL GALLERY — genuine perspective depth
+   ===================================================== */
+
+.css3d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: 1700px;
+  perspective-origin: 50% 50%;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.css3d-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.css3d-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.css3d-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 225px;
+  margin: -112px 0 0 -170px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(215, 168, 79, 0.3);
+  box-shadow: 0 40px 80px -25px rgba(0, 0, 0, 0.8);
+  backface-visibility: hidden;
+  background: #0a0705;
+}
+
+.css3d-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.css3d-panel figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem 1.1rem 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(251, 244, 232, 0.92);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+}
+
+@media (max-width: 900px) {
+  .css3d-stage {
+    perspective: 1200px;
+  }
+  .css3d-panel {
+    width: 230px;
+    height: 152px;
+    margin: -76px 0 0 -115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .css3d-world {
+    transform: none !important;
+  }
+}
+
+/* On narrow screens there is no side negative space, so the hero
+   returns to a stacked layout with the text below the image. */
+@media (max-width: 900px) {
+  .cine-portal-frame {
+    top: 38%;
+    left: 50%;
+    width: 84vw;
+  }
+  .cine-typo-layer {
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 34rem);
+    text-align: center;
+  }
+  .cine-support {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* =====================================================
+   RTL MIRRORING for the cinematic Interiors scenes.
+   The layouts intentionally sit off-centre (text in the left
+   negative space, image right). In Arabic that reads backwards,
+   so the whole composition mirrors.
+   ===================================================== */
+
+.lang-ar .cine-typo-layer {
+  left: auto;
+  right: clamp(1.5rem, 6vw, 6rem);
+  text-align: right;
+}
+
+.lang-ar .cine-portal-frame {
+  left: auto;
+  right: 62%;
+  transform: translate(50%, -50%);
+}
+
+.lang-ar .cine-service-row {
+  text-align: right;
+}
+
+@media (hover: hover) {
+  .lang-ar .cine-service-row:hover {
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+}
+
+.lang-ar .cine-service-rule {
+  left: auto;
+  right: 0;
+  background: linear-gradient(270deg, rgba(215, 168, 79, 0.9), transparent);
+}
+
+.lang-ar .cine-journey-line-fill {
+  margin-left: auto;
+  transform-origin: right center;
+}
+
+.lang-ar .cine-journey-dot {
+  left: auto;
+  right: 0;
+}
+
+.lang-ar .cine-journey-step {
+  text-align: right;
+}
+
+.lang-ar .cine-dining-image {
+  right: auto;
+  left: 0;
+}
+
+.lang-ar .cine-dining-vignette {
+  background: linear-gradient(270deg, #120d09 0%, rgba(18, 13, 9, 0.75) 22%, transparent 60%);
+}
+
+.lang-ar .cine-dining-copy {
+  margin-left: 0;
+  margin-right: clamp(1.5rem, 7vw, 7rem);
+  margin-inline-start: auto;
+  text-align: right;
+}
+
+.lang-ar .cine-video-label,
+.lang-ar .ih-video-label {
+  left: auto;
+  right: 32px;
+  text-align: right;
+}
+
+@media (min-width: 1024px) {
+  .lang-ar .cine-statement-copy {
+    margin-left: 0;
+    margin-right: -5rem;
+    text-align: right;
+  }
+}
+
+@media (max-width: 1023px) {
+  .lang-ar .cine-dining-image {
+    position: relative;
+  }
+  .lang-ar .cine-dining-copy {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .lang-ar .cine-typo-layer {
+    right: 50%;
+    transform: translateX(50%);
+    text-align: center;
+  }
+  .lang-ar .cine-portal-frame {
+    right: 50%;
+  }
 }

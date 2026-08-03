@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeaderAr from "@/components/SiteHeaderAr";
 import SiteFooterAr from "@/components/SiteFooterAr";
+import EngineeringViz from "@/components/EngineeringViz";
+import ScrollReveals from "@/components/ScrollReveals";
 
 const pageTitle = "تيرين للهندسة | الإنشاءات والمسح وتوريد المواد";
 const pageDescription =
@@ -46,30 +48,40 @@ const surveyServices = [
   {
     number: "01",
     slug: "topographic-survey",
+    viz: "contour" as const,
+    image: "/images/service-topographic-survey.jpg",
     title: "المسح الطبوغرافي",
     text: "بيانات الارتفاعات وملامح التضاريس وظروف الموقع التي يحتاجها فريق التصميم قبل أن تبدأ المخططات أصلاً.",
   },
   {
     number: "02",
     slug: "meteorological-climate-data-support",
+    viz: "climate" as const,
+    image: "/images/service-meteorological-climate.jpg",
     title: "دعم البيانات الجوية والمناخية",
     text: "بيانات الرياح والأمطار ودرجات الحرارة التي تحوّل المناخ من افتراض إلى مدخل تخطيط موثّق.",
   },
   {
     number: "03",
     slug: "hydrological-flood-risk-studies",
+    viz: "hydrology" as const,
+    image: "/images/service-hydrological-flood-risk.jpg",
     title: "دراسات الهيدرولوجيا ومخاطر الفيضانات",
     text: "أين تتحرك المياه في موقعك، محددة قبل أن تتحول إلى مشكلة صرف بعد الإنشاء.",
   },
   {
     number: "04",
     slug: "drone-ir-thermography",
+    viz: "thermal" as const,
+    image: "/images/service-drone-ir-thermography.jpg",
     title: "التصوير الحراري بالطائرات المسيّرة",
     text: "بصمات حرارية وأعطال مخفية في الخزانات وخطوط الأنابيب والأسطح، تُرصد بأمان من الجو.",
   },
   {
     number: "05",
     slug: "slope-stabilization",
+    viz: "slope" as const,
+    image: "/images/service-slope-stabilization.jpg",
     title: "تثبيت المنحدرات",
     text: "علامات عدم الاستقرار في المنحدرات المقطوعة والجسور الترابية، تُكتشف قبل أن تهدد الوصول أو السلامة.",
   },
@@ -182,22 +194,23 @@ export default function EngineeringPageAr() {
       <SiteHeaderAr />
 
       <main className="bg-[#fbf4e8] text-black">
+        <ScrollReveals />
         {/* HERO */}
         <section className="relative min-h-[70vh] overflow-hidden border-b border-black/10 bg-[#120d09] text-white">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_18%,rgba(215,168,79,0.18),transparent_28%),radial-gradient(circle_at_15%_70%,rgba(255,255,255,0.08),transparent_30%)]" />
 
-          <div className="container-shell relative flex min-h-[70vh] flex-col justify-center py-24">
-            <p className={labelGold}>الحلول</p>
+          <div className="container-shell relative flex min-h-[70vh] flex-col justify-center py-24 gsap-heading-group">
+            <p className={`${labelGold} gsap-heading-eyebrow`}>الحلول</p>
 
-            <h1 className="mt-8 max-w-4xl text-[clamp(2.2rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em] text-white">
+            <h1 className="mt-8 max-w-4xl text-[clamp(2.2rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em] text-white gsap-heading-title">
               الهندسة والإنشاءات وتوريد المواد.
             </h1>
 
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-white/70">
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-white/70 gsap-heading-sub">
               عندما يحتاج المشروع إلى بيانات أرضية موثوقة، أو أيدٍ ماهرة في الموقع، أو مواد تصل في موعدها، تسد تيرين الفجوة بين التخطيط والتنفيذ — من خلال المسح والهندسة، والأعمال المدنية والكهربائية، وتوريد المواد والقوى العاملة. تعمل فرقنا في مواقع بالرياض وجدة والدمام والخبر والمناطق الصناعية في الجبيل، وفي جميع أنحاء المنطقة الشرقية.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3 gsap-reveal-stagger">
               {serviceLinks.map((link) => (
                 <a
                   key={link.title}
@@ -212,14 +225,14 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* SURVEY SERVICES */}
-        <section id="survey" className="scroll-reveal bg-[#fbf4e8] py-24">
+        <section id="survey" className="gsap-reveal bg-[#fbf4e8] py-24">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelDark}>خدمات الهندسة والمسح</p>
-              <h2 className={`${sectionTitle} mt-5 text-black`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>خدمات الهندسة والمسح</p>
+              <h2 className={`${sectionTitle} mt-5 text-black gsap-heading-title`}>
                 بيانات ميدانية دقيقة ورؤية فنية، قبل اتخاذ أي قرار.
               </h2>
-              <p className="section-copy mt-6 text-black/68">
+              <p className="section-copy mt-6 text-black/68 gsap-heading-sub">
                 من التضاريس والطبوغرافيا إلى المناخ والهيدرولوجيا ومخاطر
                 المنحدرات، توفر خدمات المسح والهندسة لدى تيرين الوضوح الفني
                 الذي تحتاجه فرق المشاريع قبل بدء التصميم أو الإنشاء أو
@@ -227,28 +240,43 @@ export default function EngineeringPageAr() {
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 gsap-survey-cards">
               {surveyServices.map((service) => (
                 <Link
                   key={service.slug}
                   href={`/ar/engineering/${service.slug}/`}
-                  className="group block rounded-[2rem] border border-black/10 bg-white/70 p-8 shadow-sm backdrop-blur-xl transition hover:border-[#d7a84f]/40 hover:shadow-xl"
+                  className="group relative isolate block min-h-[390px] overflow-hidden rounded-[2rem] border border-black/10 bg-black shadow-xl"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="block h-[3px] w-8 rounded-full bg-[#b98731]" />
-                    <span className="text-xs font-black uppercase tracking-[0.18em] text-black/40 transition group-hover:text-[#b98731]">
-                      عرض
-                    </span>
+                  <div className="absolute inset-0">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/50 transition duration-500 group-hover:bg-black/42" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/10" />
+                    <EngineeringViz variant={service.viz} className="eng-viz-card" />
                   </div>
-                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.03em] text-black">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 leading-7 text-black/65">
-                    {service.text}
-                  </p>
-                  <p className="mt-6 text-sm font-black text-[#b98731]">
-                    عرض التفاصيل ←
-                  </p>
+
+                  <div className="relative flex min-h-[390px] flex-col justify-between p-7">
+                    <div className="flex items-start justify-between gap-5">
+                      <span className="magnetic-open rounded-full border border-[#d7a84f]/45 bg-black/50 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-[#d7a84f] backdrop-blur transition group-hover:bg-[#d7a84f] group-hover:text-black">
+                        <span className="magnetic-open-arrow">←</span> فتح
+                      </span>
+
+                      <span className="block h-[3px] w-8 rounded-full bg-[#d7a84f] transition-transform duration-500 group-hover:-translate-x-1" />
+                    </div>
+
+                    <div>
+                      <h3 className="max-w-md text-[clamp(1.35rem,2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white transition-transform duration-500 group-hover:-translate-y-1">
+                        {service.title}
+                      </h3>
+
+                      <p className="mt-5 max-w-md text-sm leading-7 text-white/76">
+                        {service.text}
+                      </p>
+                    </div>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -262,19 +290,19 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* CIVIL WORKS */}
-        <section id="civil" className="scroll-reveal bg-[#120d09] py-24 text-white">
+        <section id="civil" className="gsap-reveal bg-[#120d09] py-24 text-white">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelGold}>الأعمال المدنية</p>
-              <h2 className={`${sectionTitle} mt-5`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelGold} gsap-heading-eyebrow`}>الأعمال المدنية</p>
+              <h2 className={`${sectionTitle} mt-5 gsap-heading-title`}>
                 أعمال مدنية تشمل أعمال الحفر والبنية التحتية.
               </h2>
-              <p className="section-copy mt-6 text-white/65">
+              <p className="section-copy mt-6 text-white/65 gsap-heading-sub">
                 الخرسانة والأسس والطرق والصرف — الأعمال الأساسية التي يعتمد عليها أي موقع صناعي أو إنشائي قبل أن يُبنى أي شيء آخر.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3 gsap-reveal-stagger">
               {civilWorks.map((item) => (
                 <div
                   key={item.title}
@@ -292,19 +320,19 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* ELECTRICAL WORKS */}
-        <section id="electrical" className="scroll-reveal bg-[#f4e7d2] py-24 text-black">
+        <section id="electrical" className="gsap-reveal bg-[#f4e7d2] py-24 text-black">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelDark}>الأعمال الكهربائية</p>
-              <h2 className={`${sectionTitle} mt-5 text-black`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>الأعمال الكهربائية</p>
+              <h2 className={`${sectionTitle} mt-5 text-black gsap-heading-title`}>
                 أعمال كهربائية تُبقي المصانع والمنشآت تعمل.
               </h2>
-              <p className="section-copy mt-6 text-black/68">
+              <p className="section-copy mt-6 text-black/68 gsap-heading-sub">
                 من تركيب اللوحات إلى سحب الكابلات وتوصيلها، تتولى فرق تيرين الكهربائية الأعمال التي تُشغّل المنشأة — والاختبارات التي تثبت أن ذلك تم بشكل صحيح.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3 gsap-reveal-stagger">
               {electricalWorks.map((item) => (
                 <div
                   key={item.title}
@@ -322,19 +350,19 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* MATERIAL SUPPLY */}
-        <section id="supply" className="scroll-reveal bg-[#fbf4e8] py-24 text-black">
+        <section id="supply" className="gsap-reveal bg-[#fbf4e8] py-24 text-black">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelDark}>توريد المواد</p>
-              <h2 className={`${sectionTitle} mt-5 text-black`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>توريد المواد</p>
+              <h2 className={`${sectionTitle} mt-5 text-black gsap-heading-title`}>
                 مواد تصل عندما يحتاجها الجدول الزمني.
               </h2>
-              <p className="section-copy mt-6 text-black/68">
+              <p className="section-copy mt-6 text-black/68 gsap-heading-sub">
                 توفر تيرين وتورد الأنابيب والمواد الكهربائية والأجهزة ومستهلكات الموقع التي تُبقي المشروع متقدمًا — بحيث لا تتحول تأخيرات التوريد إلى تأخيرات في الإنشاء.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3 gsap-reveal-stagger">
               {materialSupply.map((item) => (
                 <div
                   key={item.title}
@@ -352,19 +380,19 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* MANPOWER */}
-        <section id="manpower" className="scroll-reveal bg-[#120d09] py-24 text-white">
+        <section id="manpower" className="gsap-reveal bg-[#120d09] py-24 text-white">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelGold}>حلول القوى العاملة</p>
-              <h2 className={`${sectionTitle} mt-5`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelGold} gsap-heading-eyebrow`}>حلول القوى العاملة</p>
+              <h2 className={`${sectionTitle} mt-5 gsap-heading-title`}>
                 القوى العاملة التي يحتاجها المشروع المعقد فعليًا.
               </h2>
-              <p className="section-copy mt-6 text-white/65">
+              <p className="section-copy mt-6 text-white/65 gsap-heading-sub">
                 من الحرفيين المهرة إلى موظفي السلامة والمشرفين، تعبئ تيرين طواقم تتناسب مع طبيعة العمل، لا عددًا موحدًا للجميع.
               </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 gsap-reveal-stagger">
               {manpower.map((item) => (
                 <div
                   key={item}
@@ -381,19 +409,19 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* INDUSTRIES */}
-        <section id="industries" className="scroll-reveal bg-[#f4e7d2] py-24 text-black">
+        <section id="industries" className="gsap-reveal bg-[#f4e7d2] py-24 text-black">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelDark}>القطاعات التي نخدمها</p>
-              <h2 className={`${sectionTitle} mt-5 text-black`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>القطاعات التي نخدمها</p>
+              <h2 className={`${sectionTitle} mt-5 text-black gsap-heading-title`}>
                 مصمم لبيئات المشاريع الصعبة.
               </h2>
-              <p className="section-copy mt-6 text-black/68">
+              <p className="section-copy mt-6 text-black/68 gsap-heading-sub">
                 النفط والغاز، وتوليد الطاقة، والبنية التحتية للمياه: قطاعات لا يُعد فيها التأخير أو التهاون بالسلامة أمرًا بسيطًا أبدًا. تعمل تيرين وفق هذا المعيار.
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 gsap-reveal-stagger">
               {industries.map((item) => (
                 <div
                   key={item}
@@ -407,16 +435,16 @@ export default function EngineeringPageAr() {
         </section>
 
         {/* PROCESS */}
-        <section className="scroll-reveal bg-[#fbf4e8] py-24 text-black">
+        <section className="gsap-reveal bg-[#fbf4e8] py-24 text-black">
           <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelDark}>عملية تنفيذ المشروع</p>
-              <h2 className={`${sectionTitle} mt-5 text-black`}>
+            <div className="mb-14 max-w-3xl gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>عملية تنفيذ المشروع</p>
+              <h2 className={`${sectionTitle} mt-5 text-black gsap-heading-title`}>
                 نخطط. ننفذ. ننهي بشكل صحيح.
               </h2>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 gsap-reveal-stagger">
               {processSteps.map((step, index) => (
                 <div
                   key={step}

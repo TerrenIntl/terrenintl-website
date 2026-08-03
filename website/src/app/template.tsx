@@ -6,6 +6,8 @@ export default function Template({ children }: { children: ReactNode }) {
       <div className="luxury-loader">
         <div className="luxury-loader-panel luxury-loader-left" />
         <div className="luxury-loader-panel luxury-loader-right" />
+        <div className="luxury-loader-glow" />
+        <div className="luxury-loader-spark" />
 
         <div className="luxury-loader-logo">
           <div className="logo-chip terren-logo-badge-final">

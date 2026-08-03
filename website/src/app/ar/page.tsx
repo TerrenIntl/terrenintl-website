@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeaderAr from "@/components/SiteHeaderAr";
 import SiteFooterAr from "@/components/SiteFooterAr";
+import HeroAnimation from "@/components/HeroAnimation";
+import HeroInteractions from "@/components/HeroInteractions";
+import ScrollReveals from "@/components/ScrollReveals";
 
 const pageTitle = "تيرين | التصميم الداخلي، الهندسة، الإنشاءات وتوريد المواد";
 const pageDescription =
@@ -41,7 +44,7 @@ const services = [
     href: "/ar/interiors/",
     image: "/images/interior-hero.png",
     text: "من أول مفهوم حتى الجولة النهائية: تصورات ثلاثية الأبعاد، واختيار مواد، ومخططات تنفيذية، وتنسيق تشطيب للمساحات السكنية والتجارية الراقية.",
-    button: "استكشف التصميم الداخلي",
+    button: "التصميم الداخلي",
     tags: [
       "التصميم الداخلي",
       "أعمال التشطيب",
@@ -69,7 +72,7 @@ const services = [
     href: "/ar/engineering/",
     image: "/images/hero-worker-plant.png",
     text: "الأعمال المدنية والكهربائية، وتوريد المواد، والقوى العاملة المناسبة في الموقع — الجانب التنفيذي من المشروع، بين يدي المقاولين والاستشاريين والمطورين.",
-    button: "استكشف الهندسة",
+    button: "دعم المشاريع",
     tags: [
       "الأعمال المدنية",
       "الأعمال الكهربائية",
@@ -113,7 +116,7 @@ const capabilityCards = [
     text: "بيانات التضاريس والهيدرولوجيا والمناخ والتصوير الحراري — الصورة الفنية التي يحتاجها المشروع قبل بدء الحفر.",
   },
   {
-    title: "دعم",
+    title: "تنفيذ",
     text: "الأعمال المدنية والكهربائية والمواد والقوى العاملة، منسقة بحيث يُنجز المشروع فعليًا، لا أن يُبدأ فقط.",
   },
 ];
@@ -135,94 +138,96 @@ export default function HomePageAr() {
       <SiteHeaderAr />
 
       <main className="bg-[#050505] text-white">
-        {/* HERO */}
-        <section className="relative min-h-[92vh] overflow-hidden border-b border-white/10">
-          <div className="absolute inset-0 hero-grid opacity-35" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(215,168,79,0.20),transparent_30%),linear-gradient(225deg,#050505_0%,#101010_52%,#050505_100%)]" />
+        <ScrollReveals />
+        {/* HERO — STAGE 1: logo + headline only */}
+        <section className="relative min-h-[88vh] overflow-hidden border-b border-white/10">
+          <div className="hero-parallax-bg" id="hero-parallax-bg-ar">
+            <img
+              src="/images/interior-hero.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-layer hero-bg-layer-a"
+            />
+            <img
+              src="/images/hero-worker-plant.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-layer hero-bg-layer-b"
+            />
+            <img
+              src="/images/service-drone-ir-thermography.jpg"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-layer hero-bg-layer-c"
+            />
+          </div>
 
-          <div className="container-shell relative hero-shell">
-            <div>
-              <p className="gold-label">التصميم الداخلي • المسح • دعم المشاريع</p>
+          <div className="absolute inset-0 hero-scrim hero-scrim-rtl" />
+          <div className="hero-light-drift" aria-hidden="true" />
+          <div className="hero-tech-grid" aria-hidden="true" />
+          <div className="absolute inset-0 hero-glow-accent bg-[radial-gradient(circle_at_top_left,rgba(215,168,79,0.20),transparent_30%)]" />
 
-              <div className="mt-8">
-                <div className="logo-chip sweep terren-logo-badge-final">
-                  <span className="terren-logo-crop-final">
-                    <img
-                      src="/images/terren-logo.png"
-                      alt="شعار تيرين"
-                      className="terren-logo-img-final"
-                    />
-                  </span>
-                </div>
-              </div>
+          <HeroAnimation />
+          <HeroInteractions />
 
-              <h1 className="hero-title mt-10 max-w-5xl">
-                مساحات مصممة بوعي. مواقع تُدار بانضباط.
-              </h1>
+          <div className="container-shell relative hero-shell-solo" id="hero-tilt-content-ar">
+            <p className="gold-label hero-anim-eyebrow">التصميم الداخلي • المسح • دعم المشاريع</p>
 
-              <p className="section-copy mt-8 max-w-3xl muted-light">
-                تعمل تيرين على نوعين مختلفين تمامًا من المشاريع: مساحات داخلية راقية تتشكل من خلال التصميم والتصور والتنفيذ المنضبط، وأعمال هندسية تقنية — مسح، وأعمال مدنية وكهربائية، وتوريد مواد — لمواقع في جميع أنحاء المملكة العربية السعودية حيث تُحدث الدقة فرقًا فعليًا.
-              </p>
+            <h1 className="hero-title-solo mt-8 max-w-4xl">
+              <span className="hero-anim-line">
+                <span className="hero-anim-line-inner">
+                  مساحات مصممة <span className="word-accent">بوعي.</span>
+                </span>
+              </span>
+              <span className="hero-anim-line">
+                <span className="hero-anim-line-inner">
+                  مواقع تُدار <span className="word-accent">بانضباط.</span>
+                </span>
+              </span>
+            </h1>
 
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Link href="/ar/interiors/" className="cta-btn cta-gold">
-                  استكشف التصميم الداخلي
-                </Link>
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row hero-anim-cta">
+              <Link href="/ar/interiors/" className="cta-btn cta-gold cta-shine">
+                التصميم الداخلي
+              </Link>
 
-                <Link
-                  href="/ar/engineering/#survey"
-                  className="cta-btn cta-outline"
-                >
-                  خدمات الهندسة
-                </Link>
-              </div>
-            </div>
-
-            <div className="hero-media float-soft">
-              <div className="hero-media-badge">
-                <p className="gold-label">قدرات تيرين</p>
-
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {["تصور", "مسح", "دعم", "توريد"].map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold text-white/75"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <Link
+                href="/ar/engineering/#survey"
+                className="cta-btn cta-outline"
+              >
+                خدمات الهندسة
+              </Link>
             </div>
           </div>
+
         </section>
 
         {/* OUR SERVICES */}
-        <section className="dark-section scroll-reveal py-24">
+        <section className="dark-section gsap-reveal py-24">
           <div className="container-shell">
-            <div className="mb-14 max-w-4xl">
-              <p className="gold-label">خدماتنا</p>
+            <div className="mb-14 max-w-4xl gsap-heading-group">
+              <p className="gold-label gsap-heading-eyebrow">خدماتنا</p>
 
-              <h2 className="section-title mt-5">
+              <h2 className="section-title mt-5 gsap-heading-title">
                 مساحات، ومواقع، وكل ما هو فني بينهما.
               </h2>
 
-              <p className="section-copy mt-6 muted-light">
+              <p className="section-copy mt-6 muted-light gsap-heading-sub">
                 سواء كان العمل صالة معيشة أو موقع عمل، تعمل تيرين في ثلاثة مسارات: التصميم الداخلي والتشطيب، وأعمال الهندسة والمسح، وموارد الإنشاء — الأعمال المدنية والكهربائية والمواد والقوى العاملة — التي تُبقي المشروع متقدمًا.
               </p>
             </div>
 
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-8 lg:grid-cols-3 gsap-reveal-stagger">
               {services.map((service) => (
                 <article
                   key={service.title}
-                  className="group relative isolate min-h-[520px] overflow-hidden rounded-[2.4rem] border border-white/10 bg-black shadow-2xl"
+                  className="service-card-gold group relative isolate min-h-[520px] overflow-hidden rounded-[2.4rem] border border-white/10 bg-black shadow-2xl"
                 >
                   <div className="absolute inset-0">
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      className="gsap-card-parallax h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
 
                     <div className="absolute inset-0 bg-black/56 transition duration-500 group-hover:bg-black/46" />
@@ -261,7 +266,7 @@ export default function HomePageAr() {
                           </div>
 
                           <Link href={service.href} className="cta-btn cta-gold">
-                            عرض جميع خدمات المسح
+                            خدمات المسح
                           </Link>
                         </>
                       ) : (
@@ -290,71 +295,40 @@ export default function HomePageAr() {
           </div>
         </section>
 
-        {/* CAPABILITIES */}
-        <section className="light-section scroll-reveal py-24 text-black">
-          <div className="container-shell">
-            <div className="mb-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-              <div>
-                <p className="dark-label">القدرات</p>
-
-                <h2 className="section-title mt-5 text-black">
-                  تصور. مسح. تنفيذ.
-                </h2>
-              </div>
-
-              <p className="section-copy text-black/68">
-                وضوح التصميم، والدقة الفنية، وجاهزية التنفيذ — معظم الشركات تتفوق في واحدة من هذه. بُنيت تيرين لتجمع الثلاثة تحت سقف واحد.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {capabilityCards.map((item) => (
-                <div key={item.title} className="light-card soft-card p-8">
-                  <span className="icon-chip mb-7">◆</span>
-
-                  <h3 className="text-3xl font-black tracking-[-0.04em] text-black">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-5 leading-7 text-black/64">{item.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ABOUT */}
-        <section className="bg-white scroll-reveal py-24 text-black">
-          <div className="container-shell grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+        <section className="bg-white gsap-reveal py-24 text-black">
+          <div className="container-shell grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-start gsap-heading-group">
             <div>
-              <p className="dark-label">عن تيرين</p>
+              <p className="dark-label gsap-heading-eyebrow">عن تيرين</p>
 
-              <h2 className="section-title mt-5 text-black">
-                تأسست في المملكة العربية السعودية، لمتطلبات مشاريعها.
+              <h2 className="section-title mt-5 text-black gsap-heading-title">
+                تأسست في المملكة العربية السعودية.
               </h2>
             </div>
 
             <div>
-              <p className="section-copy text-black/70">
-                تعمل تيرين على طرفي المشروع: مساحات داخلية راقية من جهة، ودعم تقني في المسح والإنشاءات الصناعية من جهة أخرى. مزيج غير معتاد، لكن الانضباط الأساسي واحد — ضبط التفاصيل قبل أن تتحول إلى تكلفة إضافية.
-              </p>
+              <div className="gsap-heading-sub">
+                <p className="section-copy text-black/70">
+                  تعمل تيرين على طرفي المشروع: مساحات داخلية راقية من جهة، ودعم تقني في المسح والإنشاءات الصناعية من جهة أخرى — بمعيار دقة واحد يشمل الجانبين.
+                </p>
 
-              <p className="section-copy mt-6 text-black/70">
-                هذا يعني تنسيقًا فعليًا بين التصميم والتنفيذ، وتواصلًا مباشرًا مع العملاء، ومستوى متابعة لا يتغير بتغير حجم المشروع. تعمل فرقنا في الرياض وجدة والدمام والخبر والجبيل، وفي بعض المشاريع الإقليمية خارج المملكة العربية السعودية.
-              </p>
+                <p className="section-copy mt-6 text-black/70">
+                  هذا يعني تنسيقًا فعليًا بين التصميم والتنفيذ، وتواصلًا مباشرًا مع العملاء، ومستوى متابعة لا يتغير بتغير حجم المشروع. تعمل فرقنا في الرياض وجدة والدمام والخبر والجبيل، وفي بعض المشاريع الإقليمية خارج المملكة العربية السعودية.
+                </p>
 
-              <div className="mt-9 flex flex-wrap gap-3">
-                {trustPoints.map((point) => (
-                  <span
-                    key={point}
-                    className="rounded-full border border-black/10 bg-[#fbf4e8] px-5 py-3 text-sm font-bold text-black/68"
-                  >
-                    {point}
-                  </span>
-                ))}
+                <div className="mt-9 flex flex-wrap gap-3">
+                  {trustPoints.map((point) => (
+                    <span
+                      key={point}
+                      className="rounded-full border border-black/10 bg-[#fbf4e8] px-5 py-3 text-sm font-bold text-black/68"
+                    >
+                      {point}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-10 grid gap-5 md:grid-cols-2">
+              <div className="mt-10 grid gap-5 md:grid-cols-2 gsap-reveal-stagger">
                 {[
                   {
                     title: "رؤية بصرية واضحة",
@@ -385,22 +359,55 @@ export default function HomePageAr() {
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="gold-section scroll-reveal py-24">
-          <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-            <div>
-              <p className="dark-label">تواصل معنا</p>
+        {/* CAPABILITIES */}
+        <section className="light-section gsap-reveal py-24 text-black">
+          <div className="container-shell">
+            <div className="mb-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end gsap-heading-group">
+              <div>
+                <p className="dark-label gsap-heading-eyebrow">القدرات</p>
 
-              <h2 className="section-title mt-5 text-black">
+                <h2 className="section-title mt-5 text-black gsap-heading-title">
+                  تصور. مسح. تنفيذ.
+                </h2>
+              </div>
+
+              <p className="section-copy text-black/68 gsap-heading-sub">
+                وضوح التصميم، والدقة الفنية، وجاهزية التنفيذ — معظم الشركات تتفوق في واحدة من هذه. بُنيت تيرين لتجمع الثلاثة تحت سقف واحد.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3 gsap-reveal-stagger">
+              {capabilityCards.map((item) => (
+                <div key={item.title} className="light-card soft-card p-8">
+                  <span className="icon-chip mb-7">◆</span>
+
+                  <h3 className="text-3xl font-black tracking-[-0.04em] text-black">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-5 leading-7 text-black/64">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="gold-section gsap-reveal py-24">
+          <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+            <div className="gsap-heading-group">
+              <p className="dark-label gsap-heading-eyebrow">تواصل معنا</p>
+
+              <h2 className="section-title mt-5 text-black gsap-heading-title">
                 لنتحدث عن مشروعك القادم.
               </h2>
 
-              <p className="section-copy mt-6 max-w-3xl text-black/70">
+              <p className="section-copy mt-6 max-w-3xl text-black/70 gsap-heading-sub">
                 شاركنا متطلباتك، وسيقوم فريقنا بمراجعة نوع الخدمة ونطاق
                 المشروع والموقع قبل الرد عليك.
               </p>
 
-              <div className="mt-10 rounded-[2rem] bg-black p-7 text-white shadow-2xl">
+              <div className="mt-10 rounded-[2rem] bg-black p-7 text-white shadow-2xl gsap-reveal-right">
                 <div className="space-y-6">
                   <div>
                     <p className="gold-label">البريد الإلكتروني</p>
@@ -428,7 +435,7 @@ export default function HomePageAr() {
             <form
               action="https://formspree.io/f/xeebbrdr"
               method="POST"
-              className="rounded-[2.4rem] border border-black/10 bg-white p-7 shadow-2xl"
+              className="rounded-[2.4rem] border border-black/10 bg-white p-7 shadow-2xl gsap-reveal-left"
             >
               <input
                 type="hidden"

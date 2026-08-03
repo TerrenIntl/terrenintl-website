@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import HydroHeroField from "@/components/HydroHeroField";
+import ScrollReveals from "@/components/ScrollReveals";
 
 const pageTitle = "Hydrological & Flood Risk Studies";
 const pageDescription =
@@ -110,8 +112,9 @@ export default function Page() {
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
+        <ScrollReveals />
         {/* HERO */}
-        <section className="relative isolate min-h-[78vh] overflow-hidden">
+        <section className="relative isolate min-h-[82vh] overflow-hidden">
           <div className="absolute inset-0">
             <img
               src="/images/service-hydrological-flood-risk.jpg"
@@ -120,21 +123,31 @@ export default function Page() {
             />
             <div className="absolute inset-0 bg-black/68" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(215,168,79,0.18),transparent_38%)]" />
+            <HydroHeroField />
+            <div className="hydro-reveal-streak hydro-reveal-streak-1" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-2" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-3" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-4" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-5" aria-hidden="true" />
           </div>
 
-          <div className="container-shell relative flex min-h-[78vh] items-center py-24">
+          <div className="container-shell relative flex min-h-[82vh] flex-col justify-center py-24">
             <div className="max-w-4xl">
-              <p className="gold-label">Engineering & Survey Services</p>
+              <div className="flex items-center gap-4 topo-fade-up">
+                <span className="font-mono text-sm font-bold text-[#d7a84f]">03</span>
+                <span className="h-px w-8 bg-[#d7a84f]/50" />
+                <p className="gold-label !mt-0">Engineering & Survey Services</p>
+              </div>
 
-              <h1 className="mt-6 text-[clamp(2rem,4vw,3.3rem)] font-black leading-[1.05] tracking-[-0.035em]">
+              <h1 className="mt-6 text-[clamp(2rem,4vw,3.3rem)] font-black leading-[1.05] tracking-[-0.035em] topo-fade-up" style={{ animationDelay: "80ms" }}>
                 Hydrological & Flood Risk Studies
               </h1>
 
-              <p className="section-copy mt-7 max-w-3xl text-white/76">
+              <p className="section-copy mt-7 max-w-3xl text-white/76 topo-fade-up" style={{ animationDelay: "160ms" }}>
                 Water finds the lowest point — the question is whether your site planning found it first. Terren maps how water actually moves across a site before it becomes a drainage problem after construction.
               </p>
 
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row topo-fade-up" style={{ animationDelay: "240ms" }}>
                 <Link href="/engineering/" className="cta-btn cta-gold">
                   Back to Engineering
                 </Link>
@@ -144,25 +157,51 @@ export default function Page() {
                 </Link>
               </div>
             </div>
+
+            <div className="topo-scroll-indicator" aria-hidden="true">
+              <span className="topo-scroll-line" />
+              <span className="text-xs font-black uppercase tracking-[0.24em] text-white/50">Explore</span>
+            </div>
           </div>
         </section>
 
         {/* OVERVIEW */}
-        <section className="dark-section py-24">
-          <div className="container-shell grid gap-12 lg:grid-cols-[1fr_0.9fr]">
-            <div>
-              <p className="gold-label">Overview</p>
+        <section className="dark-section py-24 relative overflow-hidden">
+          <div className="hydro-continuity" aria-hidden="true">
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid slice">
+              <path d="M150 -20 C 170 40, 130 90, 170 150 S 210 200, 190 240" stroke="rgba(215,168,79,0.14)" strokeWidth="1" fill="none" />
+              <path d="M420 -20 C 440 50, 400 100, 440 160 S 470 210, 450 250" stroke="rgba(215,168,79,0.1)" strokeWidth="1" fill="none" />
+              <path d="M700 -20 C 720 45, 680 95, 720 155 S 750 205, 730 245" stroke="rgba(215,168,79,0.12)" strokeWidth="1" fill="none" />
+            </svg>
+          </div>
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+          <div className="container-shell relative grid gap-12 lg:grid-cols-[1fr_0.9fr]">
+            <div className="gsap-heading-group">
+              <div className="technical-editorial-header">
+                <span className="technical-editorial-num">01</span>
+                <p className="gold-label !mt-0 gsap-heading-eyebrow">Overview</p>
+              </div>
+              <div className="technical-editorial-rule" />
+
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
                 Understanding where water moves before construction begins.
               </h2>
 
-              <p className="section-copy mt-6 text-white/70">
+              <p className="section-copy mt-6 text-white/70 gsap-heading-sub">
                 Wadi paths, runoff concentration, low-lying ground — in much of Saudi Arabia's terrain, ignoring these isn't an option. Flood risk is a defined planning concern in cities like Jeddah, where drainage capacity and wadi behaviour directly affect site safety — the same considerations Terren applies to projects across Riyadh, Dammam and other flood-sensitive regions. We review catchments and flow patterns to flag where flooding or drainage risk could affect a site, then turn that into practical input for road planning, industrial layouts and infrastructure corridors, before it becomes an expensive surprise mid-construction.
               </p>
+
+              <div className="mt-8 gsap-heading-sub">
+                <p className="text-xs font-black uppercase tracking-[0.22em] text-white/40">Technology</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["CATCHMENT MAPPING", "GIS", "FLOW MODELING", "DRAINAGE REVIEW"].map((tag) => (
+                    <span key={tag} className="tech-tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="dark-card soft-card p-7">
+            <div className="dark-card soft-card p-7 gsap-reveal-left">
               <p className="gold-label">Applications</p>
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -181,14 +220,18 @@ export default function Page() {
 
         {/* TECHNICAL METHOD */}
         <section className="bg-[#0d0d0d] py-24">
-          <div className="container-shell">
-            <p className="gold-label">Technical Method</p>
+          <div className="container-shell gsap-heading-group">
+            <div className="technical-editorial-header">
+              <span className="technical-editorial-num">02</span>
+              <p className="gold-label !mt-0 gsap-heading-eyebrow">Technical Method</p>
+            </div>
+            <div className="technical-editorial-rule" />
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
               From catchment understanding to flood risk support.
             </h2>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 gsap-reveal-stagger">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
                   <h3 className="text-xl font-bold leading-[1.2]">
@@ -203,14 +246,18 @@ export default function Page() {
 
         {/* WHAT WE COVER */}
         <section className="dark-section py-24">
-          <div className="container-shell">
-            <p className="gold-label">What We Cover</p>
+          <div className="container-shell gsap-heading-group">
+            <div className="technical-editorial-header">
+              <span className="technical-editorial-num">03</span>
+              <p className="gold-label !mt-0 gsap-heading-eyebrow">What We Cover</p>
+            </div>
+            <div className="technical-editorial-rule" />
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
               Technical scope under hydrology and flood risk review.
             </h2>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 gsap-reveal-stagger">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
                   <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
@@ -222,14 +269,18 @@ export default function Page() {
 
         {/* DELIVERABLES */}
         <section className="bg-[#0d0d0d] py-24">
-          <div className="container-shell">
-            <p className="gold-label">Deliverables</p>
+          <div className="container-shell gsap-heading-group">
+            <div className="technical-editorial-header">
+              <span className="technical-editorial-num">04</span>
+              <p className="gold-label !mt-0 gsap-heading-eyebrow">Deliverables</p>
+            </div>
+            <div className="technical-editorial-rule" />
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
               Clear reporting for drainage and flood-sensitive decisions.
             </h2>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 gsap-reveal-stagger">
               {deliverables.map((item) => (
                 <div
                   key={item}

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import SiteHeaderAr from "@/components/SiteHeaderAr";
 import SiteFooterAr from "@/components/SiteFooterAr";
+import ScrollReveals from "@/components/ScrollReveals";
+import VrPortal from "@/components/VrPortal";
+import CinematicHeroPortal from "@/components/CinematicHeroPortal";
+import InteriorsGallery3D from "@/components/InteriorsGallery3DLoader";
 
 const pageTitle = "تيرين للتصميم الداخلي | التصميم الداخلي وأعمال التشطيب";
 const pageDescription =
@@ -160,345 +164,314 @@ export default function InteriorsPageAr() {
       <SiteHeaderAr />
 
       <main className="bg-[#fbf4e8] text-black">
-        {/* HERO */}
-        <section
-          className="animate-hero relative min-h-[92vh] overflow-hidden border-b border-black/10"
-          style={{
-            backgroundImage:
-              "linear-gradient(270deg, rgba(251,244,232,0.97) 0%, rgba(251,244,232,0.88) 38%, rgba(20,14,9,0.36) 72%, rgba(0,0,0,0.62) 100%), url('/images/interior-hero.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_18%,rgba(215,168,79,0.22),transparent_28%),radial-gradient(circle_at_15%_70%,rgba(255,255,255,0.24),transparent_30%)]" />
+        <ScrollReveals />
 
-          <div className="container-shell relative grid min-h-[92vh] items-center py-24 lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="max-w-3xl">
-              <p className={labelDark}>التصميم الداخلي والتشطيب</p>
+        {/* البطل السينمائي */}
+        <CinematicHeroPortal
+          label="التصميم الداخلي وأعمال التشطيب"
+          heading="مساحات مصممة بقصد."
+          support="نادرًا ما تأتي المساحة كما تخيلتها — إلا إذا خُطط كل توزيع ومادة ومصدر إضاءة قبل بدء التنفيذ."
+          imageAlt="التصميم الداخلي من تيرين"
+        />
 
-              <h1 className="mt-8 text-[clamp(2.2rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em] text-black">
-                مساحات مخططة بعناية ووعي.
-              </h1>
-
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-black/70">
-                نادرًا ما تخرج المساحة كما تخيلتها تمامًا — إلا إذا خطّط أحد لكل تخطيط ومادة ومصدر إضاءة قبل بدء التنفيذ. هذا هو الانضباط الذي تجلبه تيرين إلى كل تصميم داخلي.
-              </p>
-
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <a href="#selected-works" className="cta-btn cta-dark">
-                  عرض الأعمال
-                </a>
-                <a href="#vr" className="cta-btn cta-gold">
-                  جولة الواقع الافتراضي
-                </a>
-              </div>
-            </div>
-
-            <div className="hidden justify-start lg:flex">
-              <div className="max-w-sm rounded-[2.4rem] border border-white/35 bg-white/70 p-6 shadow-2xl backdrop-blur-xl">
-                <p className="text-xs font-black uppercase tracking-[0.28em] text-black/60">
-                  وضوح التصميم
-                </p>
-                <p className="mt-5 text-3xl font-black leading-tight tracking-[-0.05em] text-black">
-                  تفاصيل قابلة للتنفيذ.
-                  <br />
-                  تسليم سلس.
-                </p>
-                <div className="mt-6 h-px bg-gradient-to-l from-[#d7a84f] to-transparent" />
-                <p className="mt-6 text-sm leading-7 text-black/62">
-                  يتم تنسيق كل تخطيط ومادة وطبقة إضاءة وتفصيل تشطيب بحيث
-                  تتطابق المساحة النهائية مع الرؤية المعتمدة.
-                </p>
-              </div>
-            </div>
+        {/* فيديو الجولة ثلاثية الأبعاد */}
+        <section className="ih-video-section">
+          <img
+            src="/images/portfolio/jawad-exterior-1.jpg"
+            alt=""
+            aria-hidden="true"
+            className="ih-video-fallback"
+          />
+          <video
+            className="ih-video-el"
+            src="/videos/exterior-gf-walkthrough.mp4"
+            poster="/videos/walkthrough-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label="جولة معمارية ثلاثية الأبعاد"
+          />
+          <div className="ih-video-scrim" />
+          <div className="ih-video-label">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-[#d7a84f]">عرض ثلاثي الأبعاد</p>
+            <p className="mt-2 text-sm text-white/70">جولة في الواجهة والدور الأرضي</p>
           </div>
         </section>
 
-        {/* WHO WE ARE */}
-        <section className="scroll-reveal relative overflow-hidden bg-[#fbf4e8] py-24">
-          <div className="absolute left-[-14rem] top-[-10rem] h-[30rem] w-[30rem] rounded-full bg-[#d7a84f]/18 blur-3xl" />
-
-          <div className="container-shell relative grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-            <div>
-              <p className={labelDark}>من نحن</p>
-              <h2 className={`${interiorTitle} mt-5 text-black`}>
-                تصاميم داخلية تبدو مكتملة قبل أول يوم في الموقع.
-              </h2>
-            </div>
-
-            <div className="rounded-[2.4rem] border border-black/10 bg-white/70 p-8 shadow-xl backdrop-blur-xl">
-              <p className="section-copy text-black/70">
-                تفقد معظم المشاريع الداخلية شيئًا بين لوحة المفهوم والغرفة المكتملة — مادة تُستبدل هنا، تفصيل يُبسّط هناك. تسد تيرين هذه الفجوة بإبقاء التصميم والمخططات وتنفيذ الموقع ضمن عملية واحدة مسؤولة، من أول رسم حتى الجولة النهائية. تمتد مشاريعنا في التصميم الداخلي والتشطيب لتشمل منازل ومساحات تجارية في الرياض وجدة والخبر.
-              </p>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                {["وضوح التصميم", "تفاصيل قابلة للتنفيذ", "تسليم سلس"].map(
-                  (item) => (
-                    <div
-                      key={item}
-                      className="rounded-2xl border border-black/10 bg-[#f7ead4] p-5"
-                    >
-                      <p className="text-sm font-black uppercase tracking-[0.14em] text-black/70">
-                        {item}
-                      </p>
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* WHAT WE DO */}
-        <section className="scroll-reveal bg-[#120d09] py-24 text-white">
-          <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelGold}>ماذا نقدم</p>
-              <h2 className={`${interiorTitle} mt-5`}>
-                خدمات متكاملة للتصميم الداخلي والتشطيب.
-              </h2>
-              <p className="section-copy mt-6 text-white/65">
-                ست تخصصات، وتسليم واحد متواصل — لا شيء يضيع في تحويل المفهوم إلى شيء قابل للبناء.
-              </p>
-            </div>
-
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <div
-                  key={service.title}
-                  className="soft-card border border-white/10 bg-white/[0.055] p-7 backdrop-blur-xl"
-                >
-                  <span className="block h-[3px] w-8 rounded-full bg-[#d7a84f]" />
-                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.04em] text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 leading-7 text-white/62">
-                    {service.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* PROJECT JOURNEY */}
-        <section className="scroll-reveal bg-[#f4e7d2] py-24 text-black">
-          <div className="container-shell">
-            <div className="mb-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-              <div>
-                <p className={labelDark}>مراحل المشروع</p>
-                <h2 className={`${interiorTitle} mt-5 text-black`}>
-                  عملية واضحة من الفكرة إلى التسليم.
-                </h2>
-              </div>
-
-              <p className="section-copy text-black/68">
-                سير عمل منظم يحافظ على وضوح قرارات التصميم، ودقة معلومات
-                البناء، واستمرار العمل في الموقع بتأخير أقل.
-              </p>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-              {journey.map((item) => (
-                <div
-                  key={item.step}
-                  className="soft-card border border-black/10 bg-white/75 p-6 shadow-sm backdrop-blur"
-                >
-                  <p className="text-sm font-black text-[#b98731]">
-                    {item.step}
-                  </p>
-                  <h3 className="mt-5 text-xl font-black text-black">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-black/58">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SELECTED WORKS */}
-        <section
-          id="selected-works"
-          className="scroll-reveal bg-[#fbf4e8] py-24 text-black"
-        >
-          <div className="container-shell">
-            <div className="mb-14 max-w-3xl">
-              <p className={labelDark}>أعمال داخلية مختارة</p>
-              <h2 className={`${interiorTitle} mt-5 text-black`}>
-                مساحات حقيقية. توجيه بصري حقيقي.
-              </h2>
-              <p className="section-copy mt-6 text-black/68">
-                مساحات قليلة مكتملة، معروضة بتفاصيل كافية لرؤية كيف يصمد المفهوم فعليًا بعد تنفيذه.
-              </p>
-            </div>
-
-            <div className="grid gap-7 lg:grid-cols-3">
-              {selectedWorks.map((item) => (
-                <article
-                  key={item.title}
-                  className="group overflow-hidden rounded-[2.2rem] border border-black/10 bg-white shadow-xl"
-                >
-                  <div className="relative h-[420px] overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/10 to-transparent" />
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <h3 className="text-3xl font-black tracking-[-0.05em] text-white">
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="p-7">
-                    <p className="leading-7 text-black/65">{item.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* DINING & KITCHEN */}
-        <section className="scroll-reveal bg-[#120d09] py-24 text-white">
-          <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-            <div>
-              <p className={labelGold}>مناطق اجتماعية وعملية</p>
-              <h2 className={`${interiorTitle} mt-5`}>
-                مساحات الطعام والمطبخ مصممة لتكون قلب المنزل.
-              </h2>
-              <p className="section-copy mt-7 text-white/65">
-                أقوى التصاميم الداخلية تجمع بين الجمال والاستخدام اليومي. تحظى مساحات الطعام والمطبخ بنفس الاهتمام بالتخزين والإضاءة والحركة اليومية الذي تحظى به الغرف المخصصة للانبهار.
-              </p>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {[
-                  "نسب الطاولة",
-                  "سير العمل على الكاونتر",
-                  "مناطق الأجهزة",
-                  "مشاهد الإضاءة",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-2xl border border-white/10 bg-white/[0.06] p-5"
-                  >
-                    <p className="font-bold text-white/78">{item}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="overflow-hidden rounded-[2.6rem] border border-[#d7a84f]/25 shadow-2xl">
-              <img
-                src="/images/dining-kitchen.png"
-                alt="تصميم داخلي لمنطقة الطعام والمطبخ"
-                className="h-[560px] w-full object-cover transition duration-700 hover:scale-105"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* VR WALKTHROUGH */}
+        {/* بوابة الواقع الافتراضي */}
         <section
           id="vr"
-          className="scroll-reveal bg-[#f4e7d2] py-24 text-black"
+          className="gsap-reveal cine-vr-section relative overflow-hidden bg-black py-28 text-white"
         >
-          <div className="container-shell grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-center">
-            <div>
-              <p className={labelDark}>مراجعة غامرة</p>
+          <div className="absolute inset-0 cine-vr-bg">
+            <img
+              src="/images/living-space.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/90" />
+            <div className="vr-perspective-grid" aria-hidden="true" />
+          </div>
 
-              <h2 className={`${interiorTitle} mt-5 text-black`}>
-                تجربة جولة الواقع الافتراضي.
+          <div className="container-shell relative">
+            <div className="mx-auto max-w-3xl text-center gsap-heading-group">
+              <p className={`${labelGold} gsap-heading-eyebrow`}>مراجعة غامرة</p>
+
+              <h2 className={`${interiorTitle} mt-5 gsap-heading-title`}>
+                جولة الواقع الافتراضي.
               </h2>
 
-              <p className="section-copy mt-7 max-w-3xl text-black/68">
-                الصور والمخططات تكشف جزءًا فقط. تتيح جولة بزاوية 360 درجة للعملاء الشعور بحجم المساحة وإضاءتها قبل أن يُبنى أي جدار. يمكن مسح رمز الاستجابة السريعة أو فتح الجولة مباشرة في نافذة جديدة.
+              <p className="section-copy mt-6 text-white/68 gsap-heading-sub">
+                الصور والمخططات تكشف جزءًا فقط. جولة بزاوية 360 درجة تتيح للعميل إدراك المقياس والإضاءة قبل بناء أي جدار. ادخل مباشرة أدناه، أو امسح رمز الاستجابة لفتحها على جهازك.
               </p>
+            </div>
 
-              <div className="mt-10 grid gap-5 sm:grid-cols-3">
-                {[
-                  "وضوح كل غرفة على حدة",
-                  "اعتمادات تصميم أسرع",
-                  "ثقة أكبر في التشطيبات",
-                ].map((item, index) => (
-                  <div
-                    key={item}
-                    className="soft-card border border-black/10 bg-white/75 p-6 shadow-sm backdrop-blur"
-                  >
-                    <p className="text-sm font-black text-[#b98731]">
-                      0{index + 1}
-                    </p>
-                    <p className="mt-4 font-black leading-6 text-black">
-                      {item}
-                    </p>
+            <div className="vr-portal-outer mx-auto mt-14 max-w-5xl gsap-reveal">
+              <div className="vr-portal-panel">
+                <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+                  <VrPortal
+                    tourUrl={vrUrl}
+                    thumbnailUrl="/images/living-space.png"
+                    title="جولة 360 درجة"
+                  />
+
+                  <div className="text-center lg:text-right">
+                    <p className="text-xs font-black uppercase tracking-[0.22em] text-white/45">امسح للعرض</p>
+                    <h3 className="mt-3 text-2xl font-black tracking-[-0.03em] text-white">
+                      جولة 360 درجة
+                    </h3>
+
+                    <div className="mt-6 flex justify-center lg:justify-end">
+                      <div className="vr-qr-frame">
+                        <img
+                          src="/images/vr-qr.png"
+                          alt="رمز الاستجابة السريعة لجولة الواقع الافتراضي"
+                          className="h-36 w-36 object-contain"
+                        />
+                      </div>
+                    </div>
+
+                    <a
+                      href={vrUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cta-btn cta-gold mt-6 inline-flex"
+                    >
+                      فتح في نافذة جديدة
+                    </a>
                   </div>
-                ))}
+                </div>
               </div>
             </div>
 
-            <div className="rounded-[2.6rem] border border-black/10 bg-white p-8 shadow-2xl">
-              <p className={labelDark}>امسح للعرض</p>
-
-              <h3 className="mt-4 text-3xl font-black tracking-[-0.045em] text-black">
-                نموذج جولة 360 درجة
-              </h3>
-
-              <div className="mt-8 flex flex-col items-center gap-6">
-                <div className="rounded-[2rem] border border-black/10 bg-[#fbf4e8] p-6 shadow-inner">
-                  <img
-                    src="/images/vr-qr.png"
-                    alt="رمز الاستجابة السريعة لجولة الواقع الافتراضي"
-                    className="h-60 w-60 rounded-2xl object-contain"
-                  />
-                </div>
-
-                <p className="max-w-sm text-center text-sm leading-6 text-black/58">
-                  امسح رمز الاستجابة السريعة أو افتح الجولة مباشرة.
-                </p>
-
-                <a
-                  href={vrUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-btn cta-dark"
+            <div className="mt-14 grid gap-5 sm:grid-cols-3 gsap-reveal-stagger">
+              {[
+                "وضوح لكل غرفة",
+                "اعتماد أسرع للتصميم",
+                "ثقة أعلى في التشطيب",
+              ].map((item, index) => (
+                <div
+                  key={item}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center backdrop-blur"
                 >
-                  فتح جولة الواقع الافتراضي
-                </a>
+                  <p className="text-sm font-black text-[#d7a84f]">0{index + 1}</p>
+                  <p className="mt-3 font-black leading-6 text-white">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* أعمالنا — معرض ثلاثي الأبعاد */}
+        <section className="cine-gallery-wrap">
+          <div className="cine-gallery-stage">
+            <InteriorsGallery3D lang="ar" />
+
+            <div className="cine-gallery-intro">
+              <p className="cine-label">أعمالنا</p>
+              <h2 className="cine-gallery-heading">
+                مساحات حقيقية. رؤية بصرية حقيقية.
+              </h2>
+            </div>
+
+            <div className="cine-gallery-hint" aria-hidden="true">
+              اسحب للاستكشاف
+            </div>
+          </div>
+        </section>
+
+        {/* مساحات المعيشة */}
+        <section className="cine-room-wrap">
+          <div className="cine-room-stage">
+            <div className="cine-room-frame">
+              <img
+                src="/images/living-space.png"
+                alt="تصميم مساحات المعيشة من تيرين"
+                className="cine-room-image"
+              />
+              <div className="cine-room-vignette" />
+            </div>
+
+            <div className="cine-room-caption">
+              <p className="cine-label">مساحات المعيشة</p>
+              <p className="cine-room-text">
+                جدران مميزة، وتخطيط جلوس، وإضاءة تجميلية، وتوازن أثاث، في مساحة واحدة متكاملة.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* من نحن — بيان تحريري متعدد الطبقات */}
+        <section className="cine-statement">
+          <span className="cine-ghost-word" aria-hidden="true">الداخلية</span>
+
+          <div className="container-shell cine-statement-inner">
+            <div className="cine-statement-image gsap-image-curtain">
+              <img
+                src="/images/residential-suite.png"
+                alt="تفاصيل داخلية سكنية من تيرين"
+              />
+            </div>
+
+            <div className="cine-statement-copy gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>من نحن</p>
+
+              <h2 className="cine-statement-heading gsap-heading-title">
+                مساحات داخلية تبدو مكتملة قبل أول يوم في الموقع.
+              </h2>
+
+              <p className="cine-statement-text gsap-heading-sub">
+                التصميم والمخططات والتنفيذ ضمن عملية واحدة مسؤولة — من أول رسم حتى الجولة النهائية، في الرياض وجدة والخبر.
+              </p>
+
+              <div className="cine-statement-tags gsap-reveal-stagger">
+                {["وضوح التصميم", "تفاصيل قابلة للتنفيذ", "تسليم متكامل"].map((item) => (
+                  <span key={item} className="cine-statement-tag">{item}</span>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* WHY TERREN */}
-        <section className="scroll-reveal bg-[#fbf4e8] py-24 text-black">
-          <div className="container-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-            <div>
-              <p className={labelDark}>لماذا تيرين</p>
-              <h2 className={`${interiorTitle} mt-5 text-black`}>
-                عقلية تصميم وتنفيذ لتسليم أعمال تشطيب متميزة.
+        {/* الخدمات — فهرس معماري */}
+        <section className="cine-services gsap-reveal">
+          <div className="container-shell">
+            <div className="mb-16 max-w-3xl gsap-heading-group">
+              <p className={`${labelGold} gsap-heading-eyebrow`}>ما نقدمه</p>
+              <h2 className={`${interiorTitle} mt-5 gsap-heading-title`}>
+                خدمات متكاملة للتصميم الداخلي وأعمال التشطيب.
               </h2>
-              <p className="section-copy mt-7 text-black/68">
-                الذوق التصميمي أمر شائع. أما الالتزام به — والحفاظ على التفاصيل المعتمدة سليمة خلال أشهر من العمل الميداني — فهو ما يتعثر فيه معظم شركاء التنفيذ. هذا الثبات هو ما يجعل العملاء يعودون.
+              <p className="section-copy mt-6 text-white/65 gsap-heading-sub">
+                ست تخصصات، وتسليم واحد متصل.
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {whyTerren.map((item) => (
-                <div
-                  key={item}
-                  className="soft-card border border-black/10 bg-white/75 p-6 shadow-sm backdrop-blur"
-                >
-                  <span className="block h-[3px] w-7 rounded-full bg-[#b98731]" />
-                  <h3 className="mt-4 text-xl font-bold text-black">
-                    {item}
-                  </h3>
+            <div className="cine-services-index">
+              {services.map((service) => (
+                <div key={service.title} className="cine-service-row">
+                  <span className="cine-service-num">{service.number}</span>
+
+                  <div className="cine-service-body">
+                    <h3 className="cine-service-title">{service.title}</h3>
+                    <p className="cine-service-text">{service.text}</p>
+                  </div>
+
+                  <span className="cine-service-rule" aria-hidden="true" />
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* رحلة المشروع */}
+        <section className="cine-journey gsap-reveal">
+          <div className="container-shell">
+            <div className="mb-16 max-w-3xl gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>رحلة المشروع</p>
+              <h2 className={`${interiorTitle} mt-5 text-black gsap-heading-title`}>
+                عملية واضحة من الفكرة حتى التسليم.
+              </h2>
+              <p className="section-copy mt-6 text-black/68 gsap-heading-sub">
+                سير عمل منظم يبقي قرارات التصميم واضحة وأعمال الموقع متقدمة بتأخير أقل.
+              </p>
+            </div>
+
+            <div className="cine-journey-track">
+              <div className="cine-journey-line" aria-hidden="true">
+                <span className="cine-journey-line-fill" />
+              </div>
+
+              <div className="cine-journey-steps">
+                {journey.map((item) => (
+                  <div key={item.step} className="cine-journey-step">
+                    <span className="cine-journey-dot" aria-hidden="true" />
+                    <p className="cine-journey-num">{item.step}</p>
+                    <h3 className="cine-journey-title">{item.title}</h3>
+                    <p className="cine-journey-text">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* الطعام والمطبخ */}
+        <section className="cine-dining gsap-reveal">
+          <div className="cine-dining-image gsap-image-curtain">
+            <img
+              src="/images/dining-kitchen.png"
+              alt="تصميم مساحات الطعام والمطبخ من تيرين"
+            />
+            <div className="cine-dining-vignette" />
+          </div>
+
+          <div className="cine-dining-copy gsap-heading-group">
+            <p className={`${labelGold} gsap-heading-eyebrow`}>مساحات اجتماعية ووظيفية</p>
+
+            <h2 className="cine-dining-heading gsap-heading-title">
+              مساحات الطعام والمطبخ مصممة لتكون قلب المنزل.
+            </h2>
+
+            <p className="cine-dining-text gsap-heading-sub">
+              أقوى التصاميم الداخلية تربط الجمال بالروتين اليومي — بنفس العناية بالتخزين والإضاءة والحركة اليومية.
+            </p>
+
+            <div className="cine-dining-tags gsap-reveal-stagger">
+              {[
+                "نسب الطاولة",
+                "انسيابية أسطح العمل",
+                "مناطق الأجهزة",
+                "مشاهد الإضاءة",
+              ].map((item) => (
+                <span key={item} className="cine-dining-tag">{item}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* المشهد الختامي */}
+        <section className="cine-finale gsap-reveal">
+          <div className="container-shell">
+            <div className="cine-finale-inner gsap-heading-group">
+              <p className={`${labelDark} gsap-heading-eyebrow`}>لماذا تيرين</p>
+
+              <h2 className="cine-finale-heading gsap-heading-title">
+                عقلية التصميم والتنفيذ لتسليم تشطيبات راقية.
+              </h2>
+
+              <div className="cine-finale-rule" />
+
+              <p className="cine-finale-text gsap-heading-sub">
+                الذوق في التصميم شائع. الالتزام به — والحفاظ على التفاصيل المعتمدة طوال أشهر العمل في الموقع — هو ما يقصّر فيه معظم المنفذين.
+              </p>
+
+              <div className="cine-finale-list gsap-reveal-stagger">
+                {whyTerren.map((item) => (
+                  <p key={item} className="cine-finale-item">{item}</p>
+                ))}
+              </div>
             </div>
           </div>
         </section>

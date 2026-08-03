@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import EngineeringViz from "@/components/EngineeringViz";
+import ScrollReveals from "@/components/ScrollReveals";
 
 const pageTitle = "Terren Engineering | Construction, Survey & Material Supply";
 const pageDescription =
@@ -44,6 +46,7 @@ const serviceLinks = [
 const surveyItems = [
   {
     number: "01",
+    viz: "contour" as const,
     title: "Topography Survey",
     href: "/engineering/topographic-survey/",
     image: "/images/service-topographic-survey.jpg",
@@ -51,6 +54,7 @@ const surveyItems = [
   },
   {
     number: "02",
+    viz: "climate" as const,
     title: "Meteorological & Climate Data Support",
     href: "/engineering/meteorological-climate-data-support/",
     image: "/images/service-meteorological-climate.jpg",
@@ -58,6 +62,7 @@ const surveyItems = [
   },
   {
     number: "03",
+    viz: "hydrology" as const,
     title: "Hydrological & Flood Risk Studies",
     href: "/engineering/hydrological-flood-risk-studies/",
     image: "/images/service-hydrological-flood-risk.jpg",
@@ -65,6 +70,7 @@ const surveyItems = [
   },
   {
     number: "04",
+    viz: "thermal" as const,
     title: "Drone IR Thermography",
     href: "/engineering/drone-ir-thermography/",
     image: "/images/service-drone-ir-thermography.jpg",
@@ -72,6 +78,7 @@ const surveyItems = [
   },
   {
     number: "05",
+    viz: "slope" as const,
     title: "Slope Stabilization",
     href: "/engineering/slope-stabilization/",
     image: "/images/service-slope-stabilization.jpg",
@@ -123,26 +130,27 @@ export default function EngineeringPage() {
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
+        <ScrollReveals />
         {/* HERO */}
         <section className="page-hero dark-section dark-page-hero animate-hero">
           <div className="absolute inset-y-0 right-0 hidden w-[50%] bg-[url('/images/hero-worker-plant.png')] bg-cover bg-center opacity-25 lg:block" />
 
           <div className="container-shell relative">
-            <div className="max-w-5xl">
-              <p className="text-sm font-black uppercase tracking-[0.45em] text-[#d7a84f]">
+            <div className="max-w-5xl gsap-heading-group">
+              <p className="text-sm font-black uppercase tracking-[0.45em] text-[#d7a84f] gsap-heading-eyebrow">
                 Solutions
               </p>
 
-              <h1 className="mt-5 text-[clamp(2.1rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em]">
+              <h1 className="mt-5 text-[clamp(2.1rem,4.4vw,3.95rem)] font-black leading-[1.02] tracking-[-0.04em] gsap-heading-title">
                 Engineering, Construction & Material Supply.
               </h1>
 
-              <p className="section-copy mt-7 max-w-4xl muted-light">
+              <p className="section-copy mt-7 max-w-4xl muted-light gsap-heading-sub">
                 When a project needs reliable ground data, skilled hands on site, or materials that arrive on schedule, Terren fills the gap between planning and execution — through survey and engineering, civil and electrical works, and material and manpower supply. Our teams work on sites across Riyadh, Jeddah, Dammam, Khobar and Jubail's industrial zones, and throughout the wider Eastern Province.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3 gsap-reveal-stagger">
               {serviceLinks.map((card) => (
                 <a
                   key={card.title}
@@ -161,27 +169,54 @@ export default function EngineeringPage() {
           </div>
         </section>
 
-                {/* ENGINEERING & SURVEY SERVICES */}
-        <section id="survey" className="light-section py-24 text-black">
-          <div className="container-shell">
-            <div className="mb-14 max-w-4xl">
-              <p className="text-base font-black uppercase tracking-[0.2em] text-black/65">
+        {/* ENGINEERING & SURVEY SERVICES */}
+        <section id="survey" className="light-section py-24 text-black relative overflow-hidden">
+          <div className="eng-ambient-bg" aria-hidden="true">
+            <svg viewBox="0 0 1200 500" className="eng-ambient-svg" preserveAspectRatio="xMidYMid slice">
+              <g stroke="rgba(0,0,0,0.09)" strokeWidth="1" fill="none">
+                <line x1="0" y1="60" x2="1200" y2="60" />
+                <line x1="0" y1="180" x2="1200" y2="180" />
+                <line x1="0" y1="320" x2="1200" y2="320" />
+                <line x1="0" y1="440" x2="1200" y2="440" />
+                <line x1="150" y1="0" x2="150" y2="500" />
+                <line x1="450" y1="0" x2="450" y2="500" />
+                <line x1="750" y1="0" x2="750" y2="500" />
+                <line x1="1050" y1="0" x2="1050" y2="500" />
+              </g>
+              <g className="eng-ambient-crosshair" stroke="rgba(150,108,42,0.22)" strokeWidth="1" fill="none">
+                <circle cx="150" cy="180" r="7" />
+                <line x1="138" y1="180" x2="162" y2="180" />
+                <line x1="150" y1="168" x2="150" y2="192" />
+              </g>
+              <g className="eng-ambient-crosshair eng-ambient-crosshair-2" stroke="rgba(150,108,42,0.18)" strokeWidth="1" fill="none">
+                <circle cx="1050" cy="320" r="7" />
+                <line x1="1038" y1="320" x2="1062" y2="320" />
+                <line x1="1050" y1="308" x2="1050" y2="332" />
+              </g>
+              <text x="160" y="176" fontSize="10" fill="rgba(0,0,0,0.16)" fontFamily="monospace">CP-01</text>
+              <text x="1060" y="316" fontSize="10" fill="rgba(0,0,0,0.16)" fontFamily="monospace">BM-04</text>
+            </svg>
+          </div>
+
+          <div className="container-shell relative">
+            <div className="mb-14 max-w-4xl gsap-heading-group">
+              <p className="text-base font-black uppercase tracking-[0.2em] text-black/65 gsap-heading-eyebrow">
                 Engineering & Survey Services
               </p>
 
-              <h2 className="mt-5 text-[clamp(1.55rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.026em] text-black">
+              <h2 className="mt-5 text-[clamp(1.55rem,2.6vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.026em] text-black gsap-heading-title">
                 Precise field data and technical insight, before a single decision gets made.
               </h2>
 
-              <p className="section-copy mt-7 text-black/68">
+              <p className="section-copy mt-7 text-black/68 gsap-heading-sub">
                 From terrain and topography to climate, hydrology and slope
-                risk, Terren’s survey and engineering services give project
+                risk, Terren's survey and engineering services give project
                 teams the technical clarity they need before design,
                 construction or execution begins.
               </p>
             </div>
 
-            <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3 gsap-survey-cards">
               {surveyItems.map((item) => (
                 <Link
                   key={item.title}
@@ -196,28 +231,25 @@ export default function EngineeringPage() {
                     />
                     <div className="absolute inset-0 bg-black/50 transition duration-500 group-hover:bg-black/42" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/38 to-black/10" />
+                    <EngineeringViz variant={item.viz} className="eng-viz-card" />
                   </div>
 
                   <div className="relative flex min-h-[390px] flex-col justify-between p-7">
                     <div className="flex items-start justify-between gap-5">
-                      <span className="block h-[3px] w-8 rounded-full bg-[#d7a84f]" />
+                      <span className="block h-[3px] w-8 rounded-full bg-[#d7a84f] transition-transform duration-500 group-hover:translate-x-1" />
 
-                      <span className="rounded-full border border-[#d7a84f]/45 bg-black/50 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-[#d7a84f] backdrop-blur">
-                        View
+                      <span className="magnetic-open rounded-full border border-[#d7a84f]/45 bg-black/50 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-[#d7a84f] backdrop-blur transition group-hover:bg-[#d7a84f] group-hover:text-black">
+                        Open <span className="magnetic-open-arrow">→</span>
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="max-w-md text-[clamp(1.35rem,2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
+                      <h3 className="max-w-md text-[clamp(1.35rem,2vw,1.75rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white transition-transform duration-500 group-hover:-translate-y-1">
                         {item.title}
                       </h3>
 
                       <p className="mt-5 max-w-md text-sm leading-7 text-white/76">
                         {item.text}
-                      </p>
-
-                      <p className="mt-7 text-sm font-black uppercase tracking-[0.18em] text-[#d7a84f]">
-                        Open details →
                       </p>
                     </div>
                   </div>
@@ -228,17 +260,19 @@ export default function EngineeringPage() {
         </section>
 
         {/* CIVIL */}
-        <section id="civil" className="bg-white scroll-reveal py-24 text-black">
+        <section id="civil" className="bg-white gsap-reveal py-24 text-black">
           <div className="container-shell">
-            <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65">Civil Works</p>
-            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em]">
-              Civil works including earthworks and infrastructure.
-            </h2>
-            <p className="section-copy mt-7 max-w-4xl text-black/70">
-              Concrete, foundations, roads and drainage — the physical groundwork every industrial and construction site depends on before anything else goes up.
-            </p>
+            <div className="gsap-heading-group">
+              <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65 gsap-heading-eyebrow">Civil Works</p>
+              <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em] gsap-heading-title">
+                Civil works including earthworks and infrastructure.
+              </h2>
+              <p className="section-copy mt-7 max-w-4xl text-black/70 gsap-heading-sub">
+                Concrete, foundations, roads and drainage — the physical groundwork every industrial and construction site depends on before anything else goes up.
+              </p>
+            </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-6 md:grid-cols-3 gsap-reveal-stagger">
               {[
                 {
                   title: "Concrete & Foundations",
@@ -264,17 +298,17 @@ export default function EngineeringPage() {
         </section>
 
         {/* ELECTRICAL */}
-        <section id="electrical" className="dark-section scroll-reveal py-24 text-white">
-          <div className="container-shell">
-            <p className="text-base font-black uppercase tracking-[0.2em] text-[#d7a84f]">Electrical Works</p>
-            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em]">
+        <section id="electrical" className="dark-section gsap-reveal py-24 text-white">
+          <div className="container-shell gsap-heading-group">
+            <p className="text-base font-black uppercase tracking-[0.2em] text-[#d7a84f] gsap-heading-eyebrow">Electrical Works</p>
+            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em] gsap-heading-title">
               Electrical work that keeps plants and facilities running.
             </h2>
-            <p className="section-copy mt-7 max-w-4xl muted-light">
+            <p className="section-copy mt-7 max-w-4xl muted-light gsap-heading-sub">
               From panel installation to cable pulling and termination, Terren's electrical teams handle the work that powers a facility — and the testing that proves it's done right.
             </p>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-6 md:grid-cols-3 gsap-reveal-stagger">
               {[
                 {
                   title: "Installation",
@@ -300,17 +334,17 @@ export default function EngineeringPage() {
         </section>
 
         {/* SUPPLY */}
-        <section id="supply" className="light-section scroll-reveal py-24 text-black">
-          <div className="container-shell">
-            <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65">Material Supply</p>
-            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em]">
+        <section id="supply" className="light-section gsap-reveal py-24 text-black">
+          <div className="container-shell gsap-heading-group">
+            <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65 gsap-heading-eyebrow">Material Supply</p>
+            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em] gsap-heading-title">
               Materials that show up when the schedule needs them.
             </h2>
-            <p className="section-copy mt-7 max-w-4xl text-black/70">
+            <p className="section-copy mt-7 max-w-4xl text-black/70 gsap-heading-sub">
               Terren sources and supplies the piping, electrical items, instruments and site consumables that keep a project moving, so procurement delays don't become construction delays.
             </p>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-6 md:grid-cols-3 gsap-reveal-stagger">
               {[
                 {
                   title: "Piping",
@@ -336,17 +370,17 @@ export default function EngineeringPage() {
         </section>
 
         {/* MANPOWER */}
-        <section id="manpower" className="bg-black scroll-reveal py-24 text-white">
-          <div className="container-shell">
-            <p className="text-base font-black uppercase tracking-[0.2em] text-[#d7a84f]">Manpower Solutions</p>
-            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em]">
+        <section id="manpower" className="bg-black gsap-reveal py-24 text-white">
+          <div className="container-shell gsap-heading-group">
+            <p className="text-base font-black uppercase tracking-[0.2em] text-[#d7a84f] gsap-heading-eyebrow">Manpower Solutions</p>
+            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em] gsap-heading-title">
               The workforce mix a complex project actually needs.
             </h2>
-            <p className="section-copy mt-7 max-w-4xl muted-light">
+            <p className="section-copy mt-7 max-w-4xl muted-light gsap-heading-sub">
               From skilled tradespeople to safety personnel and supervisors, Terren mobilizes crews matched to the job, not a one-size-fits-all headcount.
             </p>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 gsap-reveal-stagger">
               {[
                 "Skilled Workforce",
                 "Semi-Skilled Workforce",
@@ -365,17 +399,17 @@ export default function EngineeringPage() {
         </section>
 
         {/* INDUSTRIES */}
-        <section id="industries" className="light-section scroll-reveal py-24 text-black">
-          <div className="container-shell">
-            <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65">Industries Served</p>
-            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em]">
+        <section id="industries" className="light-section gsap-reveal py-24 text-black">
+          <div className="container-shell gsap-heading-group">
+            <p className="text-sm font-black uppercase tracking-[0.20em] text-black/65 gsap-heading-eyebrow">Industries Served</p>
+            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em] gsap-heading-title">
               Built for demanding project environments.
             </h2>
-            <p className="section-copy mt-7 max-w-4xl text-black/70">
+            <p className="section-copy mt-7 max-w-4xl text-black/70 gsap-heading-sub">
               Oil and gas, power generation, water infrastructure: sectors where a missed deadline or a safety lapse is never a minor issue. Terren works to that standard.
             </p>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 gsap-reveal-stagger">
               {industries.map((industry) => (
                 <div key={industry} className="light-card soft-card p-7">
                   <div className="mb-7 h-2 w-16 rounded-full bg-[#d7a84f]" />
@@ -389,14 +423,14 @@ export default function EngineeringPage() {
         </section>
 
         {/* PROCESS */}
-        <section className="dark-section scroll-reveal py-24 text-white">
-          <div className="container-shell">
-            <p className="text-base font-black uppercase tracking-[0.2em] text-[#d7a84f]">Project Execution Process</p>
-            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em]">
+        <section className="dark-section gsap-reveal py-24 text-white">
+          <div className="container-shell gsap-heading-group">
+            <p className="text-base font-black uppercase tracking-[0.2em] text-[#d7a84f] gsap-heading-eyebrow">Project Execution Process</p>
+            <h2 className="mt-5 text-[clamp(2.45rem,5.2vw,4.6rem)] font-black leading-[1] tracking-[-0.020em] gsap-heading-title">
               We plan. We deliver. We close out every project properly.
             </h2>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6 gsap-reveal-stagger">
               {process.map((item, index) => (
                 <div key={item} className="dark-card soft-card p-6">
                   <span className="number-chip">0{index + 1}</span>

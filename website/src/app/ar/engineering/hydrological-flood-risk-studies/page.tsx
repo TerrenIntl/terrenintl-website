@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeaderAr from "@/components/SiteHeaderAr";
 import SiteFooterAr from "@/components/SiteFooterAr";
+import HydroHeroField from "@/components/HydroHeroField";
+import ScrollReveals from "@/components/ScrollReveals";
 
 const pageTitle = "دراسات الهيدرولوجيا ومخاطر الفيضانات";
 const pageDescription =
@@ -115,8 +117,9 @@ export default function PageAr() {
       <SiteHeaderAr />
 
       <main className="bg-[#050505] text-white">
+        <ScrollReveals />
         {/* HERO */}
-        <section className="relative isolate min-h-[78vh] overflow-hidden">
+        <section className="relative isolate min-h-[82vh] overflow-hidden">
           <div className="absolute inset-0">
             <img
               src="/images/service-hydrological-flood-risk.jpg"
@@ -125,21 +128,31 @@ export default function PageAr() {
             />
             <div className="absolute inset-0 bg-black/68" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(215,168,79,0.18),transparent_38%)]" />
+            <HydroHeroField />
+            <div className="hydro-reveal-streak hydro-reveal-streak-1" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-2" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-3" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-4" aria-hidden="true" />
+            <div className="hydro-reveal-streak hydro-reveal-streak-5" aria-hidden="true" />
           </div>
 
-          <div className="container-shell relative flex min-h-[78vh] items-center py-24">
+          <div className="container-shell relative flex min-h-[82vh] flex-col justify-center py-24">
             <div className="max-w-4xl">
-              <p className="gold-label">خدمات الهندسة والمسح</p>
+              <div className="flex items-center gap-4 topo-fade-up">
+                <span className="font-mono text-sm font-bold text-[#d7a84f]">03</span>
+                <span className="h-px w-8 bg-[#d7a84f]/50" />
+                <p className="gold-label !mt-0">خدمات الهندسة والمسح</p>
+              </div>
 
-              <h1 className="mt-6 text-[clamp(2rem,4vw,3.3rem)] font-black leading-[1.05] tracking-[-0.035em]">
+              <h1 className="mt-6 text-[clamp(2rem,4vw,3.3rem)] font-black leading-[1.05] tracking-[-0.035em] topo-fade-up" style={{ animationDelay: "80ms" }}>
                 دراسات الهيدرولوجيا ومخاطر الفيضانات
               </h1>
 
-              <p className="section-copy mt-7 max-w-3xl text-white/76">
+              <p className="section-copy mt-7 max-w-3xl text-white/76 topo-fade-up" style={{ animationDelay: "160ms" }}>
                 الماء يجد أدنى نقطة — والسؤال هو ما إذا كان تخطيط موقعك قد وجدها أولًا. تحدد تيرين كيفية تحرك المياه فعليًا عبر الموقع قبل أن تتحول إلى مشكلة صرف بعد الإنشاء.
               </p>
 
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row topo-fade-up" style={{ animationDelay: "240ms" }}>
                 <Link href="/ar/engineering/" className="cta-btn cta-gold">
                   العودة إلى الهندسة
                 </Link>
@@ -149,25 +162,34 @@ export default function PageAr() {
                 </Link>
               </div>
             </div>
+
+            <div className="topo-scroll-indicator" aria-hidden="true">
+              <span className="topo-scroll-line" />
+              <span className="text-xs font-black uppercase tracking-[0.24em] text-white/50">استكشف</span>
+            </div>
           </div>
         </section>
 
         {/* OVERVIEW */}
         <section className="dark-section py-24">
           <div className="container-shell grid gap-12 lg:grid-cols-[1fr_0.9fr]">
-            <div>
-              <p className="gold-label">نظرة عامة</p>
+            <div className="gsap-heading-group">
+              <div className="technical-editorial-header">
+                <span className="technical-editorial-num">01</span>
+                <p className="gold-label !mt-0 gsap-heading-eyebrow">نظرة عامة</p>
+              </div>
+              <div className="technical-editorial-rule" />
 
-              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+              <h2 className="mt-5 text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
                 فهم مسار المياه قبل بدء الإنشاء.
               </h2>
 
-              <p className="section-copy mt-6 text-white/70">
+              <p className="section-copy mt-6 text-white/70 gsap-heading-sub">
                 مسارات الأودية، وتركز الجريان السطحي، والأراضي المنخفضة — في كثير من تضاريس المملكة العربية السعودية، تجاهل هذه العوامل ليس خيارًا متاحًا. يُعد خطر الفيضانات مصدر قلق تخطيطي معروف في مدن مثل جدة، حيث تؤثر سعة الصرف وسلوك الأودية مباشرة على سلامة الموقع — وهي الاعتبارات نفسها التي تطبقها تيرين على المشاريع في الرياض والدمام ومناطق أخرى معرضة للفيضانات الموسمية. نراجع الأحواض المائية وأنماط التدفق لتحديد مناطق خطر الفيضانات أو الصرف التي قد تؤثر على الموقع، ثم نحوّل ذلك إلى مدخلات عملية لتخطيط الطرق والمخططات الصناعية وممرات البنية التحتية، قبل أن تتحول إلى مفاجأة مكلفة أثناء التنفيذ.
               </p>
             </div>
 
-            <div className="dark-card soft-card p-7">
+            <div className="dark-card soft-card p-7 gsap-reveal-left">
               <p className="gold-label">التطبيقات</p>
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -186,14 +208,18 @@ export default function PageAr() {
 
         {/* TECHNICAL METHOD */}
         <section className="bg-[#0d0d0d] py-24">
-          <div className="container-shell">
-            <p className="gold-label">المنهجية الفنية</p>
+          <div className="container-shell gsap-heading-group">
+            <div className="technical-editorial-header">
+              <span className="technical-editorial-num">02</span>
+              <p className="gold-label !mt-0 gsap-heading-eyebrow">المنهجية الفنية</p>
+            </div>
+            <div className="technical-editorial-rule" />
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
               من فهم الأحواض المائية إلى دعم مخاطر الفيضانات.
             </h2>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 gsap-reveal-stagger">
               {methods.map((item) => (
                 <div key={item.title} className="dark-card soft-card p-7">
                   <h3 className="text-xl font-bold leading-[1.2]">
@@ -208,14 +234,18 @@ export default function PageAr() {
 
         {/* WHAT WE COVER */}
         <section className="dark-section py-24">
-          <div className="container-shell">
-            <p className="gold-label">ما نغطيه</p>
+          <div className="container-shell gsap-heading-group">
+            <div className="technical-editorial-header">
+              <span className="technical-editorial-num">03</span>
+              <p className="gold-label !mt-0 gsap-heading-eyebrow">ما نغطيه</p>
+            </div>
+            <div className="technical-editorial-rule" />
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
               النطاق الفني لمراجعة الهيدرولوجيا ومخاطر الفيضانات.
             </h2>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 gsap-reveal-stagger">
               {capabilities.map((item) => (
                 <div key={item} className="dark-card soft-card p-6">
                   <h3 className="text-lg font-bold leading-[1.2]">{item}</h3>
@@ -227,14 +257,18 @@ export default function PageAr() {
 
         {/* DELIVERABLES */}
         <section className="bg-[#0d0d0d] py-24">
-          <div className="container-shell">
-            <p className="gold-label">المخرجات</p>
+          <div className="container-shell gsap-heading-group">
+            <div className="technical-editorial-header">
+              <span className="technical-editorial-num">04</span>
+              <p className="gold-label !mt-0 gsap-heading-eyebrow">المخرجات</p>
+            </div>
+            <div className="technical-editorial-rule" />
 
-            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="mt-5 max-w-3xl text-[clamp(1.45rem,2.25vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] gsap-heading-title">
               تقارير واضحة لقرارات الصرف والفيضانات الحساسة.
             </h2>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 gsap-reveal-stagger">
               {deliverables.map((item) => (
                 <div
                   key={item}

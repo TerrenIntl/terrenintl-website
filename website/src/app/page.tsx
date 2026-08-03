@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import HeroAnimation from "@/components/HeroAnimation";
+import HeroInteractions from "@/components/HeroInteractions";
+import ScrollReveals from "@/components/ScrollReveals";
 
 export const metadata: Metadata = {
   alternates: {
@@ -19,7 +22,7 @@ const services = [
     href: "/interiors/",
     image: "/images/interior-hero.png",
     text: "From first concept to final walkthrough: 3D visuals, material selection, shop drawings and fit-out coordination for refined residential and commercial spaces.",
-    button: "Explore Interiors",
+    button: "Interiors",
     tags: [
       "Interior Design",
       "Fit-Out Works",
@@ -47,7 +50,7 @@ const services = [
     href: "/engineering/",
     image: "/images/hero-worker-plant.png",
     text: "Civil and electrical works, material sourcing and the right workforce on site — the execution side of a project, handled for contractors, consultants and developers.",
-    button: "Explore Engineering",
+    button: "Project Support",
     tags: [
       "Civil Works",
       "Electrical Works",
@@ -91,7 +94,7 @@ const capabilityCards = [
     text: "Terrain, hydrology, climate and thermal data — the technical picture a project needs before ground gets broken.",
   },
   {
-    title: "Support",
+    title: "Deliver",
     text: "Civil works, electrical works, materials and manpower, coordinated so a project actually gets finished, not just started.",
   },
 ];
@@ -113,91 +116,93 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="bg-[#050505] text-white">
-        {/* HERO */}
-        <section className="relative min-h-[92vh] overflow-hidden border-b border-white/10">
-          <div className="absolute inset-0 hero-grid opacity-35" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(215,168,79,0.20),transparent_30%),linear-gradient(135deg,#050505_0%,#101010_52%,#050505_100%)]" />
+        <ScrollReveals />
+        {/* HERO — STAGE 1: logo + headline only */}
+        <section className="relative min-h-[88vh] overflow-hidden border-b border-white/10">
+          <div className="hero-parallax-bg" id="hero-parallax-bg">
+            <img
+              src="/images/interior-hero.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-layer hero-bg-layer-a"
+            />
+            <img
+              src="/images/hero-worker-plant.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-layer hero-bg-layer-b"
+            />
+            <img
+              src="/images/service-drone-ir-thermography.jpg"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-layer hero-bg-layer-c"
+            />
+          </div>
 
-          <div className="container-shell relative hero-shell">
-            <div>
-              <p className="gold-label">Interiors • Survey • Project Support</p>
+          <div className="absolute inset-0 hero-scrim" />
+          <div className="hero-light-drift" aria-hidden="true" />
+          <div className="hero-tech-grid" aria-hidden="true" />
+          <div className="absolute inset-0 hero-glow-accent bg-[radial-gradient(circle_at_top_right,rgba(215,168,79,0.20),transparent_30%)]" />
 
-              <div className="mt-8">
-                <div className="logo-chip sweep terren-logo-badge-final">
-                  <span className="terren-logo-crop-final">
-                    <img
-                      src="/images/terren-logo.png"
-                      alt="Terren logo"
-                      className="terren-logo-img-final"
-                    />
-                  </span>
-                </div>
-              </div>
+          <HeroAnimation />
+          <HeroInteractions />
 
-              <h1 className="hero-title mt-10 max-w-5xl">
-                Spaces designed with intention. Sites managed with discipline.
-              </h1>
+          <div className="container-shell relative hero-shell-solo" id="hero-tilt-content">
+            <p className="gold-label hero-anim-eyebrow">Interiors • Survey • Project Support</p>
 
-              <p className="section-copy mt-8 max-w-3xl muted-light">
-                Terren works across two very different kinds of projects: refined interior spaces shaped through design, visualization and disciplined fit-out, and technical engineering work — survey, civil, electrical and material supply — for sites across Saudi Arabia where precision actually matters.
-              </p>
+            <h1 className="hero-title-solo mt-8 max-w-4xl">
+              <span className="hero-anim-line">
+                <span className="hero-anim-line-inner">
+                  Spaces designed with <span className="word-accent">intention.</span>
+                </span>
+              </span>
+              <span className="hero-anim-line">
+                <span className="hero-anim-line-inner">
+                  Sites managed with <span className="word-accent">discipline.</span>
+                </span>
+              </span>
+            </h1>
 
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Link href="/interiors/" className="cta-btn cta-gold">
-                  Explore Interiors
-                </Link>
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row hero-anim-cta">
+              <Link href="/interiors/" className="cta-btn cta-gold cta-shine">
+                Interiors
+              </Link>
 
-                <Link href="/engineering/#survey" className="cta-btn cta-outline">
-                  Engineering Services
-                </Link>
-              </div>
-            </div>
-
-            <div className="hero-media float-soft">
-              <div className="hero-media-badge">
-                <p className="gold-label">Terren Capability</p>
-
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {["Visualize", "Survey", "Support", "Supply"].map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold text-white/75"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <Link href="/engineering/#survey" className="cta-btn cta-outline">
+                Engineering Services
+              </Link>
             </div>
           </div>
+
         </section>
 
         {/* OUR SERVICES */}
-        <section className="dark-section scroll-reveal py-24">
+        <section className="dark-section gsap-reveal py-24">
           <div className="container-shell">
-            <div className="mb-14 max-w-4xl">
-              <p className="gold-label">Our Services</p>
+            <div className="mb-14 max-w-4xl gsap-heading-group">
+              <p className="gold-label gsap-heading-eyebrow">Our Services</p>
 
-              <h2 className="section-title mt-5">
+              <h2 className="section-title mt-5 gsap-heading-title">
                 Spaces, sites, and everything technical in between.
               </h2>
 
-              <p className="section-copy mt-6 muted-light">
+              <p className="section-copy mt-6 muted-light gsap-heading-sub">
                 Whether the job is a living room or a job site, Terren works in three lanes: interior design and fit-out, engineering and survey work, and the construction resources — civil, electrical, materials, manpower — that keep a project moving.
               </p>
             </div>
 
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-8 lg:grid-cols-3 gsap-reveal-stagger">
               {services.map((service) => (
                 <article
                   key={service.title}
-                  className="group relative isolate min-h-[520px] overflow-hidden rounded-[2.4rem] border border-white/10 bg-black shadow-2xl"
+                  className="service-card-gold group relative isolate min-h-[520px] overflow-hidden rounded-[2.4rem] border border-white/10 bg-black shadow-2xl"
                 >
                   <div className="absolute inset-0">
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      className="gsap-card-parallax h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
 
                     <div className="absolute inset-0 bg-black/56 transition duration-500 group-hover:bg-black/46" />
@@ -236,7 +241,7 @@ export default function HomePage() {
                           </div>
 
                           <Link href={service.href} className="cta-btn cta-gold">
-                            View All Survey Services
+                            Survey Services
                           </Link>
                         </>
                       ) : (
@@ -265,71 +270,40 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CAPABILITIES */}
-        <section className="light-section scroll-reveal py-24 text-black">
-          <div className="container-shell">
-            <div className="mb-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-              <div>
-                <p className="dark-label">Capabilities</p>
-
-                <h2 className="section-title mt-5 text-black">
-                  Visualize. Survey. Deliver.
-                </h2>
-              </div>
-
-              <p className="section-copy text-black/68">
-                Design clarity, technical accuracy and execution readiness — most firms are strong in one of these. Terren was built to hold all three under one roof.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {capabilityCards.map((item) => (
-                <div key={item.title} className="light-card soft-card p-8">
-                  <span className="icon-chip mb-7">◆</span>
-
-                  <h3 className="text-3xl font-black tracking-[-0.04em] text-black">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-5 leading-7 text-black/64">{item.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ABOUT */}
-        <section className="bg-white scroll-reveal py-24 text-black">
-          <div className="container-shell grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+        <section className="bg-white gsap-reveal py-24 text-black">
+          <div className="container-shell grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-start gsap-heading-group">
             <div>
-              <p className="dark-label">About Terren</p>
+              <p className="dark-label gsap-heading-eyebrow">About Terren</p>
 
-              <h2 className="section-title mt-5 text-black">
-                Built in Saudi Arabia, for Saudi Arabia's project demands.
+              <h2 className="section-title mt-5 text-black gsap-heading-title">
+                Built in Saudi Arabia.
               </h2>
             </div>
 
             <div>
-              <p className="section-copy text-black/70">
-                Terren works both ends of the project spectrum — refined interior spaces on one side, technical survey and industrial construction support on the other. It's an unusual combination, but the underlying discipline is the same: get the details right before they become expensive to fix.
-              </p>
+              <div className="gsap-heading-sub">
+                <p className="section-copy text-black/70">
+                  Terren works both ends of the project spectrum: refined interior spaces on one side, technical survey and industrial construction support on the other — held to the same standard of precision throughout.
+                </p>
 
-              <p className="section-copy mt-6 text-black/70">
-                That means real coordination between design and execution, straightforward communication with clients, and a standard of follow-through that doesn't change based on project size. Our teams work across Riyadh, Jeddah, Dammam, Khobar and Jubail, and on select regional projects beyond Saudi Arabia.
-              </p>
+                <p className="section-copy mt-6 text-black/70">
+                  That means real coordination between design and execution, straightforward communication with clients, and follow-through that doesn't change based on project size. Our teams work across Riyadh, Jeddah, Dammam, Khobar and Jubail, and on select regional projects beyond Saudi Arabia.
+                </p>
 
-              <div className="mt-9 flex flex-wrap gap-3">
-                {trustPoints.map((point) => (
-                  <span
-                    key={point}
-                    className="rounded-full border border-black/10 bg-[#fbf4e8] px-5 py-3 text-sm font-bold text-black/68"
-                  >
-                    {point}
+                <div className="mt-9 flex flex-wrap gap-3">
+                  {trustPoints.map((point) => (
+                    <span
+                      key={point}
+                      className="rounded-full border border-black/10 bg-[#fbf4e8] px-5 py-3 text-sm font-bold text-black/68"
+                    >
+                      {point}
                   </span>
                 ))}
               </div>
+              </div>
 
-              <div className="mt-10 grid gap-5 md:grid-cols-2">
+              <div className="mt-10 grid gap-5 md:grid-cols-2 gsap-reveal-stagger">
                 {[
                   {
                     title: "Clear Visuals",
@@ -360,22 +334,55 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="gold-section scroll-reveal py-24">
-          <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-            <div>
-              <p className="dark-label">Contact</p>
+        {/* CAPABILITIES */}
+        <section className="light-section gsap-reveal py-24 text-black">
+          <div className="container-shell">
+            <div className="mb-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end gsap-heading-group">
+              <div>
+                <p className="dark-label gsap-heading-eyebrow">Capabilities</p>
 
-              <h2 className="section-title mt-5 text-black">
+                <h2 className="section-title mt-5 text-black gsap-heading-title">
+                  Visualize. Survey. Deliver.
+                </h2>
+              </div>
+
+              <p className="section-copy text-black/68 gsap-heading-sub">
+                Design clarity, technical accuracy and execution readiness — most firms are strong in one of these. Terren was built to hold all three under one roof.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3 gsap-reveal-stagger">
+              {capabilityCards.map((item) => (
+                <div key={item.title} className="light-card soft-card p-8">
+                  <span className="icon-chip mb-7">◆</span>
+
+                  <h3 className="text-3xl font-black tracking-[-0.04em] text-black">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-5 leading-7 text-black/64">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="gold-section gsap-reveal py-24">
+          <div className="container-shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+            <div className="gsap-heading-group">
+              <p className="dark-label gsap-heading-eyebrow">Contact</p>
+
+              <h2 className="section-title mt-5 text-black gsap-heading-title">
                 Let’s discuss your next project.
               </h2>
 
-              <p className="section-copy mt-6 max-w-3xl text-black/70">
+              <p className="section-copy mt-6 max-w-3xl text-black/70 gsap-heading-sub">
                 Share your requirement and our team will review the service
                 type, project scope and location before responding.
               </p>
 
-              <div className="mt-10 rounded-[2rem] bg-black p-7 text-white shadow-2xl">
+              <div className="mt-10 rounded-[2rem] bg-black p-7 text-white shadow-2xl gsap-reveal-left">
                 <div className="space-y-6">
                   <div>
                     <p className="gold-label">Email</p>
@@ -403,7 +410,7 @@ export default function HomePage() {
             <form
             action="https://formspree.io/f/xeebbrdr"
             method="POST"
-            className="rounded-[2.4rem] border border-black/10 bg-white p-7 shadow-2xl"
+            className="rounded-[2.4rem] border border-black/10 bg-white p-7 shadow-2xl gsap-reveal-right"
             >
               <input
               type="hidden"

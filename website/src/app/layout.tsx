@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SmoothScroll from "@/components/SmoothScroll";
+import HashScroll from "@/components/HashScroll";
+import PageTransition from "@/components/PageTransition";
+import MagneticButtons from "@/components/MagneticButtons";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -75,6 +79,10 @@ export default function RootLayout({
       </head>
       <body>
         <GoogleAnalytics />
+        <SmoothScroll />
+        <HashScroll />
+        <PageTransition />
+        <MagneticButtons />
         {children}
         <WhatsAppButton />
       </body>
