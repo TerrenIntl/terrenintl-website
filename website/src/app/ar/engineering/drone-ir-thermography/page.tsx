@@ -149,7 +149,7 @@ export default function PageAr() {
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row topo-fade-up" style={{ animationDelay: "240ms" }}>
-                <Link href="/ar/engineering/" className="cta-btn cta-gold">
+                <Link href="/ar/engineering/#survey" className="cta-btn cta-gold">
                   العودة إلى الهندسة
                 </Link>
 

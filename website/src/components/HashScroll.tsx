@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
  * Makes cross-page anchor links (e.g. "/#contact" from an engineering
@@ -42,7 +43,32 @@ export default function HashScroll() {
 
   useEffect(() => {
     const hash = window.location.hash;
-    if (!hash || hash.length < 2) return;
+
+    // No hash: make sure the new route opens at the top. Lenis keeps
+    // its own internal scroll value across client-side navigations, so
+    // arriving from a scrolled-down page can drop you into the middle
+    // — or the bottom — of the next one.
+    if (!hash || hash.length < 2) {
+      const lenis = (window as unknown as {
+        __lenis?: {
+          scrollTo: (t: number, o?: Record<string, unknown>) => void;
+          resize?: () => void;
+        };
+      }).__lenis;
+
+      if (lenis?.scrollTo) {
+        lenis.scrollTo(0, { immediate: true });
+        // Layout differs per page, so let Lenis remeasure.
+        lenis.resize?.();
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+      // Scroll-driven animations were measured against the previous
+      // page's layout; recalculate for this one.
+      const refresh = setTimeout(() => ScrollTrigger.refresh(), 200);
+      return () => clearTimeout(refresh);
+    }
 
     const id = decodeURIComponent(hash.slice(1));
     let cancelled = false;

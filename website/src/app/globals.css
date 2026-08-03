@@ -4448,6 +4448,7 @@ section > .container-shell,
   height: 21%;
   background: #050505;
   z-index: 5;
+  pointer-events: none;
   animation: topoRevealBand 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -4681,6 +4682,7 @@ section > .container-shell,
   position: absolute;
   inset: -20%;
   z-index: 5;
+  pointer-events: none;
   background:
     radial-gradient(ellipse 45% 55% at 30% 35%, rgba(5,5,5,0.98), transparent 60%),
     radial-gradient(ellipse 50% 60% at 75% 60%, rgba(5,5,5,0.98), transparent 65%),
@@ -4867,6 +4869,7 @@ section > .container-shell,
   width: 22%;
   background: #050505;
   z-index: 5;
+  pointer-events: none;
   transform: skewX(-12deg);
   animation: hydroRevealDrain 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -4894,6 +4897,7 @@ section > .container-shell,
   position: absolute;
   inset: 0;
   z-index: 5;
+  pointer-events: none;
   background: #050505;
   clip-path: inset(0 0 0 0);
   animation: thermalRevealScan 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -4921,6 +4925,7 @@ section > .container-shell,
   height: 25%;
   background: #050505;
   z-index: 5;
+  pointer-events: none;
   animation: slopeRevealLayer 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
   transform-origin: left;
 }
@@ -5482,6 +5487,7 @@ section > .container-shell,
   bottom: 0;
   width: 26%;
   z-index: 5;
+  pointer-events: none;
   background: linear-gradient(180deg, #171008 0%, #0a0705 100%);
   border-color: rgba(215, 168, 79, 0.18);
 }
@@ -6440,4 +6446,13 @@ section > .container-shell,
   .lang-ar .cine-portal-frame {
     right: 50%;
   }
+}
+
+/* Engineering sub-page heroes layer a decorative field and a reveal
+   overlay (both z-index 5) above the background image. Give the
+   content column an explicit higher layer so CTAs are always on top
+   and clickable, rather than depending on paint order. */
+section.isolate > .container-shell {
+  position: relative;
+  z-index: 6;
 }

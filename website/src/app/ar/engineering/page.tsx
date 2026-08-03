@@ -240,7 +240,7 @@ export default function EngineeringPageAr() {
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 gsap-survey-cards">
+            <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3 gsap-survey-cards">
               {surveyServices.map((service) => (
                 <Link
                   key={service.slug}
@@ -279,12 +279,6 @@ export default function EngineeringPageAr() {
                   </div>
                 </Link>
               ))}
-            </div>
-
-            <div className="mt-10">
-              <Link href="/ar/engineering/#survey" className="cta-btn cta-dark">
-                عرض جميع خدمات المسح
-              </Link>
             </div>
           </div>
         </section>
