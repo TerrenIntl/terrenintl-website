@@ -3428,6 +3428,34 @@ section > .container-shell,
   object-position: center center;
   transform: none;
 }
+
+/* Footer MHZ affiliation mark */
+.mhz-footer-logo {
+  width: 112px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .mhz-footer-logo {
+    width: 92px;
+  }
+}
+
+.mhz-affiliation-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: mhzAffiliationReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+@keyframes mhzAffiliationReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 /* =====================================================
    HERO SEQUENTIAL REVEAL
    Each element fades up in sequence with elegant easing,
