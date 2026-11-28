@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  experimental: {
+    // One 404 page for the separate English and Arabic root layouts.
+    globalNotFound: true,
+  },
   trailingSlash: true,
   images: {
     unoptimized: true,

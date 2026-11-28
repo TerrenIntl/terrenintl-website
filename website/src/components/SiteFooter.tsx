@@ -1,41 +1,86 @@
-export default function SiteFooter() {
+import Link from "next/link";
+import { CONTACT, SERVICE_PATHS, localePath, locationPath } from "@/content/site";
+import type { Content } from "@/content/types";
+
+export default function SiteFooter({ content }: { content: Content }) {
+  const { locale, footer, ui, services } = content;
+
   return (
-    <footer className="border-t border-white/10 bg-black py-12 text-white">
-      <div className="container-shell flex flex-col items-center gap-7 md:flex-row md:justify-between">
-        <div className="logo-chip header-logo-chip terren-footer-logo-badge-final">
-          <span className="terren-footer-logo-crop-final">
-            <img
-              src="/images/terren-logo.png"
-              alt="Terren logo"
-              className="terren-footer-logo-img-final"
-            />
+    <footer className="footer">
+      <div className="shell footer-grid">
+        <div className="footer-brand">
+          <span className="footer-logo">
+            <img src="/images/terren-logo-small.webp" alt={ui.logoAlt} width={480} height={82} loading="lazy" />
           </span>
+          <p>{footer.summary}</p>
+          <p className="footer-tagline">{footer.tagline}</p>
         </div>
 
-        <p className="text-xs font-black uppercase tracking-[0.22em] text-[#d7a84f]/75">
-          Design • Build • Supply
-        </p>
+        <div>
+          <h2>{footer.servicesTitle}</h2>
+          <ul>
+            {services.map((service) => (
+              <li key={service.key}>
+                <Link href={localePath(locale, SERVICE_PATHS[service.key])}>{service.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2>{ui.areas}</h2>
+          <ul>
+            <li>
+              <Link href={localePath(locale, "/locations/")}>{content.regions.allLink}</Link>
+            </li>
+            {content.locations.map((location) => (
+              <li key={location.slug}>
+                <Link href={localePath(locale, locationPath(location.slug))}>{location.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2>{footer.companyTitle}</h2>
+          <ul>
+            <li>
+              <Link href={localePath(locale, "/")}>{ui.home}</Link>
+            </li>
+            <li>
+              <Link href={localePath(locale, "/process/")}>{ui.process}</Link>
+            </li>
+            <li>
+              <Link href={localePath(locale, "/contact/")}>{ui.contact}</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>{footer.contactTitle}</h2>
+          <ul>
+            <li>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            </li>
+            {CONTACT.phones.map((phone) => (
+              <li key={phone.tel}>
+                <a href={`tel:${phone.tel}`} dir="ltr">
+                  {phone.label}
+                </a>
+              </li>
+            ))}
+            <li>{footer.location}</li>
+          </ul>
+        </div>
       </div>
 
-      <div className="mhz-affiliation-reveal container-shell mt-8 flex flex-col items-center gap-5 border-t border-white/10 pt-7">
-        <a
-          href="https://www.mhzksa.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex flex-col items-center gap-3"
-        >
-          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#f4ead7]/45 transition-colors duration-300 group-hover:text-[#f4ead7]/70 md:text-[11px]">
-            Part of MHZ Construction Company
-          </span>
-          <img
-            src="/images/mhz-logo-footer.png"
-            alt="MHZ Construction Company"
-            className="mhz-footer-logo opacity-90 transition-opacity duration-300 group-hover:opacity-100"
-          />
+      <div className="shell footer-base">
+        <a className="affiliation" href={CONTACT.mhzUrl} target="_blank" rel="noopener noreferrer">
+          <span>{footer.partOf}</span>
+          <img src="/images/mhz-logo-footer.png" alt={footer.mhzAlt} width={1028} height={481} />
         </a>
-
-        <p className="text-sm text-white/45">
-          © {new Date().getFullYear()} All rights reserved.
+        <p>
+          © {new Date().getFullYear()} {content.brand}. {footer.rights}
         </p>
       </div>
     </footer>
