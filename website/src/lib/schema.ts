@@ -1,4 +1,5 @@
 import { CONTACT, SERVICE_CITIES, SITE_URL } from "@/content/site";
+import { regionsEn } from "@/content/regions.en";
 import type { Faq } from "@/content/types";
 
 /* Structured data (schema.org) that helps search engines understand each page. */
@@ -7,6 +8,7 @@ const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 const areaServed = [
   { "@type": "Country", name: "Saudi Arabia" },
+  ...regionsEn.list.map((region) => ({ "@type": "AdministrativeArea", name: region.name })),
   ...SERVICE_CITIES.map((name) => ({ "@type": "City", name })),
 ];
 
@@ -26,12 +28,16 @@ export function organizationSchema(description: string) {
     areaServed,
     knowsAbout: [
       "Topographic survey",
+      "Topography survey",
+      "Topographical survey",
       "Contour survey",
       "Land survey",
       "Drone survey",
       "Infrared thermography inspection",
+      "Thermal imaging inspection",
       "Solar panel thermography",
       "Slope stabilization",
+      "Slope protection",
       "Rockfall protection",
     ],
     contactPoint: CONTACT.phones.map((phone) => ({

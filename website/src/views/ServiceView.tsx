@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import SlopeSection from "@/components/demos/SlopeSection";
 import TerrainViewer from "@/components/demos/TerrainViewer";
 import ThermalViewer from "@/components/demos/ThermalViewer";
-import { CONTACT, SERVICE_PATHS, localePath, locationPath } from "@/content/site";
+import { CONTACT, SERVICE_PATHS, localePath } from "@/content/site";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import type { Content, ServiceKey } from "@/content/types";
 
@@ -183,13 +183,13 @@ export default function ServiceView({
 
       <section className="section section-sheet">
         <div className="shell">
-          <SectionHead title={`${ui.areas}: ${service.name}`} />
-          <ul className="area-links area-links-row">
-            {content.locations.map((location) => (
-              <li key={location.slug}>
-                <Link href={localePath(locale, locationPath(location.slug))}>
-                  <strong>{location.name}</strong>
-                  <span>{location.services[serviceKey]}</span>
+          <SectionHead title={service.regionsTitle} text={service.regionsText} />
+          <ul className="region-grid">
+            {content.regions.list.map((region) => (
+              <li key={region.id}>
+                <Link href={`${localePath(locale, "/locations/")}#${region.id}`}>
+                  <strong>{region.name}</strong>
+                  <span>{region.cities.join(" · ")}</span>
                 </Link>
               </li>
             ))}

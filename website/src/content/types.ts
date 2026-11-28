@@ -21,6 +21,8 @@ export type Service = {
   lede: string;
   summary: string;
   highlights: string[];
+  regionsTitle: string;
+  regionsText: string;
   facts: { label: string; value: string }[];
   scope: { title: string; intro: string; lines: string[] };
   overview: { title: string; paragraphs: string[] };
@@ -51,6 +53,23 @@ export type Location = {
   conditions: TitledText[];
   faqTitle: string;
   faqs: Faq[];
+};
+
+export type Regions = {
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  lede: string;
+  allLink: string;
+  detailLabel: string;
+  list: {
+    id: string;
+    name: string;
+    cities: string[];
+    text: string;
+    /** Region with its own detailed page. */
+    detail?: LocationSlug;
+  }[];
 };
 
 export type TerrainStrings = {
@@ -165,6 +184,7 @@ export type Content = {
     faqs: Faq[];
   };
   locations: Location[];
+  regions: Regions;
   services: Service[];
   terrain: TerrainStrings;
   thermal: ThermalStrings;

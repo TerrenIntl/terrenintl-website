@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths: [string, number][] = [
     ["/", 1],
     ...Object.values(SERVICE_PATHS).map((path): [string, number] => [path, 0.9]),
+    ["/locations/", 0.8],
     ...LOCATION_SLUGS.map((slug): [string, number] => [locationPath(slug), 0.8]),
     ["/contact/", 0.7],
     ["/process/", 0.6],

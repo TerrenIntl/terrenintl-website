@@ -128,6 +128,11 @@ export default function HomeView({ content }: { content: Content }) {
                 </li>
               ))}
             </ul>
+            <p>
+              <Link href={localePath(locale, "/locations/")} className="text-link">
+                {content.regions.allLink}
+              </Link>
+            </p>
           </div>
           <div>
             <SectionHead title={ui.faqTitle} />

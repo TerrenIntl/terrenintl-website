@@ -1,4 +1,5 @@
 import { locationsEn } from "./locations.en";
+import { regionsEn } from "./regions.en";
 import type { Content } from "./types";
 
 export const en: Content = {
@@ -58,7 +59,7 @@ export const en: Content = {
   },
   home: {
     metaTitle: "Topographic Survey Company in Saudi Arabia | Terren",
-    metaDescription: "Topographic survey, contour and land survey, thermography inspection and slope stabilization in Riyadh, Dammam, Jubail, Jeddah and Yanbu. Get a quote.",
+    metaDescription: "Topography survey, topographic and land survey, thermography inspection and slope stabilization in Riyadh, Dammam, Jeddah and all Saudi regions.",
     kicker: "Riyadh · Eastern Province · Jeddah · Yanbu",
     headline: "Topographic survey, thermography and slope stabilization in Saudi Arabia",
     lede: "Survey drawings, contour maps and terrain models for design teams, plus thermographic inspection and slope support for contractors, consultants and asset owners.",
@@ -66,7 +67,7 @@ export const en: Content = {
     secondary: "View services",
     servicesTitle: "Our services",
     servicesIntro:
-      "Topographic survey, infrared thermography inspection and slope stabilization services for infrastructure, industrial and energy projects in Saudi Arabia.",
+      "Topography survey (topographic survey), thermography inspection and slope stabilization services for infrastructure, industrial and energy projects in every region of Saudi Arabia.",
     points: [
       "Contour maps, DTM, orthophotos, DWG and GIS files",
       "Thermography reports with located, prioritised findings",
@@ -91,21 +92,24 @@ export const en: Content = {
     ],
   },
   locations: locationsEn,
+  regions: regionsEn,
   services: [
     {
       key: "survey",
       name: "Topographic Survey",
       short: "Topographic Survey",
       metaTitle: "Topographic Survey Services in Saudi Arabia",
-      metaDescription: "Topographic survey services in Saudi Arabia: contour and land survey, drone and GNSS methods, DTM, orthophoto, DWG and GIS deliverables. Get a quote.",
+      metaDescription: "Topographic and topography survey in Saudi Arabia: contour and land survey, drone and GNSS methods, DTM, orthophoto, DWG and GIS files. Get a quote.",
       image: "/images/drone-topographic-survey-saudi-arabia.webp",
       imageAlt: "Topographic survey in Saudi Arabia with a total station, GNSS receiver and survey drone in a mountain valley",
       h1: "Topographic survey services in Saudi Arabia",
       faqTitle: "Topographic survey questions",
-      lede: "Contour and land survey for design, tender and construction, captured by drone and ground methods, tied to survey control and delivered in CAD and GIS formats.",
+      lede: "Topography survey, contour survey and land survey for design, tender and construction, captured by drone and ground methods and delivered in CAD and GIS formats.",
       summary:
         "Contour and topographical survey using GNSS control, drone photogrammetry and ground methods, delivered as DWG drawings, terrain models and orthophotos.",
       highlights: ["Contour survey","GNSS / RTK","UAV photogrammetry","DWG / DXF","GIS"],
+      regionsTitle: "Topography survey in every region of Saudi Arabia",
+      regionsText: "Send enquiries for topographic survey, topographical survey, contour survey or land survey in any region.",
       facts: [
         {"label":"Deliverables","value":"DWG, DXF, GeoTIFF, LAS, SHP"},
         {"label":"Methods","value":"GNSS control, RTK / PPK, drone and ground survey"},
@@ -197,6 +201,7 @@ export const en: Content = {
       },
       applications: ["Industrial sites", "Infrastructure corridors", "Road projects", "Development plots", "Remote terrain", "Plant expansion areas", "Energy projects", "Earthworks monitoring"],
       faqs: [
+        { q: "Is a topography survey the same as a topographic survey?", a: "Yes. Topography survey, topographic survey and topographical survey describe the same work: measuring ground levels and features and presenting them as drawings and models. It is also requested as a contour survey or land survey." },
         { q: "How accurate will the survey be?", a: "It depends on flight height, control layout, terrain and surface type. Agree the requirement first; control and flight settings are planned around it and the result is tested against checkpoints." },
         { q: "Do you use drone or ground survey methods?", a: "Both can be used. Drone photogrammetry covers open ground quickly. Ground methods are used for hidden features, areas under cover and detail the camera cannot see." },
         { q: "How long does it take?", a: "It follows from site size, access, approvals, weather and the outputs required. A programme is given once these are known." },
@@ -208,15 +213,17 @@ export const en: Content = {
       name: "Thermography Inspection",
       short: "Thermography",
       metaTitle: "Infrared Thermography Inspection in Saudi Arabia",
-      metaDescription: "Infrared thermography inspection in Saudi Arabia for electrical equipment, solar panels, tanks, pipelines and plant, including drone thermal surveys.",
+      metaDescription: "Thermography inspection and thermal imaging survey in Saudi Arabia: electrical equipment, solar panels, tanks and pipelines, with drone thermal surveys.",
       image: "/images/drone-thermal-inspection-saudi-arabia.webp",
       imageAlt: "Infrared thermography inspection of an industrial plant in Saudi Arabia using a thermal drone",
       h1: "Infrared thermography inspection services in Saudi Arabia",
       faqTitle: "Thermography inspection questions",
-      lede: "Thermal imaging inspection that locates hot spots on solar panels, electrical equipment, tanks, pipelines and plant structures, with drone capture for elevated and wide-area assets.",
+      lede: "Thermography and thermal imaging inspection that locates hot spots on solar panels, electrical equipment, tanks, pipelines and plant, with drone capture for elevated and wide-area assets.",
       summary:
         "Thermographic inspection of solar farms and industrial assets with paired visual and infrared imagery and prioritised findings.",
       highlights: ["Infrared","Solar PV","Drone thermal","GPS-tagged","Inspection report"],
+      regionsTitle: "Thermography inspection in every region of Saudi Arabia",
+      regionsText: "Send enquiries for thermal imaging inspection, thermographic survey or infrared inspection in any region.",
       facts: [
         {"label":"Assets","value":"Solar PV, electrical equipment, tanks, pipelines"},
         {"label":"Methods","value":"Infrared and visual imaging, drone capture"},
@@ -306,6 +313,7 @@ export const en: Content = {
       },
       applications: ["Solar farms", "Rooftop solar", "Industrial facilities", "Oil and gas assets", "Electrical systems", "Tanks and pipelines", "Remote assets", "Difficult-access structures"],
       faqs: [
+        { q: "Is thermography the same as thermal imaging inspection?", a: "Yes. Thermography inspection, thermographic inspection, thermographic survey, thermal imaging inspection and infrared (IR) inspection all use a thermal camera to find uneven heat on equipment and surfaces." },
         { q: "Does the plant need to shut down?", a: "Thermography is normally done with equipment in service, because a fault has to be working to show heat. Site safety rules decide where and how the drone can fly." },
         { q: "Can you see inside a tank or pipe?", a: "No. The camera reads the outer surface. Internal conditions can sometimes be inferred from surface temperature, and should be confirmed by another method." },
         { q: "When is the best time to fly?", a: "For solar panels, in strong stable sunlight. For roofs and insulation, often around sunset or at night. The window is set during planning." },
@@ -317,15 +325,17 @@ export const en: Content = {
       name: "Slope Stabilization",
       short: "Slope Stabilization",
       metaTitle: "Slope Stabilization Services in Saudi Arabia",
-      metaDescription: "Slope stabilization and slope protection in Saudi Arabia: rockfall protection, soil nailing, rock bolts, shotcrete, wire mesh, gabions and drainage.",
+      metaDescription: "Slope stabilization (stabilisation) and slope protection in Saudi Arabia: rockfall protection, soil nailing, rock bolts, shotcrete, mesh and gabions.",
       image: "/images/slope-stabilization-rockfall-protection-saudi-arabia.webp",
       imageAlt: "Slope stabilization in Saudi Arabia using gabion walls, anchored shotcrete and rockfall mesh beside a road",
       h1: "Slope stabilization and slope protection services in Saudi Arabia",
       faqTitle: "Slope stabilization questions",
-      lede: "Slope assessment and stabilization support for road cuts, embankments and rock faces: drainage, soil nailing, rock bolts, shotcrete, wire mesh and gabion walls.",
+      lede: "Slope assessment, stabilization and slope protection support for road cuts, embankments and rock faces: drainage, soil nailing, rock bolts, shotcrete, wire mesh and gabion walls.",
       summary:
         "Review of cut slopes and embankments, with support for drainage, mesh, anchors, shotcrete and retaining structures.",
       highlights: ["Rock bolts","Soil nails / anchors","Wire mesh","Shotcrete","Gabions","Drainage"],
+      regionsTitle: "Slope stabilization in every region of Saudi Arabia",
+      regionsText: "Send enquiries for slope stabilisation, slope protection, slope stability or rockfall protection in any region.",
       facts: [
         {"label":"Slopes","value":"Road cuts, embankments, rock faces"},
         {"label":"Measures","value":"Rock bolts, soil nails, mesh, shotcrete, gabions"},
@@ -415,6 +425,7 @@ export const en: Content = {
       },
       applications: ["Road corridors", "Cut slopes", "Embankments", "Industrial terrain", "Infrastructure works", "Development access zones", "Rocky terrain", "Slope-sensitive sites"],
       faqs: [
+        { q: "What is the difference between slope stabilization and slope protection?", a: "Slope stabilization, also spelled stabilisation, improves the stability of a slope, for example with soil nails, rock bolts, drainage or retaining walls. Slope protection guards the surface against erosion and falling rock with measures such as mesh, shotcrete or gabions. Projects often need both." },
         { q: "Can you tell from photos whether a slope is safe?", a: "Photos help decide how urgent a visit is, but they cannot confirm stability. If people or traffic are exposed to active movement, restrict access first and then call." },
         { q: "Do I need a ground investigation?", a: "Often, yes, when a measure has to be designed. The review identifies what information is missing." },
         { q: "Which is better, shotcrete or mesh?", a: "They solve different problems. Mesh holds or guides loose material; shotcrete protects and ties a weak face, usually with drainage and nails. Ground conditions decide." },

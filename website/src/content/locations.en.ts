@@ -16,9 +16,9 @@ export const locationsEn: Location[] = [
     ],
     cities: ["Riyadh", "Diriyah", "Al Kharj", "Majmaah and Sudair", "Surrounding project sites"],
     services: {
-      survey: "Topographic and contour survey for development plots, road corridors, earthwork volumes and base mapping ahead of design.",
-      thermography: "Thermography inspection of rooftop and ground-mounted solar, electrical equipment and building roofs, where dust and heat affect performance.",
-      slope: "Assessment support for road cuts, embankments and wadi-side slopes, including drainage, mesh, shotcrete and retaining options.",
+      survey: "Topography survey, topographic and contour survey for development plots, road corridors, earthwork volumes and base mapping ahead of design.",
+      thermography: "Thermography and thermal imaging inspection of rooftop and ground-mounted solar, electrical equipment and building roofs, where dust and heat affect performance.",
+      slope: "Slope stabilization and slope protection support for road cuts, embankments and wadi-side slopes, including drainage, mesh, shotcrete and retaining options.",
     },
     conditionsTitle: "Local conditions we plan around",
     conditions: [
@@ -48,9 +48,9 @@ export const locationsEn: Location[] = [
     ],
     cities: ["Dammam", "Al Khobar", "Dhahran", "Jubail", "Al Ahsa", "Ras Al Khair area"],
     services: {
-      survey: "Topographic survey for industrial plots, pipeline and road corridors, laydown areas and earthwork progress.",
-      thermography: "Infrared thermography inspection of tanks, pipelines, plant structures, electrical equipment and solar installations.",
-      slope: "Support for embankments, bunds, excavation faces and erosion-prone ground around industrial and road works.",
+      survey: "Topography survey, topographic and land survey for industrial plots, pipeline and road corridors, laydown areas and earthwork progress.",
+      thermography: "Infrared thermography and thermal imaging inspection of tanks, pipelines, plant structures, electrical equipment and solar installations.",
+      slope: "Slope stabilisation and slope protection support for embankments, bunds, excavation faces and erosion-prone ground around industrial and road works.",
     },
     conditionsTitle: "Local conditions we plan around",
     conditions: [
@@ -80,9 +80,9 @@ export const locationsEn: Location[] = [
     ],
     cities: ["Jeddah", "Yanbu", "Makkah region", "Taif", "Mountain road corridors"],
     services: {
-      survey: "Topographic survey of road corridors, steep terrain, wadi crossings, development plots and industrial land.",
-      thermography: "Thermography inspection of industrial assets, electrical equipment, solar installations and roofs.",
-      slope: "Rockfall and erosion review with support for mesh, rock bolts, soil nails, shotcrete, gabion walls and drainage.",
+      survey: "Topography survey, topographical and land survey of road corridors, steep terrain, wadi crossings, development plots and industrial land.",
+      thermography: "Thermography and thermal imaging inspection of industrial assets, electrical equipment, solar installations and roofs.",
+      slope: "Slope stabilization, slope protection and rockfall review with support for mesh, rock bolts, soil nails, shotcrete, gabion walls and drainage.",
     },
     conditionsTitle: "Local conditions we plan around",
     conditions: [

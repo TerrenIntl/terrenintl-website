@@ -30,6 +30,9 @@ export default function SiteFooter({ content }: { content: Content }) {
         <div>
           <h2>{ui.areas}</h2>
           <ul>
+            <li>
+              <Link href={localePath(locale, "/locations/")}>{content.regions.allLink}</Link>
+            </li>
             {content.locations.map((location) => (
               <li key={location.slug}>
                 <Link href={localePath(locale, locationPath(location.slug))}>{location.name}</Link>

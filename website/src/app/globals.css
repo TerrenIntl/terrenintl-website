@@ -808,3 +808,21 @@ button { cursor: pointer; }
 
 /* Top of the form lines up with the home page headline. */
 @media (min-width: 1000px) { .home-hero-grid > #quote { align-self: start; margin-top: 2.2rem; } }
+
+/* ---------- Saudi regions ---------- */
+
+.region-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; border-top: 1px solid var(--line); }
+.region-grid li { border-bottom: 1px solid var(--line); }
+.region-grid a { display: grid; gap: 0.15rem; padding-block: 0.85rem; text-decoration: none; }
+.region-grid strong { font-weight: 600; }
+.region-grid a:hover strong { color: var(--brass-ink); }
+.region-grid span { font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+@media (min-width: 640px) { .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.region-list { border-top: 1px solid var(--line); }
+.region-list article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-block: 2rem; border-bottom: 1px solid var(--line); }
+.region-list h2 { margin: 0; font-size: 1.4rem; }
+.region-list p { margin: 0 0 0.75rem; max-width: 68ch; }
+.region-list .region-cities { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--brass-ink); }
+@media (min-width: 900px) { .region-list article { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; } }
