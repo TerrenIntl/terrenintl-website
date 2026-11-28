@@ -29,6 +29,7 @@ export default function ServiceView({
 
   const jumps = [
     { id: "overview", label: ui.overview },
+    { id: "applications", label: ui.applications },
     { id: "deliverables", label: ui.jumpDeliverables },
     { id: "method", label: ui.jumpMethod },
     { id: "scope", label: ui.jumpScope },
@@ -43,6 +44,7 @@ export default function ServiceView({
           name: service.h1,
           serviceType: service.name,
           description: service.metaDescription,
+          uses: service.applications.map((item) => item.title),
           path: localePath(locale, SERVICE_PATHS[serviceKey]),
         })}
       />
@@ -100,10 +102,26 @@ export default function ServiceView({
             <h3>{ui.applications}</h3>
             <ul className="tags">
               {service.applications.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.title}</a>
+                </li>
               ))}
             </ul>
           </aside>
+        </div>
+      </section>
+
+      <section id="applications" className="section">
+        <div className="shell">
+          <SectionHead title={service.usesTitle} />
+          <ul className="card-grid card-grid-three">
+            {service.applications.map((item) => (
+              <li key={item.id} id={item.id}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

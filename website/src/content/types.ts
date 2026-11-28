@@ -32,7 +32,8 @@ export type Service = {
   explainer: { title: string; intro: string; table: Table };
   deliverables: { title: string; table: Table };
   needs: { title: string; intro: string; items: string[] };
-  applications: string[];
+  usesTitle: string;
+  applications: { id: string; title: string; text: string }[];
   faqs: Faq[];
 };
 

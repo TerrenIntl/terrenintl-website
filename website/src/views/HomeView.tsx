@@ -58,9 +58,11 @@ export default function HomeView({ content }: { content: Content }) {
                       <Link href={href}>{service.name}</Link>
                     </h3>
                     <p>{service.summary}</p>
-                    <ul className="tags">
-                      {service.highlights.map((tag) => (
-                        <li key={tag}>{tag}</li>
+                    <ul className="use-links">
+                      {service.applications.map((item) => (
+                        <li key={item.id}>
+                          <Link href={`${href}#${item.id}`}>{item.title}</Link>
+                        </li>
                       ))}
                     </ul>
                     <Link href={href} className="text-link" aria-label={`${ui.explore}: ${service.name}`}>

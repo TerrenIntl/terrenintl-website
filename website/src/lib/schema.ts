@@ -57,6 +57,7 @@ export function serviceSchema(service: {
   description: string;
   path: string;
   cities?: string[];
+  uses?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -64,6 +65,16 @@ export function serviceSchema(service: {
     name: service.name,
     serviceType: service.serviceType,
     description: service.description,
+    ...(service.uses && {
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: service.serviceType,
+        itemListElement: service.uses.map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    }),
     url: `${SITE_URL}${service.path}`,
     provider: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Terren", url: SITE_URL },
     areaServed: service.cities
