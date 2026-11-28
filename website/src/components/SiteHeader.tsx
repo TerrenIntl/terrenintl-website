@@ -3,211 +3,89 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { CONTACT, SERVICE_PATHS, localePath } from "@/content/site";
+import type { Content } from "@/content/types";
 
-const engineeringDropdown = [
-  {
-    title: "Engineering Overview",
-    href: "/engineering/",
-  },
-  {
-    title: "Engineering & Survey Services",
-    href: "/engineering/#survey",
-  },
-  {
-    title: "Topographic Survey",
-    href: "/engineering/topographic-survey/",
-  },
-  {
-    title: "Meteorological & Climate Data Support",
-    href: "/engineering/meteorological-climate-data-support/",
-  },
-  {
-    title: "Hydrological & Flood Risk Studies",
-    href: "/engineering/hydrological-flood-risk-studies/",
-  },
-  {
-    title: "Drone IR Thermography",
-    href: "/engineering/drone-ir-thermography/",
-  },
-  {
-    title: "Slope Stabilization",
-    href: "/engineering/slope-stabilization/",
-  },
-];
+type Props = {
+  locale: Content["locale"];
+  ui: Content["ui"];
+  services: { key: Content["services"][number]["key"]; short: string; name: string }[];
+};
 
-export default function SiteHeader() {
-  const pathname = usePathname();
-  const arabicHref = `/ar${pathname === "/" ? "" : pathname}`;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [engineeringOpen, setEngineeringOpen] = useState(false);
+export default function SiteHeader({ locale, ui, services }: Props) {
+  const pathname = usePathname() ?? "/";
+  const [open, setOpen] = useState(false);
 
-  function closeMenu() {
-    setMenuOpen(false);
-    setEngineeringOpen(false);
-  }
+  const englishPath = pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
+  const otherLocale = locale === "en" ? "ar" : "en";
+  const switchHref = localePath(otherLocale, englishPath);
+
+  const links = [
+    ...services.map((service) => ({
+      href: localePath(locale, SERVICE_PATHS[service.key]),
+      short: service.short,
+      full: service.name,
+    })),
+    { href: localePath(locale, "/process/"), short: ui.process, full: ui.process },
+    { href: localePath(locale, "/contact/"), short: ui.contact, full: ui.contact },
+  ];
+
+  const isCurrent = (href: string) =>
+    href.replace(/\/$/, "") === pathname.replace(/\/$/, "") ? "page" : undefined;
+
+  const close = () => setOpen(false);
 
   return (
-    <header className="site-header">
-      <div className="container-shell relative flex items-center justify-between py-4">
-        <Link
-          href="/"
-          aria-label="Go to homepage"
-          className="logo-chip header-logo-chip terren-header-logo-badge-final"
-          onClick={closeMenu}
-        >
-          <span className="terren-header-logo-crop-final">
-            <img
-              src="/images/terren-logo.png"
-              alt="Terren logo"
-              className="terren-header-logo-img-final"
-            />
-          </span>
+    <header className="header">
+      <div className="shell header-row">
+        <Link href={localePath(locale, "/")} className="logo" aria-label={ui.homeAria} onClick={close}>
+          <img src="/images/terren-logo-small.webp" alt={ui.logoAlt} width={480} height={82} />
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-8 text-sm font-semibold text-white/72 md:flex">
-          <Link href="/" className="nav-link hover:text-[#d7a84f]">
-            Home
-          </Link>
-
-          <Link href="/interiors/" className="nav-link hover:text-[#d7a84f]">
-            Interiors
-          </Link>
-
-          <div className="group relative">
-            <Link
-              href="/engineering/"
-              className="nav-link inline-flex items-center gap-1 hover:text-[#d7a84f]"
-            >
-              Engineering
-              <span className="text-[10px] text-[#d7a84f] transition duration-300 group-hover:rotate-180">
-                ▼
-              </span>
+        <nav className="nav-desktop" aria-label={ui.mainNav}>
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={isCurrent(link.href)}>
+              {link.short}
             </Link>
-
-            <div className="invisible absolute left-1/2 top-full z-50 mt-5 w-[340px] -translate-x-1/2 translate-y-3 rounded-[1.6rem] border border-[#d7a84f]/25 bg-black/92 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-[#d7a84f]/25 bg-black" />
-
-              <div className="relative space-y-1">
-                {engineeringDropdown.map((item) => (
-                  <Link
-                    key={item.title}
-                    href={item.href}
-                    className="block rounded-2xl px-4 py-3 text-sm font-bold leading-5 text-white/70 transition hover:bg-[#d7a84f] hover:text-black"
-                  >
-                    {item.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <Link href="/#contact" className="nav-link hover:text-[#d7a84f]">
-            Contact
-          </Link>
+          ))}
         </nav>
 
-        {/* DESKTOP INQUIRY + LANGUAGE SWITCH */}
-        <div className="hidden items-center gap-4 md:flex">
-          <Link
-            href={arabicHref}
-            className="text-sm font-black text-white/60 transition hover:text-[#d7a84f]"
+        <div className="header-actions">
+          {/* A full page load is needed here: each language has its own <html> element. */}
+          <a href={switchHref} className="lang-switch" lang={otherLocale} aria-label={ui.switchLanguage}>
+            {ui.switchLanguageShort}
+          </a>
+          <a href={`tel:${CONTACT.phones[0].tel}`} className="header-phone" dir="ltr">
+            {CONTACT.phones[0].label}
+          </a>
+          <Link href={localePath(locale, "/contact/")} className="button button-brass header-quote">
+            {ui.quote}
+          </Link>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((value) => !value)}
           >
-            عربي
-          </Link>
-          <Link href="/#contact" className="cta-btn cta-gold">
-            Inquiry
-          </Link>
+            {open ? ui.close : ui.menu}
+          </button>
         </div>
-
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen((value) => !value)}
-          className="inline-flex items-center justify-center rounded-full border border-[#d7a84f]/35 bg-black px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#d7a84f] md:hidden"
-          aria-label="Open mobile menu"
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
       </div>
 
-      {/* MOBILE DROPDOWN MENU */}
-      {menuOpen && (
-        <div className="border-t border-[#d7a84f]/20 bg-black/96 px-5 py-5 shadow-2xl backdrop-blur-xl md:hidden">
-          <div className="mx-auto max-w-xl space-y-2">
-            <Link
-              href="/"
-              onClick={closeMenu}
-              className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
-            >
-              Home
+      {open && (
+        <nav id="mobile-menu" className="nav-mobile" aria-label={ui.mainNav}>
+          <div className="shell">
+            <Link href={localePath(locale, "/")} onClick={close} aria-current={isCurrent(localePath(locale, "/"))}>
+              {ui.home}
             </Link>
-
-            <Link
-              href="/interiors/"
-              onClick={closeMenu}
-              className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
-            >
-              Interiors
-            </Link>
-
-            <div className="overflow-hidden rounded-2xl border border-[#d7a84f]/25 bg-white/[0.04]">
-              <button
-                type="button"
-                onClick={() => setEngineeringOpen((value) => !value)}
-                className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-black uppercase tracking-[0.14em] text-white/82"
-              >
-                Engineering
-                <span
-                  className={`text-[#d7a84f] transition duration-300 ${
-                    engineeringOpen ? "rotate-180" : ""
-                  }`}
-                >
-                  ▼
-                </span>
-              </button>
-
-              {engineeringOpen && (
-                <div className="border-t border-[#d7a84f]/15 bg-black/50 p-2">
-                  {engineeringDropdown.map((item) => (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={closeMenu}
-                      className="block rounded-xl px-4 py-3 text-sm font-semibold leading-5 text-white/68 transition hover:bg-[#d7a84f] hover:text-black"
-                    >
-                      {item.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/#contact"
-              onClick={closeMenu}
-              className="block rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm font-black uppercase tracking-[0.14em] text-white/78"
-            >
-              Contact
-            </Link>
-
-            <Link
-              href={arabicHref}
-              onClick={closeMenu}
-              className="block rounded-2xl border border-[#d7a84f]/30 bg-white/[0.04] px-5 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-[#d7a84f]"
-            >
-              عربي (Arabic)
-            </Link>
-
-            <Link
-              href="/#contact"
-              onClick={closeMenu}
-              className="block rounded-2xl bg-[#d7a84f] px-5 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-black"
-            >
-              Inquiry
-            </Link>
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} onClick={close} aria-current={isCurrent(link.href)}>
+                {link.full}
+              </Link>
+            ))}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
