@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FONTS_URL } from "@/content/site";
+import { en } from "@/content/en";
+import { FONTS_URL, SERVICE_PATHS } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Page not found | Terren",
+  title: "Page not found | TERREN",
   robots: { index: false },
 };
 
@@ -17,9 +18,16 @@ export default function GlobalNotFound() {
       </head>
       <body>
         <main className="not-found">
-          <img src="/images/terren-logo.png" alt="Terren" width={1437} height={246} />
+          <img src="/images/terren-logo.png" alt="TERREN" width={1437} height={246} />
           <h1>This page isn’t here.</h1>
-          <p>The page may have moved or no longer exists.</p>
+          <p>The page may have moved. These are our survey and geospatial services:</p>
+          <ul className="not-found-links">
+            {en.services.map((service) => (
+              <li key={service.key}>
+                <Link href={SERVICE_PATHS[service.key]}>{service.name}</Link>
+              </li>
+            ))}
+          </ul>
           <Link className="button button-brass" href="/">
             Go to the home page
           </Link>

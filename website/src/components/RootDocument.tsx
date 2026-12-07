@@ -37,7 +37,7 @@ export default function RootDocument({
         <SiteHeader
           locale={locale}
           ui={ui}
-          services={content.services.map(({ key, short, name }) => ({ key, short, name }))}
+          services={content.services.map(({ key, number, name, navText }) => ({ key, number, name, navText }))}
         />
         <main id="content">{children}</main>
         <SiteFooter content={content} />

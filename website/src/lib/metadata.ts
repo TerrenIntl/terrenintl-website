@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SHARE_IMAGES, SITE_URL, localePath } from "@/content/site";
+import { SHARE_IMAGE, SITE_URL, localePath } from "@/content/site";
 import type { Content } from "@/content/types";
 
 export function rootMetadata(content: Content): Metadata {
@@ -17,7 +17,7 @@ export function pageMetadata(
   path: string,
   title: string,
   description: string,
-  image = SHARE_IMAGES.survey
+  image = SHARE_IMAGE
 ): Metadata {
   const { locale, brand } = content;
   const url = `${SITE_URL}${localePath(locale, path)}`;
@@ -38,7 +38,7 @@ export function pageMetadata(
       title: fullTitle,
       description,
       url,
-      siteName: "Terren",
+      siteName: "TERREN",
       type: "website",
       locale: locale === "ar" ? "ar_SA" : "en_US",
       images: [image],

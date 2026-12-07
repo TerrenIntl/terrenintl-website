@@ -15,10 +15,11 @@ const areaServed = [
 export function organizationSchema(description: string) {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
     "@id": ORGANIZATION_ID,
-    name: "Terren",
-    alternateName: ["Terren International", "تيرين"],
+    name: "TERREN",
+    alternateName: ["Terren", "Terren International", "تيرين"],
+    slogan: "Surveying • Reality Capture • Geospatial",
     url: SITE_URL,
     logo: `${SITE_URL}/images/terren-logo.png`,
     image: `${SITE_URL}/images/service-topographic-survey.jpg`,
@@ -26,19 +27,32 @@ export function organizationSchema(description: string) {
     telephone: CONTACT.phones[0].tel,
     address: { "@type": "PostalAddress", addressCountry: "SA" },
     areaServed,
+    parentOrganization: { "@type": "Organization", name: "MHZ Construction Company", url: CONTACT.mhzUrl },
     knowsAbout: [
+      "Land surveying",
       "Topographic survey",
-      "Topography survey",
-      "Topographical survey",
-      "Contour survey",
-      "Land survey",
+      "Engineering survey",
+      "Geodetic control survey",
+      "Boundary survey",
+      "Corridor and route survey",
+      "GNSS RTK and PPK survey",
       "Drone survey",
-      "Infrared thermography inspection",
-      "Thermal imaging inspection",
-      "Solar panel thermography",
-      "Slope stabilization",
-      "Slope protection",
-      "Rockfall protection",
+      "UAV mapping and photogrammetry",
+      "LiDAR survey",
+      "Mobile mapping",
+      "SLAM mapping",
+      "Stockpile volume survey",
+      "Drone thermal imaging inspection",
+      "3D laser scanning",
+      "Reality capture",
+      "Scan to BIM",
+      "Point cloud survey",
+      "Ground penetrating radar (GPR) survey",
+      "Underground utility detection",
+      "Bathymetric survey",
+      "Hydrographic survey",
+      "GIS mapping",
+      "CAD and Civil 3D drafting",
     ],
     contactPoint: CONTACT.phones.map((phone) => ({
       "@type": "ContactPoint",
@@ -57,7 +71,7 @@ export function serviceSchema(service: {
   description: string;
   path: string;
   cities?: string[];
-  uses?: string[];
+  offers?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -65,18 +79,18 @@ export function serviceSchema(service: {
     name: service.name,
     serviceType: service.serviceType,
     description: service.description,
-    ...(service.uses && {
+    ...(service.offers && {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: service.serviceType,
-        itemListElement: service.uses.map((name) => ({
+        itemListElement: service.offers.map((name) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name },
         })),
       },
     }),
     url: `${SITE_URL}${service.path}`,
-    provider: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Terren", url: SITE_URL },
+    provider: { "@type": "ProfessionalService", "@id": ORGANIZATION_ID, name: "TERREN", url: SITE_URL },
     areaServed: service.cities
       ? service.cities.map((name) => ({ "@type": "Place", name }))
       : areaServed,

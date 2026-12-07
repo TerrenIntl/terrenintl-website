@@ -1,4 +1,16 @@
-# Pages removed when the site was narrowed to drone survey and slope stabilization
+# Standalone thermography page: thermal imaging is now part of Drone / UAV Services
+/engineering/drone-ir-thermography /drone-uav-survey/ 301
+/engineering/drone-ir-thermography/ /drone-uav-survey/ 301
+/ar/engineering/drone-ir-thermography /ar/drone-uav-survey/ 301
+/ar/engineering/drone-ir-thermography/ /ar/drone-uav-survey/ 301
+
+# Slope stabilization is no longer offered
+/engineering/slope-stabilization / 301
+/engineering/slope-stabilization/ / 301
+/ar/engineering/slope-stabilization /ar/ 301
+/ar/engineering/slope-stabilization/ /ar/ 301
+
+# Pages removed in earlier versions of the site
 /interiors / 301
 /interiors/ / 301
 /engineering / 301
