@@ -3,16 +3,16 @@ import { SERVICE_PATHS, SHARE_IMAGES } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import ServiceView from "@/views/ServiceView";
 
-const service = en.services.find((item) => item.key === "slope")!;
+const service = en.services.find((item) => item.key === "gpr")!;
 
 export const metadata = pageMetadata(
   en,
-  SERVICE_PATHS.slope,
+  SERVICE_PATHS.gpr,
   service.metaTitle,
   service.metaDescription,
-  SHARE_IMAGES.slope
+  SHARE_IMAGES.gpr
 );
 
 export default function Page() {
-  return <ServiceView content={en} serviceKey="slope" />;
+  return <ServiceView content={en} serviceKey="gpr" />;
 }

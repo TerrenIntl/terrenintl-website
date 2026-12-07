@@ -1,6 +1,17 @@
 export type Locale = "en" | "ar";
 
-export type ServiceKey = "survey" | "thermography" | "slope";
+/** The six service families the site is built around. */
+export type ServiceKey = "topographic" | "uav" | "scanning" | "gpr" | "hydrographic" | "geospatial";
+
+export type IndustryId =
+  | "oil-gas"
+  | "utilities-power"
+  | "transport"
+  | "construction"
+  | "industrial"
+  | "mining"
+  | "marine"
+  | "government";
 
 export type TitledText = { title: string; text: string };
 
@@ -8,33 +19,51 @@ export type Table = { head: string[]; rows: string[][] };
 
 export type Faq = { q: string; a: string };
 
+/** One capability inside a service family, e.g. "Aerial & Drone LiDAR Mapping". */
+export type Capability = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  points: string[];
+};
+
 export type Service = {
   key: ServiceKey;
+  /** Two-digit family number shown on cards, e.g. "01". */
+  number: string;
   name: string;
-  short: string;
+  /** One line for the services menu. */
+  navText: string;
+  /** Short technical explanation for cards. */
+  summary: string;
   metaTitle: string;
   metaDescription: string;
-  image: string;
-  imageAlt: string;
   h1: string;
-  faqTitle: string;
   lede: string;
-  summary: string;
-  highlights: string[];
+  image?: { src: string; alt: string };
+  facts: { label: string; value: string }[];
+  overview: { title: string; paragraphs: string[] };
+  capabilitiesTitle: string;
+  capabilitiesIntro: string;
+  capabilities: Capability[];
+  technical?: { title: string; intro: string; table: Table; notes: string[] };
+  workflow: { title: string; intro: string; steps: TitledText[] };
+  deliverables: { title: string; intro: string; table: Table };
+  industries: IndustryId[];
+  scope: { title: string; intro: string; lines: string[] };
+  needs: { title: string; intro: string; items: string[] };
+  faqTitle: string;
+  faqs: Faq[];
   regionsTitle: string;
   regionsText: string;
-  facts: { label: string; value: string }[];
-  scope: { title: string; intro: string; lines: string[] };
-  overview: { title: string; paragraphs: string[] };
-  scenarios: { title: string; items: TitledText[] };
-  demo: { title: string; text: string };
-  method: { title: string; steps: TitledText[] };
-  explainer: { title: string; intro: string; table: Table };
-  deliverables: { title: string; table: Table };
-  needs: { title: string; intro: string; items: string[] };
-  usesTitle: string;
-  applications: { id: string; title: string; text: string }[];
-  faqs: Faq[];
+};
+
+export type Industry = {
+  id: IndustryId;
+  name: string;
+  text: string;
+  work: string[];
+  services: ServiceKey[];
 };
 
 export type LocationSlug = "riyadh" | "eastern-province" | "jeddah";
@@ -96,24 +125,6 @@ export type ThermalStrings = {
   disclaimer: string;
 };
 
-export type SlopeStrings = {
-  measuresLabel: string;
-  measures: { id: SlopeMeasureId; name: string; does: string; suits: string }[];
-  doesLabel: string;
-  suitsLabel: string;
-  diagramLabel: string;
-  road: string;
-  disclaimer: string;
-};
-
-export type SlopeMeasureId =
-  | "crest"
-  | "mesh"
-  | "nails"
-  | "shotcrete"
-  | "weep"
-  | "wall";
-
 export type Content = {
   locale: Locale;
   brand: string;
@@ -124,7 +135,11 @@ export type Content = {
     mainNav: string;
     home: string;
     services: string;
+    allServices: string;
+    industries: string;
+    locations: string;
     process: string;
+    about: string;
     contact: string;
     quote: string;
     switchLanguage: string;
@@ -136,12 +151,14 @@ export type Content = {
     explore: string;
     overview: string;
     onThisPage: string;
-    applications: string;
+    capabilities: string;
+    technical: string;
     faqTitle: string;
     otherServices: string;
-    jumpDemo: string;
-    jumpMethod: string;
+    jumpWorkflow: string;
     jumpDeliverables: string;
+    jumpIndustries: string;
+    industriesTitle: string;
     areas: string;
     call: string;
     whatsapp: string;
@@ -149,6 +166,7 @@ export type Content = {
     copied: string;
     jumpScope: string;
     jumpFaq: string;
+    serviceNo: string;
   };
   cta: { title: string; text: string; primary: string; secondary: string };
   footer: {
@@ -165,31 +183,64 @@ export type Content = {
   home: {
     metaTitle: string;
     metaDescription: string;
-    kicker: string;
-    headline: string;
+    eyebrow: string;
+    /** Headline in three parts; the middle part is shown in gold. */
+    h1: [string, string, string];
     lede: string;
     primary: string;
     secondary: string;
+    domains: TitledText[];
+    stats: { value: string; label: string }[];
+    servicesEyebrow: string;
     servicesTitle: string;
     servicesIntro: string;
-    points: string[];
-    formTitle: string;
-    deliverTitle: string;
-    deliverText: string;
-    deliverLink: string;
+    processEyebrow: string;
     processTitle: string;
     processIntro: string;
+    process: (TitledText & { points: string[] })[];
     processLink: string;
+    areasEyebrow: string;
     areasTitle: string;
     areasText: string;
+    allRegionsTitle: string;
+    allRegionsText: string;
+    areaTiles: (TitledText & { slug: LocationSlug })[];
+    areasNote: string;
+    areasNoteCta: string;
+    contactEyebrow: string;
+    contactTitle: string;
+    contactText: string;
+    formTitle: string;
+    requiredNote: string;
+    faqTitle: string;
     faqs: Faq[];
+  };
+  industries: {
+    metaTitle: string;
+    metaDescription: string;
+    h1: string;
+    lede: string;
+    workLabel: string;
+    servicesLabel: string;
+    list: Industry[];
+  };
+  about: {
+    metaTitle: string;
+    metaDescription: string;
+    h1: string;
+    lede: string;
+    sections: { title: string; paragraphs: string[] }[];
+    principlesTitle: string;
+    principles: TitledText[];
+    disciplinesTitle: string;
+    affiliationTitle: string;
+    affiliationText: string;
   };
   locations: Location[];
   regions: Regions;
   services: Service[];
   terrain: TerrainStrings;
   thermal: ThermalStrings;
-  slope: SlopeStrings;
   process: {
     metaTitle: string;
     metaDescription: string;
@@ -216,13 +267,23 @@ export type Content = {
     tips: string[];
     form: {
       name: string;
+      namePlaceholder: string;
+      company: string;
+      companyPlaceholder: string;
       email: string;
       phone: string;
       service: string;
       servicePlaceholder: string;
       general: string;
+      region: string;
+      regionPlaceholder: string;
+      regions: string[];
       message: string;
+      messagePlaceholder: string;
       submit: string;
+      sending: string;
+      sent: string;
+      failed: string;
       subject: string;
     };
   };

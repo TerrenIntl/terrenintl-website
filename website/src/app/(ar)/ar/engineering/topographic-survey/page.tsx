@@ -3,16 +3,16 @@ import { SERVICE_PATHS, SHARE_IMAGES } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import ServiceView from "@/views/ServiceView";
 
-const service = ar.services.find((item) => item.key === "survey")!;
+const service = ar.services.find((item) => item.key === "topographic")!;
 
 export const metadata = pageMetadata(
   ar,
-  SERVICE_PATHS.survey,
+  SERVICE_PATHS.topographic,
   service.metaTitle,
   service.metaDescription,
-  SHARE_IMAGES.survey
+  SHARE_IMAGES.topographic
 );
 
 export default function Page() {
-  return <ServiceView content={ar} serviceKey="survey" />;
+  return <ServiceView content={ar} serviceKey="topographic" />;
 }

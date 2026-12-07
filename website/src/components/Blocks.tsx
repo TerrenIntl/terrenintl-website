@@ -19,8 +19,8 @@ export function DataTable({ table }: { table: Table }) {
     <table className="data-table">
       <thead>
         <tr>
-          {table.head.map((cell) => (
-            <th key={cell} scope="col">
+          {table.head.map((cell, i) => (
+            <th key={i} scope="col">
               {cell}
             </th>
           ))}
@@ -31,7 +31,7 @@ export function DataTable({ table }: { table: Table }) {
           <tr key={row[0]}>
             <th scope="row">{row[0]}</th>
             {row.slice(1).map((cell, i) => (
-              <td key={cell} data-label={table.head[i + 1]}>
+              <td key={i} data-label={table.head[i + 1]}>
                 {cell}
               </td>
             ))}
@@ -56,19 +56,34 @@ export function FaqList({ items }: { items: Faq[] }) {
 }
 
 /** Visible trail back to the home page, mirrored in structured data. */
-export function Breadcrumbs({ content, name, path }: { content: Content; name: string; path: string }) {
+export function Breadcrumbs({
+  content,
+  name,
+  path,
+  parent,
+}: {
+  content: Content;
+  name: string;
+  path: string;
+  /** Optional middle step, e.g. "Locations" on a city page. English path. */
+  parent?: { name: string; path: string };
+}) {
   const { locale, ui } = content;
+  const trail = [
+    { name: ui.home, path: localePath(locale, "/") },
+    ...(parent ? [{ name: parent.name, path: localePath(locale, parent.path) }] : []),
+    { name, path: localePath(locale, path) },
+  ];
   return (
     <>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: ui.home, path: localePath(locale, "/") },
-          { name, path: localePath(locale, path) },
-        ])}
-      />
+      <JsonLd data={breadcrumbSchema(trail)} />
       <nav className="breadcrumbs" aria-label="breadcrumb">
-        <Link href={localePath(locale, "/")}>{ui.home}</Link>
-        <span aria-hidden="true">/</span>
+        {trail.slice(0, -1).map((step) => (
+          <span key={step.path} className="crumb">
+            <Link href={step.path}>{step.name}</Link>
+            <span aria-hidden="true">/</span>
+          </span>
+        ))}
         <span aria-current="page">{name}</span>
       </nav>
     </>

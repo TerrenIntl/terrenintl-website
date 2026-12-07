@@ -1,149 +1,180 @@
 import Link from "next/link";
-import { CtaBand, FaqList, SectionHead } from "@/components/Blocks";
-import TerrainViewer from "@/components/demos/TerrainViewer";
+import { FaqList } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
-import { ContactLinks, QuoteCard } from "@/components/Quote";
-import { SERVICE_PATHS, localePath, locationPath } from "@/content/site";
+import { ContactList, QuoteCard } from "@/components/Quote";
+import ServiceCards from "@/components/ServiceCards";
+import { HERO_PHOTO, localePath, locationPath } from "@/content/site";
 import type { Content } from "@/content/types";
 import { faqSchema } from "@/lib/schema";
 
+function Head({ eyebrow, title, text, id }: { eyebrow: string; title: string; text?: string; id?: string }) {
+  return (
+    <div className="section-head">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 id={id}>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  );
+}
+
 export default function HomeView({ content }: { content: Content }) {
-  const { home, services, ui, locale } = content;
-  const survey = services.find((service) => service.key === "survey")!;
+  const { home, locale } = content;
+  const [before, gold, after] = home.h1;
 
   return (
     <>
-      <section className="home-hero">
-        <div className="shell home-hero-grid">
-          <div>
-            <p className="kicker">{home.kicker}</p>
-            <h1>{home.headline}</h1>
-            <p className="lede">{home.lede}</p>
-            <ul className="points">
-              {home.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            <div className="actions">
-              <a href="#quote" className="button button-brass">
-                {home.primary}
-              </a>
-              <a href="#services" className="button button-ghost">
-                {home.secondary}
-              </a>
-            </div>
-            <ContactLinks content={content} />
-          </div>
-          <div id="quote">
-            <QuoteCard content={content} />
-          </div>
-        </div>
-      </section>
-
       <JsonLd data={faqSchema(home.faqs)} />
 
-      <section id="services" className="section">
+      <section className="hero" aria-labelledby="hero-title">
+        <img
+          className="hero-photo"
+          src={HERO_PHOTO.src}
+          alt={HERO_PHOTO.alt[locale]}
+          width={HERO_PHOTO.width}
+          height={HERO_PHOTO.height}
+          fetchPriority="high"
+        />
+        <div className="hero-overlay" aria-hidden="true" />
+        <div className="contours" aria-hidden="true" />
+        <div className="shell hero-inner">
+          <span className="eyebrow">{home.eyebrow}</span>
+          <h1 id="hero-title">
+            {before}
+            <em>{gold}</em>
+            {after}
+          </h1>
+          <p className="hero-lead">{home.lede}</p>
+          <div className="actions">
+            <a href="#contact" className="button button-brass">
+              {home.primary}
+              <span aria-hidden="true" className="arrow" />
+            </a>
+            <a href="#services" className="button button-ghost">
+              {home.secondary}
+            </a>
+          </div>
+          <ul className="domains">
+            {home.domains.map((domain) => (
+              <li key={domain.title}>
+                <strong>{domain.title}</strong>
+                <span>
+                  <bdi>{domain.text}</bdi>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="strip" aria-label={home.servicesEyebrow}>
+        <ul className="shell">
+          {home.stats.map((stat) => (
+            <li key={stat.label}>
+              <b>
+                <bdi>{stat.value}</bdi>
+              </b>
+              <span>{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="services" className="section" aria-labelledby="services-title">
         <div className="shell">
-          <SectionHead title={home.servicesTitle} text={home.servicesIntro} />
-          <div className="service-rows">
-            {services.map((service) => {
-              const href = localePath(locale, SERVICE_PATHS[service.key]);
-              return (
-                <article key={service.key} className="service-row">
-                  <Link href={href} className="service-photo" tabIndex={-1} aria-hidden="true">
-                    <img src={service.image} alt="" width={1600} height={900} loading="lazy" />
-                  </Link>
-                  <div className="service-text">
-                    <h3>
-                      <Link href={href}>{service.name}</Link>
-                    </h3>
-                    <p>{service.summary}</p>
-                    <ul className="use-links">
-                      {service.applications.map((item) => (
-                        <li key={item.id}>
-                          <Link href={`${href}#${item.id}`}>{item.title}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href={href} className="text-link" aria-label={`${ui.explore}: ${service.name}`}>
-                      {ui.explore}
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <Head id="services-title" eyebrow={home.servicesEyebrow} title={home.servicesTitle} text={home.servicesIntro} />
+          <ServiceCards content={content} />
         </div>
       </section>
 
-      <section className="section section-dark">
-        <div className="shell split">
-          <div>
-            <SectionHead title={home.deliverTitle} text={home.deliverText} />
-            <ul className="points">
-              {survey.deliverables.table.rows.map((row) => (
-                <li key={row[0]}>
-                  {row[0]}: <bdi>{row[1]}</bdi>
-                </li>
-              ))}
-            </ul>
-            <div className="actions">
-              <Link href={`${localePath(locale, SERVICE_PATHS.survey)}#deliverables`} className="text-link">
-                {home.deliverLink}
-              </Link>
-            </div>
-          </div>
-          <TerrainViewer t={content.terrain} />
-        </div>
-      </section>
-
-      <section className="section section-sheet">
-        <div className="shell split">
-          <div>
-            <SectionHead title={home.processTitle} text={home.processIntro} />
-            <Link href={localePath(locale, "/process/")} className="text-link">
-              {home.processLink}
-            </Link>
-          </div>
-          <ol className="stage-strip">
-            {content.process.stages.map((stage) => (
-              <li key={stage.title}>
-                <h3>{stage.title}</h3>
-                <p>{stage.text}</p>
+      <section id="process" className="section section-dark" aria-labelledby="process-title">
+        <div className="grid-bg" aria-hidden="true" />
+        <div className="shell process-shell">
+          <Head id="process-title" eyebrow={home.processEyebrow} title={home.processTitle} text={home.processIntro} />
+          <ol className="home-steps">
+            {home.process.map((step, i) => (
+              <li key={step.title}>
+                <span className="marker">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <ul>
+                  {step.points.map((point) => (
+                    <li key={point}>
+                      <bdi>{point}</bdi>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>
+          <Link href={localePath(locale, "/process/")} className="text-link text-link-light">
+            {home.processLink}
+          </Link>
         </div>
       </section>
 
       <section className="section">
         <div className="shell split">
-          <div>
-            <SectionHead title={home.areasTitle} text={home.areasText} />
-            <ul className="area-links">
-              {content.locations.map((location) => (
-                <li key={location.slug}>
-                  <Link href={localePath(locale, locationPath(location.slug))}>
-                    <strong>{location.name}</strong>
-                    <span>{location.cities.join(" · ")}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p>
-              <Link href={localePath(locale, "/locations/")} className="text-link">
-                {content.regions.allLink}
-              </Link>
-            </p>
+          <div className="section-head">
+            <h2>{home.faqTitle}</h2>
           </div>
-          <div>
-            <SectionHead title={ui.faqTitle} />
-            <FaqList items={home.faqs} />
+          <FaqList items={home.faqs} />
+        </div>
+      </section>
+      <section id="areas" className="section section-sheet" aria-labelledby="areas-title">
+        <div className="shell">
+          <Head id="areas-title" eyebrow={home.areasEyebrow} title={home.areasTitle} text={home.areasText} />
+          <div className="areas">
+            <article className="area area-primary">
+              <div className="contours" aria-hidden="true" />
+              <h3>
+                <Link href={localePath(locale, "/locations/")}>{home.allRegionsTitle}</Link>
+              </h3>
+              <p>{home.allRegionsText}</p>
+              <ul>
+                {content.regions.list.map((region) => (
+                  <li key={region.id}>
+                    <Link
+                      href={
+                        region.detail
+                          ? localePath(locale, locationPath(region.detail))
+                          : `${localePath(locale, "/locations/")}#${region.id}`
+                      }
+                    >
+                      {region.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            {home.areaTiles.map((tile) => (
+              <article key={tile.slug} className="area">
+                <h3>
+                  <Link href={localePath(locale, locationPath(tile.slug))}>{tile.title}</Link>
+                </h3>
+                <p>{tile.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="areas-note">
+            <p>{home.areasNote}</p>
+            <a href="#contact" className="button button-ink">
+              {home.areasNoteCta}
+              <span aria-hidden="true" className="arrow" />
+            </a>
           </div>
         </div>
       </section>
 
-      <CtaBand content={content} />
+
+      <section id="contact" className="section quote-section" aria-labelledby="contact-title">
+        <div className="shell contact">
+          <div>
+            <Head id="contact-title" eyebrow={home.contactEyebrow} title={home.contactTitle} text={home.contactText} />
+            <ContactList content={content} />
+          </div>
+          <QuoteCard content={content} />
+        </div>
+      </section>
     </>
   );
 }

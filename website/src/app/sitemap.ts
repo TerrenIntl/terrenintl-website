@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { LOCATION_SLUGS, SERVICE_PATHS, SITE_URL, localePath, locationPath } from "@/content/site";
+import { LOCATION_SLUGS, SERVICE_KEYS, SERVICE_PATHS, SITE_URL, localePath, locationPath } from "@/content/site";
 
 export const dynamic = "force-static";
 
@@ -7,10 +7,12 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: [string, number][] = [
     ["/", 1],
-    ...Object.values(SERVICE_PATHS).map((path): [string, number] => [path, 0.9]),
+    ...SERVICE_KEYS.map((key): [string, number] => [SERVICE_PATHS[key], 0.9]),
+    ["/industries/", 0.8],
     ["/locations/", 0.8],
     ...LOCATION_SLUGS.map((slug): [string, number] => [locationPath(slug), 0.8]),
     ["/contact/", 0.7],
+    ["/about/", 0.6],
     ["/process/", 0.6],
   ];
   const lastModified = new Date();

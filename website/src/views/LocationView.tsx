@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs, FaqList, SectionHead } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import { QuoteSection } from "@/components/Quote";
+import ServiceMotif from "@/components/ServiceMotif";
 import { SERVICE_PATHS, localePath, locationPath } from "@/content/site";
 import type { Content, Location } from "@/content/types";
 import { faqSchema, serviceSchema } from "@/lib/schema";
@@ -24,6 +25,7 @@ export default function LocationView({
           name: location.h1,
           serviceType: services.map((service) => service.name).join(", "),
           description: location.metaDescription,
+          offers: services.map((service) => service.name),
           path: localePath(locale, path),
           cities: location.cities,
         })}
@@ -32,7 +34,12 @@ export default function LocationView({
 
       <section className="title-hero">
         <div className="shell">
-          <Breadcrumbs content={content} name={location.name} path={path} />
+          <Breadcrumbs
+            content={content}
+            name={location.name}
+            path={path}
+            parent={{ name: ui.locations, path: "/locations/" }}
+          />
           <h1>{location.h1}</h1>
           <p className="lede">{location.lede}</p>
           <div className="actions">
@@ -62,24 +69,27 @@ export default function LocationView({
         </div>
       </section>
 
-      <section className="section section-sheet">
+      <section className="section section-dark">
         <div className="shell">
           <SectionHead title={`${ui.services}: ${location.name}`} />
-          <div className="related related-three">
+          <ul className="location-services">
             {services.map((service) => (
-              <Link key={service.key} href={localePath(locale, SERVICE_PATHS[service.key])}>
-                <img src={service.image} alt={service.imageAlt} width={1600} height={900} loading="lazy" />
-                <span>
-                  <strong>{service.name}</strong>
-                  <small>{location.services[service.key]}</small>
-                </span>
-              </Link>
+              <li key={service.key}>
+                <Link href={localePath(locale, SERVICE_PATHS[service.key])}>
+                  <ServiceMotif service={service.key} />
+                  <span>
+                    <span className="mega-no">{service.number}</span>
+                    <strong>{service.name}</strong>
+                    <small>{location.services[service.key]}</small>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="section section-dark">
+      <section className="section section-sheet">
         <div className="shell">
           <SectionHead title={location.conditionsTitle} />
           <ul className="card-grid card-grid-three">
@@ -106,6 +116,11 @@ export default function LocationView({
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={localePath(locale, "/locations/")}>
+                  <strong>{content.regions.allLink}</strong>
+                </Link>
+              </li>
             </ul>
           </div>
           <FaqList items={location.faqs} />
@@ -114,7 +129,7 @@ export default function LocationView({
 
       <QuoteSection
         content={content}
-        title={`${content.cta.title}`}
+        title={content.cta.title}
         text={content.cta.text}
         checklist={content.contact.tips}
       />

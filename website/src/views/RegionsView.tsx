@@ -11,16 +11,19 @@ export default function RegionsView({ content }: { content: Content }) {
     <>
       <section className="title-hero">
         <div className="shell">
-          <Breadcrumbs content={content} name={regions.allLink} path="/locations/" />
+          <Breadcrumbs content={content} name={ui.locations} path="/locations/" />
           <h1>{regions.h1}</h1>
           <p className="lede">{regions.lede}</p>
-          <p className="contact-links">
+          <ul className="hero-links">
             {services.map((service) => (
-              <Link key={service.key} href={localePath(locale, SERVICE_PATHS[service.key])}>
-                {service.name}
-              </Link>
+              <li key={service.key}>
+                <Link href={localePath(locale, SERVICE_PATHS[service.key])}>
+                  <span className="mega-no">{service.number}</span>
+                  {service.name}
+                </Link>
+              </li>
             ))}
-          </p>
+          </ul>
         </div>
       </section>
 
@@ -38,7 +41,7 @@ export default function RegionsView({ content }: { content: Content }) {
                   <Link
                     href={localePath(locale, locationPath(region.detail))}
                     className="text-link"
-                    aria-label={`${ui.explore}: ${region.name}`}
+                    aria-label={`${regions.detailLabel}: ${region.name}`}
                   >
                     {regions.detailLabel}
                   </Link>
